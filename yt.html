@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#p{position:absolute;left:0;top:0;width:100%;height:100%}</style></head>
+<body><div id="p"></div>
+<script>
+var P=null,ready=false,pend=null,cc=(location.search.match(/cc=([a-z]*)/)||[])[1]||'';
+function send(m){m.yt=1;try{parent.postMessage(m,'*')}catch(e){}}
+function onYouTubeIframeAPIReady(){
+ var pv={autoplay:1,controls:0,disablekb:1,fs:0,iv_load_policy:3,modestbranding:1,rel:0,playsinline:1,origin:location.origin};
+ if(cc){pv.cc_load_policy=1;pv.cc_lang_pref=cc;pv.hl=cc}
+ P=new YT.Player('p',{width:'100%',height:'100%',playerVars:pv,events:{
+  onReady:function(){ready=true;send({ev:'ready'});if(pend){run(pend);pend=null}},
+  onStateChange:function(e){if(e.data==1)send({ev:'playing'});else if(e.data==0)send({ev:'ended'});else if(e.data==3)send({ev:'buffering'})},
+  onError:function(e){send({ev:'error',code:e.data})}}})}
+function run(m){
+ if(m.cmd=='load'){P.loadVideoById({videoId:m.id,startSeconds:m.start||0});P.setVolume(Math.round((m.vol==null?0.7:m.vol)*100));if(m.mute)P.mute();else P.unMute()}
+ else if(m.cmd=='stop'){P.stopVideo()}
+ else if(m.cmd=='vol'){P.setVolume(Math.round(m.vol*100));if(m.mute)P.mute();else P.unMute()}}
+addEventListener('message',function(e){var m=e.data;if(!m||!m.cmd)return;if(!ready){pend=m;return}run(m)});
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body></html>
