@@ -2562,7 +2562,7 @@ function glNew(){GL.w=GW[Math.floor(Math.random()*GW.length)];GL.g=new Set();GL.
 const GLART=[['','','','','',''],['','','','','','═════'],['  │','  │','  │','  │','  │','══╧══'],['  ┌───┐','  │','  │','  │','  │','══╧══'],['  ┌───┐','  │   O','  │','  │','  │','══╧══'],['  ┌───┐','  │   O','  │   │','  │','  │','══╧══'],['  ┌───┐','  │   O','  │  /│\\','  │','  │','══╧══'],['  ┌───┐','  │   O','  │  /│\\','  │  / \\','  │','══╧══']];
 try{const _td2=ttxDraw;ttxDraw=function(){if(modal&&modal.t=='ttx'&&(modal.page==120||modal.page==303)){const P=modal.page,d=new Date(),W=40;const L=[];const ln=(t,c)=>L.push('<div class="l '+(c||'w')+'">'+esc(pad(t,W))+'</div>');const raw=h=>L.push('<div class="l">'+h+'</div>');
   raw('<span class="w">P'+(modal.buf?pad(modal.buf+'-',3):P)+' </span><span class="y">KARINCATUBE TEKST-TV </span><span class="w">'+two(d.getHours())+':'+two(d.getMinutes())+':'+two(d.getSeconds())+'</span>');
-  if(P==120){const day=Math.floor((Date.now()-new Date(d.getFullYear(),0,1))/864e5);const o=DORD[day%DORD.length];ln(' DAGENS DANSKE ORD · '+two(d.getDate())+'.'+two(d.getMonth()+1),'g');ln('');raw('<span class="by big">'+esc(pad(' '+o[0],20))+'</span>');ln('');ln(' English: '+o[1],'c');ln('');ln(' Eksempel:','y');wrap(o[2],36).forEach(x=>ln('  '+x,'w'));ln('');ln(' I går:  '+DORD[(day+DORD.length-1)%DORD.length][0],'m');ln(' I morgen: kom tilbage og se!','m')}
+  if(P==120){const day=Math.floor((Date.now()-new Date(d.getFullYear(),0,1))/864e5);const o=DORD[day%DORD.length];ln(' DAGENS DANSKE ORD · '+two(d.getDate())+'.'+two(d.getMonth()+1),'g');ln('');raw('<span class="by big">'+esc(pad(' '+o[0],20))+'</span>');ln('');ln(' Anlamı: '+o[1],'c');ln('');ln(' Örnek:','y');wrap(o[2],36).forEach(x=>ln('  '+x,'w'));ln('');ln(' Dün:    '+DORD[(day+DORD.length-1)%DORD.length][0],'m');ln(' I morgen: kom tilbage og se!','m')}
   else{if(!GL.w){ln(' GALGELEG','g');ln('');ln(' Gæt det danske ord, før manden','w');ln(' bliver hængt. 7 forkerte og du taber.','w');ln('');ln(' ◄ ► vælg bogstav · OK gæt','c');ln('');raw('<span class="bg">'+esc(pad(' TRYK OK FOR AT STARTE',W))+'</span>')}
    else{const won=[...GL.w].every(ch=>GL.g.has(ch)),lost=GL.miss>=7;ln(' GALGELEG   FORKERTE: '+GL.miss+'/7   SEJRE: '+(TG.hs.gl||0),'g');GLART[Math.min(7,GL.miss)].forEach(x=>ln(' '+x,'w'));
     raw('<span class="y">'+esc(pad('  '+[...GL.w].map(ch=>GL.g.has(ch)||lost?ch:'_').join(' '),W))+'</span>');ln('');
@@ -2921,6 +2921,54 @@ try{
  renumber();
  if(!st.krInit){st.krInit=1;st.ch=0;st.lang='tr';st.subs='tr';save()}
 }catch(e){try{logErr('KarıncaTube: '+e.message)}catch(_){}}
+
+/* ===== KarıncaTube: Türkçe bilgi yarışması ve günün kelimesi ===== */
+try{
+QZ.length=0;QZ.push(
+['Türkiye Cumhuriyeti hangi yıl ilan edildi?',['1920','1921','1923','1925'],2],
+['Türkiye\'nin başkenti neresidir?',['İstanbul','Ankara','İzmir','Bursa'],1],
+['Türkiye\'nin en yüksek dağı hangisidir?',['Erciyes','Uludağ','Kaçkar','Ağrı Dağı'],3],
+['Türkiye\'nin en büyük gölü hangisidir?',['Tuz Gölü','Van Gölü','Beyşehir Gölü','İznik Gölü'],1],
+['Tamamı Türkiye sınırları içinde kalan en uzun nehir hangisidir?',['Kızılırmak','Fırat','Sakarya','Dicle'],0],
+['Harf Devrimi hangi yıl yapıldı?',['1924','1926','1928','1934'],2],
+['Türkiye\'de kadınlar milletvekili seçme ve seçilme hakkını hangi yıl kazandı?',['1930','1934','1946','1950'],1],
+['TRT ilk televizyon yayınına hangi yıl başladı?',['1964','1968','1974','1980'],1],
+['İstanbul Boğazı\'ndaki ilk köprü hangi yıl açıldı?',['1963','1973','1983','1988'],1],
+['Nobel Edebiyat Ödülü\'nü kazanan ilk Türk yazar kimdir?',['Yaşar Kemal','Nâzım Hikmet','Orhan Pamuk','Elif Şafak'],2],
+['Nobel Kimya Ödülü\'nü kazanan Türk bilim insanı kimdir?',['Aziz Sancar','Cahit Arf','Feza Gürsey','Oktay Sinanoğlu'],0],
+['"İnce Memed" romanının yazarı kimdir?',['Orhan Kemal','Yaşar Kemal','Sabahattin Ali','Kemal Tahir'],1],
+['"Kürk Mantolu Madonna" kimin eseridir?',['Sabahattin Ali','Reşat Nuri Güntekin','Ahmet Hamdi Tanpınar','Peyami Safa'],0],
+['"Hababam Sınıfı" filminin yönetmeni kimdir?',['Atıf Yılmaz','Ertem Eğilmez','Kartal Tibet','Zeki Ökten'],1],
+['1982\'de Cannes\'da Altın Palmiye kazanan Türk filmi hangisidir?',['Sürü','Umut','Yol','Düşman'],2],
+['2014\'te Altın Palmiye kazanan "Kış Uykusu"nun yönetmeni kimdir?',['Zeki Demirkubuz','Nuri Bilge Ceylan','Semih Kaplanoğlu','Reha Erdem'],1],
+['Göbeklitepe hangi ilimizdedir?',['Şanlıurfa','Mardin','Gaziantep','Diyarbakır'],0],
+['Efes Antik Kenti hangi ildedir?',['Aydın','Muğla','İzmir','Denizli'],2],
+['Peri bacalarıyla ünlü bölge hangisidir?',['Pamukkale','Kapadokya','Nemrut','Safranbolu'],1],
+['Selimiye Camii\'nin mimarı kimdir?',['Mimar Kemaleddin','Sedefkâr Mehmed Ağa','Mimar Sinan','Mimar Hayreddin'],2],
+['Selimiye Camii hangi şehirdedir?',['İstanbul','Bursa','Konya','Edirne'],3],
+['Türkiye kaç ilden oluşur?',['67','73','81','85'],2],
+['Türkiye\'nin plaka kodu 35 olan ili hangisidir?',['İzmir','İstanbul','Ankara','Antalya'],0],
+['Çay üretimiyle ünlü ilimiz hangisidir?',['Trabzon','Rize','Ordu','Artvin'],1],
+['Fındık üretiminde dünyada ilk sırada olan ülke hangisidir?',['İtalya','ABD','Türkiye','Gürcistan'],2],
+['Türk lirasından altı sıfır hangi yıl atıldı?',['1999','2001','2005','2009'],2],
+['Türkiye\'nin ilk kadın savaş pilotu kimdir?',['Sabiha Gökçen','Halide Edib','Afet İnan','Bedriye Tahir'],0],
+['Piri Reis en çok neyle tanınır?',['Dünya haritası','Divan şiiri','Mimari','Tıp kitabı'],0],
+['Aşık Veysel hangi çalgıyla özdeşleşmiştir?',['Ney','Kanun','Bağlama','Ud'],2],
+['"Memleketim" şarkısıyla tanınan sanatçı kimdir?',['Ajda Pekkan','Ayten Alpman','Sezen Aksu','Nilüfer'],1],
+['Türkiye\'nin en kalabalık şehri hangisidir?',['Ankara','İzmir','Bursa','İstanbul'],3],
+['Nemrut Dağı\'ndaki dev heykeller hangi krallığa aittir?',['Kommagene','Lidya','Frigya','Urartu'],0]);
+DORD.length=0;DORD.push(
+['müteşekkir','minnettar, teşekkür borçlu','Yardımın için sana müteşekkirim.'],['mütevazı','alçakgönüllü','Çok başarılı ama mütevazı biri.'],['tebessüm','gülümseme','Yüzünde hafif bir tebessüm vardı.'],
+['hasbıhal','dertleşme, söyleşi','Çay içip uzun uzun hasbıhal ettik.'],['müstesna','benzeri az bulunan, seçkin','Bu, müstesna bir akşamdı.'],['ihtimam','özen','İşini büyük bir ihtimamla yapar.'],
+['nazenin','narin, nazlı','Nazenin bir çiçek gibi.'],['latif','hoş, yumuşak','Latif bir rüzgâr esiyordu.'],['serencam','başa gelen, macera','Hayatının serencamını anlattı.'],
+['vakur','ağırbaşlı','Vakur bir duruşu vardı.'],['muhabbet','sevgiyle yapılan sohbet','Dostlarla muhabbet doyumsuzdur.'],['şükran','iyilik bilme duygusu','Size şükranlarımı sunarım.'],
+['tahayyül','hayal etme','O günleri tahayyül etmek bile güzel.'],['ferah','iç açıcı, geniş','Ferah bir odaydı.'],['mahcup','utangaç','Mahcup bir gülümsemeyle baktı.'],
+['kıymet','değer','Zamanın kıymetini bilmek gerek.'],['sükûnet','durgunluk, huzur','Köyde derin bir sükûnet vardı.'],['hürmet','saygı','Büyüklere hürmet edilir.'],
+['yâren','yakın dost','Eski yârenlerimi özledim.'],['gönül','duyguların kaynağı sayılan yürek','Gönlüm seninle.'],['umut','olması beklenen iyi şey','Umut her zaman vardır.'],
+['merhamet','acıma, şefkat','Merhamet en büyük erdemdir.'],['zarafet','incelik','Zarafetiyle herkesi etkiledi.'],['hatıra','anı','Bu fotoğraf güzel bir hatıra.'],
+['seyran','gezinti','Pazar günü seyrana çıktık.'],['telaş','acele ve kaygı','Sabah telaşı bitmek bilmez.'],['çelebi','görgülü, kibar kimse','Çelebi bir adamdı.'],
+['velhasıl','kısacası','Velhasıl, her şey yoluna girdi.'],['pervane','ışığın çevresinde dönen kelebek','Etrafında pervane oldu.'],['şafak','gün ağarması','Şafak sökerken yola çıktık.']);
+}catch(e){try{logErr('KT quiz: '+e.message)}catch(_){}}
 
 }
 </script>
