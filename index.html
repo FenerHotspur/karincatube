@@ -1507,7 +1507,7 @@ let mMode='main',mGrp=null,sleepEnd=0,sleepT=null;
 const cyc=(arr,v)=>arr[(arr.indexOf(v)+1)%arr.length];
 function settingsList(){const left=sleepEnd?Math.max(1,Math.round((sleepEnd-Date.now())/60000)):0;const L=[
  {l:'Picture size',r:{fit:'FIT',fill:'FILL SCREEN',stretch:'STRETCH'}[st.pic],a:()=>{st.pic=cyc(['fit','fill','stretch'],st.pic);fitAll()}},
- {l:'Menu-stil',r:st.menuStyle==='classic'?'KLASSISK':'TEKST-TV',a:()=>{st.menuStyle=st.menuStyle==='classic'?'tt':'classic';save();mMode='main';mSel=0;setTimeout(renderMenu,0)}},{l:'Temaaftener (fre 20 · søn 8)',r:st.tema===false?'OFF':'ON',a:()=>{st.tema=st.tema===false}},{l:'Billedfilter (retro-look)',r:FXN[st.fxMode||'auto'],a:()=>{const o=['auto','off','crt','vhs','bw','cable','super8'];st.fxMode=o[(o.indexOf(st.fxMode||'auto')+1)%o.length];fxApply()}},{l:'CRT effect',r:['OFF','LIGHT','STRONG'][st.crtLv],a:()=>{st.crtLv=(st.crtLv+1)%3;applyLook()}},
+ {l:'Menu-stil',r:window.__konName?__konName():(st.menuStyle==='classic'?'KLASSISK':'TEKST-TV'),a:()=>{if(window.__konCycle)return __konCycle();st.menuStyle=st.menuStyle==='classic'?'tt':'classic';save();mMode='main';mSel=0;setTimeout(renderMenu,0)}},{l:'Temaaftener (fre 20 · søn 8)',r:st.tema===false?'OFF':'ON',a:()=>{st.tema=st.tema===false}},{l:'Billedfilter (retro-look)',r:FXN[st.fxMode||'auto'],a:()=>{const o=['auto','off','crt','vhs','bw','cable','super8'];st.fxMode=o[(o.indexOf(st.fxMode||'auto')+1)%o.length];fxApply()}},{l:'CRT effect',r:['OFF','LIGHT','STRONG'][st.crtLv],a:()=>{st.crtLv=(st.crtLv+1)%3;applyLook()}},
  {l:'Screen corners',r:st.round?'ROUNDED':'SQUARE',a:()=>{st.round=!st.round;applyLook()}},
  {l:isTV?'Wooden TV cabinet':'Full screen',r:isTV?(document.documentElement.classList.contains('tv')?'OFF':'ON'):'',a:()=>{ACT.full();setTimeout(fitAll,300)}},
  {l:'Commercial breaks',r:st.ads?'ON':'OFF',a:()=>{st.ads=!st.ads;adsOn=st.ads;rebuildAll()}},{l:'Speaker-stemme (dansk)',r:st.spk?'ON':'OFF',a:()=>{st.spk=!st.spk}},{l:'Tema (menuer & lyd)',r:(UTH.find(x=>x[0]==(st.uth||'orig'))||UTH[0])[1].toUpperCase(),a:()=>{if(IS_WEB&&window.__thCycle){window.__thCycle();return}const i=UTH.findIndex(x=>x[0]==(st.uth||'orig'));uthApply(UTH[(i+1)%UTH.length][0]);save();uthSnd()}},{l:'Sprog / Language / Idioma',r:(LANGS.find(x=>x[0]==st.lang)||LANGS[0])[1],a:()=>{const i=LANGS.findIndex(x=>x[0]==st.lang);setLang(LANGS[(i+1)%LANGS.length][0])}},
@@ -2969,6 +2969,531 @@ DORD.length=0;DORD.push(
 ['seyran','gezinti','Pazar günü seyrana çıktık.'],['telaş','acele ve kaygı','Sabah telaşı bitmek bilmez.'],['çelebi','görgülü, kibar kimse','Çelebi bir adamdı.'],
 ['velhasıl','kısacası','Velhasıl, her şey yoluna girdi.'],['pervane','ışığın çevresinde dönen kelebek','Etrafında pervane oldu.'],['şafak','gün ağarması','Şafak sökerken yola çıktık.']);
 }catch(e){try{logErr('KT quiz: '+e.message)}catch(_){}}
+
+/* ===== v6.4: Konsol-menu (to ruder, grøn/rav dataterminal) ===== */
+try{
+const konOn=()=>/^kon[2-7]?$/.test(st.menuStyle||'');const k3x=()=>/^kon[3-7]$/.test(st.menuStyle||'');window.__k3x=k3x;
+const konHtml=()=>{try{const H=document.documentElement;const k=konOn()?({kon:'k1',kon2:'k2',kon3:'k3',kon4:'k4',kon5:'k5',kon6:'k6',kon7:'k7'})[st.menuStyle]:'';for(const x of ['k1','k2','k3','k4','k5','k6','k7'])H.classList.toggle('kon-'+x,x==k)}catch(e){}};window.__konHtml=konHtml;konHtml();
+window.__konOn=konOn;
+{const s=document.createElement('style');s.textContent=`
+#kon{display:none}
+.menu.kon{padding:0!important;background:#000!important;align-items:stretch!important;justify-content:center!important}
+.menu.kon .mbox{display:none!important}
+.menu.kon #kon{display:flex;flex-direction:column;position:relative;width:100%;height:100%;--u:5px;margin:0 auto;box-sizing:border-box;padding:calc(var(--u)*3.4) calc(var(--u)*8.19) calc(var(--u)*2.6);font:400 calc(var(--u)*3.5)/1.18 VT323,monospace;letter-spacing:.05em;text-transform:uppercase;overflow:hidden;border-radius:calc(var(--u)*4.5);
+ --a:#c9f7c6;--b:#ffcf96;--bg1:#12281c;--bg0:#050d08;color:var(--a);background:radial-gradient(ellipse at 50% 42%,var(--bg1),var(--bg0) 82%);text-shadow:0 0 .35em currentColor}
+.menu.kon #kon.k2{--a:#ffdba6;--b:#ffdba6;--bg1:#1b2a20;--bg0:#070d09}
+#kon::before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.26) 0 1px,transparent 1px 3px);z-index:3}
+#kon::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 calc(var(--u)*14) calc(var(--u)*3) rgba(0,0,0,.85);border-radius:calc(var(--u)*4.5);z-index:4}
+#kon .kh{position:relative;text-align:center;padding-bottom:calc(var(--u)*1.6);border-bottom:calc(var(--u)*.3) solid var(--a);flex:none}
+#kon .kb{font-size:2.05em;line-height:.95;letter-spacing:.07em;-webkit-text-stroke:.025em currentColor}
+#kon .ks{font-size:1.38em;line-height:1.05;white-space:nowrap}
+#kon .ko,#kon .kc{display:none}
+#kon.k2 .kh{text-align:left;color:var(--b)}
+#kon.k2 .kb{font:900 2em/1 Rubik,Arial Black,Arial,sans-serif;letter-spacing:.02em;transform:scaleX(1.25);transform-origin:0 50%;-webkit-text-stroke:.04em currentColor;white-space:nowrap}
+#kon.k2 .ks{font-size:1.3em;margin-top:.15em}
+#kon.k2 .ko{display:block;position:absolute;right:13%;top:0;text-align:center;font-size:.95em;line-height:1.15}
+#kon.k2 .ko b{display:block;font-weight:400;font-size:1.25em;background:var(--b);color:#0a120c;text-shadow:none;padding:0 .5em;border-radius:.12em;box-shadow:0 0 .7em var(--b)}
+#kon.k2 .kc{display:block;position:absolute;right:0;top:0;text-align:right;font-size:.62em;line-height:1.25;white-space:pre}
+#kon .km{flex:1;min-height:0;overflow:hidden;display:flex;padding-top:calc(var(--u)*2.2)}
+#kon .kL{flex:0 0 34%;min-width:0;padding-right:2%;overflow:hidden}
+#kon.k2 .kL{border-right:calc(var(--u)*.3) solid var(--b);color:var(--b)}
+#kon .kL h3{margin:0 0 .25em .9em;font:inherit;font-size:1.25em}
+#kon.k2 .kL h3{display:none}
+#kon ul{list-style:none;margin:0;padding:0}
+#kon .kL li{font-size:1.1em;line-height:1.3;padding:0 .3em 0 1.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
+#kon .kL li.sel{background:var(--a);color:#07120a;text-shadow:none}
+#kon.k2 .kL li.sel{background:var(--b)}
+#kon .kL li.sel::before,#kon .kL li.par::before{content:'>';position:absolute;left:.25em}
+#kon .kL li.par{outline:.12em solid currentColor;outline-offset:-.12em}
+#kon .kL li.sep{margin-top:.5em}
+#kon .kR{flex:1;min-width:0;overflow:hidden;padding-left:3%;color:var(--b);display:flex;flex-direction:column}
+#kon .kR h3{flex:none;margin:0 0 .3em;font:inherit;font-size:1.3em;color:var(--a);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#kon.k2 .kR h3{font-size:1.5em;color:var(--b);-webkit-text-stroke:.03em currentColor}
+#kon .kR li{font-size:1.1em;line-height:1.36;padding:0 .35em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#kon .kR li.sel{background:var(--b);color:#0a120c;text-shadow:none}
+#kon .kR li.on{background:var(--b);color:#0a120c;text-shadow:none}
+#kon .kR li.more{opacity:.55;font-size:.95em}
+#kon .kR li i{font-style:normal;font-size:.8em;opacity:.95}
+#kon .kf{flex:none;display:flex;align-items:flex-end;gap:3%;height:calc(var(--u)*19);padding-top:calc(var(--u)*1)}
+#kon.k2 .kf{border-top:calc(var(--u)*.3) solid var(--b);color:var(--b);align-items:center}
+#kon .klog{flex:1;min-width:0;margin:0;font:inherit;font-size:.84em;line-height:1.08;white-space:pre;overflow:hidden;text-transform:none;align-self:stretch}
+#kon .klog s{text-decoration:none;font-size:.55em;opacity:.6;display:block;line-height:1.1;letter-spacing:.12em}
+#kon .kfr{flex:0 0 24%;height:100%;display:flex;flex-direction:column;min-width:0}#kon .ksl,#kon .kga,#kon .ky,#kon .kb3,#kon .ks3,#kon .ko3,#kon .kst,#kon .kL li em{display:none}#kon .ksb{flex:1;min-height:0;display:flex;gap:6%}#kon .klog u{text-decoration:none}
+#kon .ksc{flex:1;height:100%;border:calc(var(--u)*.25) solid currentColor;box-sizing:border-box;overflow:hidden;position:relative}
+#kon.k1 .kfr{flex:0 0 13%;justify-content:flex-end}#kon.k1 .ksb{flex:none}#kon.k1 .ksc{aspect-ratio:1/1;height:auto}
+#kon .ksc svg{position:absolute;left:0;top:0;width:200%;height:100%;animation:konW 2.4s linear infinite}
+#kon .ksc .g{position:absolute;inset:0;opacity:.35;background:linear-gradient(currentColor,currentColor) 0 50%/100% 1px no-repeat,repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 12.5%),repeating-linear-gradient(0deg,currentColor 0 1px,transparent 1px 25%)}
+#kon.k1 .ksc .g{background:radial-gradient(circle,transparent 0 22%,currentColor 22% 23.5%,transparent 23.5% 40%,currentColor 40% 41.5%,transparent 41.5% 58%,currentColor 58% 59.5%,transparent 59.5%),linear-gradient(currentColor,currentColor) 50% 0/1px 100% no-repeat,linear-gradient(currentColor,currentColor) 0 50%/100% 1px no-repeat}
+@keyframes konW{to{transform:translateX(-50%)}}
+#kon .kx{flex:none;display:flex;justify-content:space-between;font-size:1.05em;padding-top:calc(var(--u)*.6);text-transform:none}
+#kon.k1 .kx{justify-content:center}
+#kon.k1 .kx span:last-child{display:none}
+#kon.k2 .kx{border-top:calc(var(--u)*.3) solid var(--b);color:var(--b);padding-top:calc(var(--u)*1)}
+#kon .kx b{font-weight:400;animation:konB 1s steps(1) infinite}
+@keyframes konB{50%{opacity:0}}
+
+.menu.kon #kon.k3{--a:#7dff7a;--b:#7dff7a;--bg1:#0d3317;--bg0:#03140a;--y:#ffd23f;padding-top:calc(var(--u)*3)}
+#kon.k3 .kh{display:grid;grid-template-columns:auto 1fr;column-gap:3%;text-align:left;padding:0 0 calc(var(--u)*1) 8%;align-items:center}
+#kon.k3 .ky{display:block;grid-row:1/span 2;width:calc(var(--u)*15);height:calc(var(--u)*15)}
+#kon.k3 .ky svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 .3em currentColor)}
+#kon.k3 .kb,#kon.k3 .ks{display:none}
+#kon.k3 .kb3{display:block;font-size:1.5em;line-height:1.05;-webkit-text-stroke:.03em currentColor;white-space:nowrap;align-self:end}
+#kon.k3 .ks3{display:block;font-size:1.22em;line-height:1.15;white-space:nowrap;align-self:start}
+#kon.k3 .ko3{display:block;position:absolute;right:0;bottom:calc(var(--u)*1.4);font-size:.72em}
+#kon.k3 .kst{display:flex;justify-content:space-between;gap:2%;flex:none;font-size:.72em;line-height:1.15;white-space:pre;padding:calc(var(--u)*.8) 0;overflow:hidden}
+#kon.k3 .kst span:nth-child(2){flex:1;border-left:calc(var(--u)*.3) solid currentColor;padding-left:2%;overflow:hidden}
+#kon.k3 .kst span:nth-child(3){border-left:calc(var(--u)*.3) solid currentColor;padding-left:1%}
+#kon.k3 .km{padding-top:0;gap:2.5%}
+#kon.k3 .kL,#kon.k3 .kR{border:calc(var(--u)*.3) solid currentColor;padding:calc(var(--u)*1) 1.5%;box-sizing:border-box}
+#kon.k3 .kL{flex:0 0 44%}
+#kon.k3 .kL h3{font-size:1.3em;margin-left:1.6em}
+#kon.k3 .kL li{font-size:1.18em;line-height:1.14;padding-left:1.7em;display:flex;justify-content:space-between}
+#kon.k3 .kL li em{display:block;font-style:normal;flex:none;margin-left:.5em}
+#kon.k3 .kL li.sel{background:linear-gradient(90deg,var(--y),#b6ff6a 45%,var(--a))}
+#kon.k3 .kL li.sel::before,#kon.k3 .kL li.par::before{left:.5em}
+#kon.k3 .kR h3{font-size:1.3em;-webkit-text-stroke:.03em currentColor}
+#kon.k3 .kR li{font-size:1em;line-height:1.5}
+#kon.k3 .kR li.sel,#kon.k3 .kR li.on{background:linear-gradient(90deg,var(--y),#b6ff6a 45%,var(--a))}
+#kon.k3 .kf{height:calc(var(--u)*19);align-items:flex-end}
+#kon.k3 .klog u{color:var(--y)}#kon.k3 .klog s{display:none}#kon.k3 .klog{padding-bottom:calc(var(--u)*4.8);box-sizing:border-box}
+#kon.k3 .kfr{flex:0 0 31%}
+#kon.k3 .ksl{display:block;font-size:.9em;white-space:nowrap}
+#kon.k3 .kga{display:block;flex:0 0 38%;border:calc(var(--u)*.25) solid currentColor;position:relative;box-sizing:border-box}
+#kon.k3 .kga svg{position:absolute;left:4%;top:10%;width:92%;height:88%}
+#kon.k3 .kga i{position:absolute;right:6%;top:2%;font-style:normal;font-size:.7em;color:#ff8a3d}
+#kon.k3 .ksc .g{background:linear-gradient(currentColor,currentColor) 0 50%/100% 1px no-repeat;opacity:.6}
+#kon.k3 .kx{justify-content:center;margin-top:calc(var(--u)*-3.2);pointer-events:none}
+#kon.k3 .kx span:last-child{display:none}
+#kon.nar .kL{flex-basis:42%!important}#kon.nar .ko,#kon.nar .kc,#kon.nar .kfr,#kon.nar .kst,#kon.nar .ky,#kon.nar .ko3{display:none!important}#kon.nar .kb{transform:none!important;font-size:1.6em!important}#kon.nar .ks,#kon.nar .kb3,#kon.nar .ks3{font-size:.9em!important;white-space:normal!important}#kon.nar.k3 .kh{padding-left:0}
+
+#kon .keye,#kon .ky .y4{display:none}
+#kon .ksc.th{background-size:cover;background-position:center}#kon .ksc.th svg,#kon .ksc.th .g{display:none}
+#konRain{position:absolute;inset:0;width:100%;height:100%;opacity:.55;z-index:0;image-rendering:pixelated;display:none}
+#kon>div{position:relative;z-index:1}
+/* --- k4 NEON --- */
+.menu.kon #kon.k4{--a:#a8ecf7;--b:#a8ecf7;--y:#ff4d5a;--bg1:#0f2a4a;--bg0:#050b18;background:radial-gradient(ellipse at 63% 20%,rgba(255,45,110,.3),transparent 20%),radial-gradient(ellipse at 72% 78%,rgba(0,140,255,.34),transparent 40%),radial-gradient(ellipse at 18% 62%,rgba(0,90,200,.26),transparent 45%),linear-gradient(180deg,#0a1a33,#050b18)}
+#kon.k4 .ky .y3,#kon.k4 .kst,#kon.k4 .ksc,#kon.k4 .kga{display:none}#kon.k4 .ky .y4{display:block}
+#kon.k4 .ksc.th{display:block;flex:0 0 46%}
+#kon.k4 .ky{width:calc(var(--u)*13);height:calc(var(--u)*11)}
+#kon.k4 .kh{padding-left:2%;border-bottom:0;padding-bottom:calc(var(--u)*3)}
+#kon.k4 .kb3{font-size:1.28em}#kon.k4 .ks3{font-size:1em}
+#kon.k4 .ko3{bottom:auto;top:0;text-align:right;font-size:.8em}#kon.k4 .ko3 b{font-weight:400;display:block}
+#kon.k4 .ko3 span{display:block;margin-top:.2em;border:calc(var(--u)*.3) solid var(--y);color:var(--y);text-shadow:0 0 .4em var(--y);padding:.1em .6em;font-size:.82em;line-height:1.1;text-align:center}
+#kon.k4 .kL,#kon.k4 .kR{border:0}
+#kon.k4 .kL{border-right:calc(var(--u)*.3) solid var(--a);padding-left:5.5%;flex-basis:42%}
+#kon.k4 .kL h3{margin-left:.3em}
+#kon.k4 .kL li{border-left:.14em solid currentColor;border-right:.14em solid currentColor;margin:.16em .4em .16em 0;padding-left:.5em;line-height:1.02;overflow:visible}
+#kon.k4 .kL li em{position:absolute;left:-1.5em;top:0;margin:0;font-size:.85em}
+#kon.k4 .kL li.sel{background:var(--a);color:#06101e}
+#kon.k4 .kL li.sel::before,#kon.k4 .kL li.par::before{left:-2.6em;color:var(--a);text-shadow:0 0 .35em var(--a)}
+#kon.k4 .kL li.sel em,#kon.k4 .kL li.par em{display:none}
+#kon.k4 .kR h3{font-size:1.45em}#kon.k4 .kx,#kon.k5 .kx{margin-top:0;padding-top:calc(var(--u)*.4)}#kon.k4 .kf,#kon.k5 .kf{height:calc(var(--u)*15)}#kon.k4 .klog,#kon.k5 .klog{padding-bottom:0}#kon.k4 .ksl,#kon.k5 .ksl{font-size:.7em;text-align:center}
+#kon.k4 .kR li.sel,#kon.k4 .kR li.on{background:rgba(168,236,247,.16);color:var(--a);text-shadow:0 0 .35em currentColor;outline:.08em solid var(--a)}
+#kon.k4 .kR li i{color:var(--y);text-shadow:0 0 .4em var(--y)}#kon.k4 .kR li.on i,#kon.k4 .kR li.sel i{color:#5dff9b;text-shadow:0 0 .4em #5dff9b}
+#kon.k4 .kf{border-top:calc(var(--u)*.3) solid var(--a);padding-top:calc(var(--u)*1)}
+#kon.k4 .klog u{color:var(--a)}
+#kon.k4 .keye{display:block;flex:1;min-width:0}#kon.k4 .keye svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 .25em currentColor)}
+#kon.k4 .kfr{flex-direction:column-reverse}
+/* --- k5 KODE --- */
+.menu.kon #kon.k5{--a:#b9ffb2;--b:#b9ffb2;--y:#b9ffb2;--bg1:#04260e;--bg0:#010a04;background:radial-gradient(ellipse at 50% 40%,#04260e,#010a04 85%)}
+#kon.k5 .ky,#kon.k5 .kst,#kon.k5 .kga{display:none}
+#kon.k5 .kh{display:block;padding:0 0 calc(var(--u)*2.5) 4%;border-bottom:0}
+#kon.k5 .kb3{font-size:3.3em;line-height:.9;letter-spacing:.32em;-webkit-text-stroke:.02em currentColor}
+#kon.k5 .ks3{font-size:1em;text-transform:none}
+#kon.k5 .ko3{bottom:auto;top:0;font-size:.8em;line-height:1.25}#kon.k5 .ko3 small{font-size:.9em;opacity:.8}
+#kon.k5 .kL{border:0;padding:calc(var(--u)*1.6) 2%;background:linear-gradient(var(--a),var(--a)) 0 0/9% calc(var(--u)*.3) no-repeat,linear-gradient(var(--a),var(--a)) 0 0/calc(var(--u)*.3) 14% no-repeat,linear-gradient(var(--a),var(--a)) 100% 0/9% calc(var(--u)*.3) no-repeat,linear-gradient(var(--a),var(--a)) 100% 0/calc(var(--u)*.3) 14% no-repeat,linear-gradient(var(--a),var(--a)) 0 100%/9% calc(var(--u)*.3) no-repeat,linear-gradient(var(--a),var(--a)) 0 100%/calc(var(--u)*.3) 14% no-repeat,linear-gradient(var(--a),var(--a)) 100% 100%/9% calc(var(--u)*.3) no-repeat,linear-gradient(var(--a),var(--a)) 100% 100%/calc(var(--u)*.3) 14% no-repeat}
+#kon.k5 .kL li{flex-direction:row-reverse;justify-content:flex-end;gap:.6em;padding-left:.4em}
+#kon.k5 .kL li em{margin:0;width:1.2em;text-align:center}
+#kon.k5 .kL li.sel{background:var(--a);color:#021407}
+#kon.k5 .kL li.sel::before,#kon.k5 .kL li.par::before{position:static;order:2;margin-right:-.2em}
+#kon.k5 .kL li.sel em,#kon.k5 .kL li.par em{display:none}
+#kon.k5 .kR{border:0;border-left:calc(var(--u)*.3) solid var(--a);background:rgba(0,18,6,.74)}
+#kon.k5 .kR li.sel,#kon.k5 .kR li.on{background:var(--a);color:#021407}
+#kon.k5 .klog{font-size:.72em}#kon.k5 .klog u{color:var(--a)}
+#kon.k5 .kfr{flex-direction:column-reverse;flex-basis:24%}#kon.k5 .ksl{text-align:center;font-size:.75em}
+#kon.k5 .ksc .g{background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 6.25%),repeating-linear-gradient(0deg,currentColor 0 1px,transparent 1px 16.6%);opacity:.3}
+`;document.head.appendChild(s)}
+
+const KT0=Date.now();const KICO={'Program/Kanaler':'◇','IPTV':'▦','Se nu':'▶','Systemdata':'✛','Arkiv / Bånd':'▤','Værktøjer':'⚒','Kommunikation':'☎','Reservestrøm':'⚡','Indstillinger':'⚙'};
+const kGo=m=>()=>{mMode=m;mSel=0;renderMenu()};
+function konMain(){const R=[
+ {l:'Program/Kanaler',a:()=>tmGo(200)},
+ {l:'Se nu',a:()=>tmGo(110)},
+ {l:'Systemdata',a:kGo('ksys')},
+ {l:'Arkiv / Bånd',a:kGo('karc')},
+ {l:'Værktøjer',a:()=>tmGo(300)},
+ {l:'Kommunikation',a:kGo('kcom')},
+ {l:'Reservestrøm',a:kGo('kpow')},
+ {l:'Indstillinger',a:()=>tmGo(700)}];
+ if(CHANNELS.some(c=>c.iptv&&vis(c)))R.splice(1,0,{l:'IPTV',a:()=>tmGo(400)});return R}
+const KPAR=m=>{const L=konMain().map(x=>x.l);const f=n=>L.indexOf(n);
+ if(m=='chans'||m=='grp')return (m=='grp'&&mGrp=='IPTV'&&f('IPTV')>=0)?f('IPTV'):0;if(m=='watch')return f('Se nu');if(m=='ksys'||m=='kmap'||m=='klog')return f('Systemdata');if(m=='karc'||m=='list'||m=='hist'||m=='tmach')return f('Arkiv / Bånd');
+ if(m=='kcom')return f('Kommunikation');if(m=='kpow')return f('Reservestrøm');if(m=='set'||m=='setc')return f('Indstillinger');return f('Værktøjer')};
+window.__kpar=m=>KPAR(m);const KPREV={'Se nu':'watch','Systemdata':'ksys','Arkiv / Bånd':'karc','Værktøjer':'tools','Kommunikation':'kcom','Reservestrøm':'kpow','Indstillinger':'set'};
+const KTITLE={kmore:'Ekstra',kbad:'Emblemer',kpass:'Verdenspas',kseer:'Seertal',kaft:'I aften',kark:'Arkiv-samling',kqb:'Hurtigmenu-indhold',ktema:'Tema-ur',kmap:'Signalkort',klog:'Logbog',ksys:'Systemdata',karc:'Arkiv / Bånd',kcom:'Kommunikation',kpow:'Reservestrøm'};
+const nop=()=>{};
+function konSub(m){if(window.__k68){const r=__k68(m);if(r)return r}if(window.__k69){const r=__k69(m);if(r)return r}
+ if(m=='ksys'){const up=Math.floor((Date.now()-KT0)/60000);let net='';try{const c=navigator.connection;net=c&&c.downlink?c.downlink+' Mbit':''}catch(e){}
+  const vv=CHANNELS.filter(c=>vis(c));const c=CHANNELS[st.ch];
+  return[{l:'Kanaler på båndet',r:String(vv.length),a:nop},{l:'Kanalgrupper',r:String(tmGroups().length),a:nop},{l:'Aktiv kanal',r:c?'P'+c.no+' '+c.name:'–',a:nop},{l:'Bånd i arkivet',r:String((st.mylist||[]).length),a:nop},{l:'Favoritter',r:String((st.fav||[]).length),a:nop},{l:'Link',r:navigator.onLine===false?'AFBRUDT':'AKTIV'+(net?' · '+net:''),a:nop},{l:'Skærm',r:innerWidth+'×'+innerHeight,a:nop},{l:'Oppetid',r:Math.floor(up/60)+' t '+two(up%60)+' m',a:nop},{l:'Fejl i loggen',r:String(ERRL.length),a:nop},{l:'🧰 Ekstra',r:'▸',a:kGo('kmore')},{l:'📡 Signalkort',r:'▸',a:kGo('kmap')},{l:'📓 Logbog',r:'▸',a:kGo('klog')}]}
+ if(m=='karc')return[{l:'📌 Min liste ('+st.mylist.length+')',a:()=>tmGo(111)},{l:'↺ Senest sete',a:()=>tmGo(112)},{l:'★ Mine favoritter',a:()=>tmGo(209)},{l:'📼 VHS-hylden',r:(st.mylist||[]).length+' BÅND',a:()=>vhsOpen()},{l:'⏳ Tidsmaskine · vælg et år',a:()=>tmGo(190)},];
+ if(m=='kcom')return[{l:'📱 Telefon-fjernbetjening',a:()=>rcOpen()},{l:'📻 Radiovæg · hele verden',r:'▸',a:()=>{mMode='krad';mSel=0;renderMenu()}},{l:'Nyheder & vejr',r:'101 ▸',a:()=>{closeMenu();ttxOpen(101)}},{l:'Tekst-TV forside',r:'100 ▸',a:()=>{closeMenu();ttxOpen(100)}},{l:'TV-guide',a:()=>{closeMenu();ACT.guide()}},{l:'Hvad kører nu',a:()=>{closeMenu();ACT.info()}}];
+ if(m=='kpow')return[{l:'🌙 Godnat',r:GN.on?'AKTIV':'START',a:()=>{closeMenu();GN.on?gnStop(true):gnStart()}},{l:'📀 Pauseskærm',a:()=>{closeMenu();setTimeout(ssStart,300)}},{l:'Menu-stil',r:'SKIFT',a:()=>{konCycle()}},{l:'Sluk TV',a:()=>{closeMenu();power()}}];
+ return null}
+function konCycle(){const o=['classic','tt','kon','kon2','kon3','kon4','kon5','kon6','kon7'];const i=o.indexOf(st.menuStyle==null?'tt':st.menuStyle);st.menuStyle=o[(i+1)%o.length];save();konHtml();$('menu').classList.remove('kon');mMode='main';mSel=0;setTimeout(renderMenu,0)}
+window.__konCycle=konCycle;window.__konName=()=>({classic:'KLASSISK',kon:'KONSOL GRØN',kon2:'KONSOL RAV',kon3:'KONSOL ATOM',kon4:'KONSOL NEON',kon5:'KONSOL KODE',kon6:'KONSOL PANEL',kon7:'KONSOL RØD'})[st.menuStyle]||'TEKST-TV';
+{const _tl=tmList;tmList=function(){if(konOn()){if(mMode=='main')return konMain();const r=konSub(mMode);if(r)return r}else if(KTITLE[mMode]){mMode='main'}return _tl.apply(this,arguments)}}
+
+const SCP=(()=>{let d='M0 50';for(let x=0;x<=200;x+=1){const t=x/100*Math.PI*2;const y=50-(Math.sin(t*2)*26+Math.sin(t*5)*10)*(.55+.45*Math.sin(t));d+=' L'+x+' '+y.toFixed(1)}return d})();
+function konEl(){let k=$('kon');if(k)return k;k=document.createElement('div');k.id='kon';
+ k.innerHTML='<div class="kh"><div class="ky"><svg class="y7" viewBox="0 0 100 80"><g fill="none" stroke="currentColor" stroke-width="5"><circle cx="50" cy="40" r="24"/><path d="M50 4 V26 M50 54 V76 M14 40 H36 M64 40 H86"/></g><circle cx="50" cy="40" r="5" fill="currentColor"/></svg><svg class="y4" viewBox="0 0 100 80"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M6 40 Q50 2 94 40 Q50 78 6 40 Z"/><circle cx="50" cy="40" r="13"/></g><circle cx="50" cy="40" r="5" fill="currentColor"/><path d="M50 2 V14 M50 66 V78" stroke="currentColor" stroke-width="5"/></svg><svg class="y3" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="5"/><path fill="currentColor" d="M50 50 L31 17 A38 38 0 0 1 69 17 Z M50 50 L88 50 A38 38 0 0 1 69 83 Z M50 50 L31 83 A38 38 0 0 1 12 50 Z"/><circle cx="50" cy="50" r="13" fill="#0d3317"/><circle cx="50" cy="50" r="7" fill="currentColor"/></svg></div><div class="kb">KARINCATUBE SİSTEM</div><div class="kb3">KARINCATUBE SANAYİ (TM) VERİ HATTI</div><div class="ks">AT/M: 902 MULTIBÅNDS-MODTAGER &amp; DATATERMINAL</div><div class="ks3">&quot;SALON TV GÜVENLİK VE BİLGİ SİSTEMİ&quot;<br>SYS_OP: SALON-111 // PORT-404</div><div class="ko"><b>ONLINE</b>LINK AKTIV</div><div class="ko3">&gt; FORBINDELSE AKTIV / ONLINE</div><div class="kc" id="konC"></div></div><div class="kst"><span>SEKTOR 4-B // ANT-03\nSEKTOR 4-B // ANT-03</span><span id="konH"></span><span>SIG LEVEL: NORMAL\nSTATUS: SIKKER</span></div>'+
+ '<div class="km"><div class="kL"><h3 id="konLT">TERMINAL</h3><ul id="konL"></ul></div><div class="kblk"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><svg viewBox="0 0 200 60" preserveAspectRatio="none"><polyline fill="none" stroke="#fff" stroke-width="1.2" points="0,48 20,47 30,40 36,8 42,44 60,40 70,30 76,42 90,44 100,20 106,46 130,46 150,45 170,46 200,46"/></svg><svg viewBox="0 0 100 70"><ellipse cx="50" cy="35" rx="46" ry="14" fill="none" stroke="#fff" stroke-width="1" transform="rotate(-14 50 35)"/><circle cx="50" cy="35" r="20" fill="none" stroke="#fff" stroke-width="1"/><ellipse cx="50" cy="35" rx="9" ry="20" fill="none" stroke="#fff" stroke-width=".7"/><path d="M30 35 H70 M33 25 H67 M33 45 H67" stroke="#fff" stroke-width=".7"/></svg></div><div class="kR"><h3 id="konT"></h3><ul id="konR"></ul></div></div>'+
+ '<div class="kf"><pre class="klog" id="konG"></pre><div class="kfr"><div class="ksl">SCANNER... / SCANNING...</div><div class="ksb"><div class="keye"><svg viewBox="0 0 200 80"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6 H1 V74 H6 M194 6 H199 V74 H194"/><circle cx="110" cy="40" r="30"/><circle cx="110" cy="40" r="22" stroke-dasharray="1.5 2.2" stroke-width="9"/><path d="M10 44 H60 L68 30 L76 46 H80"/><path d="M150 14 Q162 40 150 66 M162 10 Q176 40 162 70 M174 8 Q190 40 174 72" opacity=".7"/></g><circle cx="110" cy="40" r="8" fill="currentColor"/><circle id="konE" cx="113" cy="37" r="3" fill="#04101e"/></svg></div><div class="ksc"><div class="g"></div><svg viewBox="0 0 200 100" preserveAspectRatio="none"><path d="'+SCP+'" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></div><div class="kga"><i>SIG</i><svg viewBox="0 0 100 60"><path d="M12 52 A40 40 0 0 1 88 52" fill="none" stroke="#ffb347" stroke-width="3" stroke-dasharray="2 5"/><path d="M12 52 A40 40 0 0 1 88 52" fill="none" stroke="#ffb347" stroke-width="1.2"/><line id="konN" x1="50" y1="54" x2="50" y2="18" stroke="#ffd23f" stroke-width="3"/></svg></div></div></div></div>'+
+ '<div class="kx"><span><b>▮</b> ▲▼ VÆLG · ▶ ÅBN · ◀ TILBAGE</span><span id="konS">SCANNING...</span></div>';
+ $('menu').appendChild(k);
+ k.addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(li){mSel=+li.dataset.i;const x=mItems[mSel];if(x&&x.a)x.a()}});return k}
+function konClock(){const e=$('konC');if(!e)return;const d=new Date();const up=Math.floor((Date.now()-KT0)/1000);const hh=$('konH');if(hh){const hx=n=>Array.from({length:n},()=>'0123456789ABCDEF'[Math.random()*16|0]).join('');hh.textContent='TID: '+d.toTimeString().slice(0,8)+' // '+two(d.getDate())+'.'+two(d.getMonth()+1)+'.'+d.getFullYear()+' // '+hx(4)+':'+hx(6)+'\nSEKT NØGLE: '+hx(2)+':'+hx(2)+':'+hx(2)+' // '+hx(8)+':'+hx(4)+'(STE:10:1)'}const nn=$('konN');if(nn){nn.setAttribute('transform','rotate('+(-35+Math.random()*50).toFixed(0)+' 50 54)')}e.textContent=d.toTimeString().slice(0,8)+'\n'+two(d.getDate())+'.'+two(d.getMonth()+1)+'.'+d.getFullYear()+'\nT+'+two(Math.floor(up/3600))+':'+two(Math.floor(up/60)%60)+':'+two(up%60)}
+function konLog(){const e=$('konG');if(!e)return;const c=CHANNELS[st.ch];let now='';try{now=cur&&cur.it?(cur.it.t||cur.it.big||''):''}catch(_){}
+ let weak=false;try{const n=navigator.connection;weak=navigator.onLine===false||(n&&n.downlink&&n.downlink<2)}catch(_){}
+ const hx=()=>Array.from({length:7},()=>('0000'+Math.floor(Math.random()*65536).toString(16)).slice(-4).toUpperCase()+('00'+Math.floor(Math.random()*999)).slice(-3)).join('  ');
+ e.innerHTML='<s>'+hx()+'</s>'+esc('LINK GENOPRETTET...\nSIGNAL: '+(weak?'SVAGT - INTERFERENS':'STÆRKT')+'\nDATAPAKKER: SIKRE'+'\n')+'<u>'+esc('kanal = P'+(c?c.no:'--')+' '+(c?c.name:'')+'\nnu: '+String(now).slice(0,46))+'</u>'}
+const KHEAD={kon3:['KARINCATUBE SANAYİ (TM) VERİ HATTI','&quot;SALON TV GÜVENLİK VE BİLGİ SİSTEMİ&quot;<br>SYS_OP: SALON-111 // PORT-404','&gt; FORBINDELSE AKTIV / ONLINE'],kon4:['KARINCATUBE A.Ş. // MULTIBÅNDS-MODTAGER','OPERATÖR GR-4 // TERMINAL_82 // SYS_v6.8','<b>■ ONLINE</b><span>SENSORLINK:<br>AKTIV / SIGNAL LÅST</span>'],kon6:['ANT 2600 // SEZGİSEL ANTEN BİLGİSAYARI','','<i class="lamp"></i>'],kon7:['KARINCATUBE SİSTEM // KIRMIZI HUD &amp; TERMİNAL','M-26 SİNYAL &amp; VERİ MODÜLÜ // SYS_v7.0','<b>■ ONLINE</b><span>MÅLSØGNING...<br>(SØGER SIGNAL...)</span>'],kon5:['KARINCA','Anten Sinyal &amp; Veri Terminali // VER_v7.0','■ ONLINE / LINK ACTIVE<br>■ SIGNAL: STÆRK<br><small>SØGER EFTER SPOR...</small>']};
+function konHead(k){const s=st.menuStyle;if(k.dataset.h==s)return;k.dataset.h=s;const H=KHEAD[s];if(!H)return;k.querySelector('.kb3').innerHTML=H[0];k.querySelector('.ks3').innerHTML=H[1];k.querySelector('.ko3').innerHTML=H[2]}
+const RAIN={t:0,c:null};
+function konRain(){const k=$('kon');if(!k)return;let c=RAIN.c;if(!c){c=RAIN.c=document.createElement('canvas');c.id='konRain';k.insertBefore(c,k.firstChild)}
+ const on=st.menuStyle==='kon5'&&menuOpen();c.style.display=st.menuStyle==='kon5'?'block':'none';if(!on){clearInterval(RAIN.t);RAIN.t=0;return}if(RAIN.t)return;
+ const W=c.width=320,Hh=c.height=180,fs=9,cols=Math.floor(W/fs);const y=Array.from({length:cols},()=>Math.random()*Hh/fs|0);const x=c.getContext('2d');x.fillStyle='#010a04';x.fillRect(0,0,W,Hh);const CH='0123456789ABCDEFXYZ+-*=<>|:.#@$%&';
+ RAIN.t=setInterval(()=>{if(!menuOpen()||st.menuStyle!=='kon5'){clearInterval(RAIN.t);RAIN.t=0;return}x.fillStyle='rgba(1,10,4,.16)';x.fillRect(0,0,W,Hh);x.font=fs+'px monospace';for(let i=0;i<cols;i++){x.fillStyle=Math.random()<.08?'#d8ffd0':'#2fdc4a';x.fillText(CH[Math.random()*CH.length|0],i*fs,y[i]*fs);if(y[i]*fs>Hh&&Math.random()>.94)y[i]=0;y[i]++}},90)}
+function konSize(){const k=$('kon');if(!k)return;const r=$('menu').getBoundingClientRect();if(!r.height)return;k.style.setProperty('--u',(Math.min(r.height,r.width*.5625)/100).toFixed(3)+'px');k.classList.toggle('nar',r.width<r.height*1.05)}
+window.addEventListener('resize',()=>{try{konSize()}catch(e){}});
+function konRender(){const k=konEl();k.className=({kon2:'k2',kon3:'k3',kon4:'k3 k4',kon5:'k3 k5',kon6:'k3 k6',kon7:'k3 k4 k7'})[st.menuStyle]||'k1';konHead(k);konHtml();konSize();konRain();
+ mItems=menuList();if(!mItems.length)mItems=[{l:'(tom)',a:nop}];mSel=(mSel+mItems.length)%mItems.length;
+ const main=mMode=='main';let L,par=-1;if(main)L=mItems;else{const m=mMode;mMode='main';try{L=konMain()}finally{mMode=m}par=KPAR(m)}
+ $('konL').innerHTML=L.map((x,i)=>'<li '+(main?'data-i="'+i+'" ':'')+'class="'+(main&&i==mSel?'sel':(!main&&i==par?'par':''))+'">'+esc(x.l)+'<em>'+(KICO[x.l]||'◇')+'</em></li>').join('');$('konLT').textContent=k3x()?'Systemvalg':'TERMINAL';
+ const G={};try{for(const x of rcGuide())G[x[0]]=x[3]}catch(e){}
+ let h='',title='';
+ if(main){title=k3x()?'Kanalliste / Feed list':'Kanalliste (Channels)';const c0=CHANNELS[st.ch];const V=CHANNELS.filter(c=>vis(c)&&!c.list&&!c.tmp&&(!c.ero||eroOK));const i0=Math.max(0,V.indexOf(c0));const W=k3x()?6:8;const a=Math.max(0,Math.min(i0-3,V.length-W));
+  const pm=KPREV[(mItems[mSel]||{}).l];let P=null;if(pm){mMode=pm;try{P=menuList()}catch(e){P=null}finally{mMode='main'}}
+  if(P&&P.length){title=(mItems[mSel].l);P.slice(0,W).forEach((x,i)=>{h+='<li>'+esc(two(i+1))+' | '+esc(x.l)+(x.r?' <i>- '+esc(String(x.r).slice(0,40))+'</i>':'')+'</li>'});if(P.length>W)h+='<li class="more">▼ '+(P.length-W)+' flere</li>'}
+  else for(const c of V.slice(a,a+W)){const n=G[c.no]||'';h+='<li class="'+(c===c0?'on':'')+'">CH-'+esc(String(c.no).padStart(2,'0'))+' | '+esc(c.name)+(c===c0?' <i>- AKTIV</i>':(n?' <i>- '+esc(String(n).slice(0,40))+'</i>':''))+'</li>'}}
+ else{const pg=tmPage();title=(window.__kaTitle&&__kaTitle())||(window.__rvTitle&&__rvTitle())||KTITLE[mMode]||(mMode=='grp'?(mGrp=='★'?'Mine favoritter':String(mGrp||'')):mMode=='setc'?'Indstillinger · '+TMCATS[TM.cat][0]:(TMTITLE[pg]&&pg!=100?TMTITLE[pg]:'Værktøjer'));
+  const N=mItems.length,W=k3x()?6:7;let a=0,b=N;if(N>W+1){a=Math.max(0,Math.min(mSel-3,N-W));b=a+W}
+  if(a>0)h+='<li class="more">▲ '+a+' flere</li>';
+  for(let i=a;i<b;i++){const x=mItems[i];let r=x.r||'',code;if(x.chi!=null&&CHANNELS[x.chi]){const ch=CHANNELS[x.chi];code='CH-'+String(ch.no).padStart(2,'0');if(!r)r=G[ch.no]||''}else code=two(i+1);
+   h+='<li data-i="'+i+'" class="'+(i==mSel?'sel':'')+'">'+esc(code)+' | '+esc(x.l)+(r?' <i>- '+esc(String(r).slice(0,44))+'</i>':'')+'</li>'}
+  if(b<N)h+='<li class="more">▼ '+(N-b)+' flere · '+(mSel+1)+'/'+N+'</li>'}
+ try{const sc=k.querySelector('.ksc');const x=mItems[mSel];let u='';if(!main&&x&&x.chi!=null&&CHANNELS[x.chi]&&st.kprev!==false){const ch=CHANNELS[x.chi];const p=locate(ch,now());u=ovThumb(ch.items[p[0]])||''}sc.style.backgroundImage=u?'url("'+String(u).replace(/["\\]/g,'')+'")':'';sc.classList.toggle('th',!!u)}catch(e){}
+ $('konT').textContent=title;$('konR').innerHTML=h;$('konS').textContent=TM.num?'SIDE '+(TM.num+'___').slice(0,3):'SCANNING...';konClock();konLog()}
+{const _tr=tmRender;tmRender=function(){const k=konOn();$('menu').classList.toggle('kon',k);if(!k)return _tr.apply(this,arguments);try{konRender()}catch(e){$('menu').classList.remove('kon');try{logErr('kon: '+e.message)}catch(_){}return _tr.apply(this,arguments)}}}
+setInterval(()=>{try{if(menuOpen()&&konOn()){konClock();if(Date.now()%4000<1000)konLog()}}catch(e){}},1000);
+try{I18.unshift(['Program/Kanaler','Shows/Channels','Emisión/Canales'],['Systemdata','System data','Datos del sistema'],['Arkiv / Bånd','Archive / Tapes','Archivo / Cintas'],['Kommunikation','Communication','Comunicación'],['Reservestrøm','Backup power','Energía de reserva'],['Kanalliste (Channels)','Channel list','Lista de canales'],['Kanaler på båndet','Channels on air','Canales en antena'],['Kanalgrupper','Channel groups','Grupos de canales'],['Aktiv kanal','Active channel','Canal activo'],['Bånd i arkivet','Tapes in archive','Cintas en archivo'],['Oppetid','Uptime','Tiempo activo'],['Fejl i loggen','Errors in log','Errores en el registro'],['🎬 Auteur-arkivet','🎬 Auteur archive','🎬 Archivo de autores'],['📱 Telefon-fjernbetjening','📱 Phone remote','📱 Mando del teléfono']);I18S.length=0;I18S.push(...I18.slice().sort((a,b)=>b[0].length-a[0].length))}catch(e){}
+}catch(e){try{logErr('v6.4: '+e.message)}catch(_){}}
+
+/* ===== v6.5: tema på nyhedsbjælke + kanalskilt, Dagens overraskelse, Verdensturen, Endeløst arkiv, Radiovæg ===== */
+try{
+{const T=[['html.uth-term','#021307','#6dff8a','#6dff8a','#021307'],['html.uth-amber','#0b0c04','#ffb62b','#ffb62b','#0b0c04'],['html.uth-rum','#06140d','#7dff9a','#ffb300','#021a0c'],['html.uth-fjul','#3a0a0d','#fff3d6','#ffcf5c','#4a0d10'],['html.uth-midnat','#0a0312','#e9d5ff','#6d28d9','#fff'],['html.uth-arkade','#140428','#22f3ff','#ff3df2','#fff'],['html.uth-atom','#031008','#5dff9b','#ffd23f','#031008'],
+ ['html.kon-k1','#07130c','#c9f7c6','#ffcf96','#0a120c'],['html.kon-k2','#0a100b','#ffdba6','#ffdba6','#0a120c'],['html.kon-k3','#04140a','#7dff7a','#ffd23f','#04140a'],['html.kon-k4','#06101e','#a8ecf7','#ff4d5a','#fff'],['html.kon-k5','#010a04','#b9ffb2','#b9ffb2','#021407'],['html.kon-k6','#000','#fff','#ff9f1c','#000'],['html.kon-k7','#170404','#ff4a3a','#ff4a3a','#170404']];
+ let c='';for(const [s,bg,fg,lb,lf] of T){const kon=/kon-/.test(s);
+  c+=s+' .ticker{background:'+bg+'!important;border-top:2px solid '+fg+'!important;color:'+fg+'!important;text-shadow:0 0 6px '+fg+'}'+
+     s+' .ticker b{background:'+lb+'!important;color:'+lf+'!important;text-shadow:none}'+
+     s+' #chOsd{color:'+fg+'!important;text-shadow:0 0 8px '+fg+'!important;background:'+bg+'!important;border:2px solid '+fg+';padding:.12em .5em .16em;'+(kon?'letter-spacing:.06em;text-transform:uppercase;':'')+'}'+
+     s+' #chOsd small{color:'+lb+'!important}'+
+     s+' .third{background:'+bg+'!important;border:2px solid '+fg+'!important;border-left:6px solid '+lb+'!important;color:'+fg+'!important}'+s+' .third span{color:'+lb+'!important}'+s+' .third strong{'+(kon||/term|amber|atom|rum/.test(s)?'font:400 clamp(17px,2.8vw,32px)/1.1 VT323,monospace!important;':'')+'}\n'}
+ c+='html.uth-fjul .ticker,html.uth-fjul #chOsd{font-family:Rubik,sans-serif!important;text-shadow:none!important}html.kon-k3 .ticker b{background:linear-gradient(90deg,#ffd23f,#b6ff6a)!important}html.kon-k2 .ticker b::before,html.kon-k1 .ticker b::before,html.kon-k3 .ticker b::before{content:"> "}#chOsd:empty{border:0!important;background:none!important;padding:0!important}';
+ const s=document.createElement('style');s.textContent=c;document.head.appendChild(s)}
+
+/* --- daglige selvsøgende kanaler --- */
+const dayNo=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const BADT=/reaction|#shorts|shorts|tutorial|how to|ranked|unboxing|review|trailer|podcast/i;
+function mkDaily(o){let S={};try{S=JSON.parse(localStorage.getItem(o.id)||'{}')||{}}catch(e){}let busy=false;
+ const th=()=>{const n=o.themes.length,i0=(dayNo()*o.step+o.seed)%n;if(!o.vote)return o.themes[i0];const V=st.ovr||{};const liked=o.themes.filter(t=>V[t[0]]>0);if(liked.length&&dayNo()%3==0)return liked[dayNo()%liked.length];for(let k=0;k<n;k++){const t=o.themes[(i0+k)%n];if(!(V[t[0]]<0))return t}return o.themes[i0]};
+ const ch={name:o.name,short:o.short,color:o.color,g57:1,seed:o.seed,build(r){const L=S.L||[];if(!L.length)return[{k:'c',d:30,big:o.name,sub:IS_WEB?'Denne kanal findes kun i TV-appen':'Henter dagens program …'}];const out=[];const PR=[['Global Journeys','Kopenhag sokaklarından yürüyüş ve röportajlar'],['BA. Dågæn','Danimarka’nın tuhaf hâlleri · kuzey mizahı']].map(p=>{const c=CHANNELS.find(x=>x.name==p[0]);return c?{k:'c',d:7,big:p[0].toUpperCase()+' · P'+c.no,sub:p[1]+' · kanalı KarıncaTube’da izle'}:null}).filter(Boolean);shuffle(L,r).forEach((p,i)=>{if(i%5==0)out.push({k:'c',d:6,big:S.t||o.name,sub:o.sub});else if(i%5==3&&PR.length)out.push(PR[(i/5|0)%PR.length]);out.push(Y(p))});return out}};
+ prepCh(ch);if(!IS_WEB)CHANNELS.push(ch);
+ async function load(){if(IS_WEB||busy||S.d==dayNo())return;busy=true;try{const T=th();const seen=new Set(),L=[];
+  for(const q of T[1]){try{const d=ytParse(await (await fetch('https://www.youtube.com/results?hl=en&search_query='+encodeURIComponent(q))).text());if(!d)continue;
+   ytItems(d,24).filter(x=>x[1]>=180&&x[1]<=5400&&!seen.has(x[0])&&!BADT.test(x[2])).slice(0,7).forEach(x=>{seen.add(x[0]);L.push([x[0],x[1],String(x[2]).slice(0,70)])})}catch(e){}}
+  if(L.length>=4){S={d:dayNo(),t:T[0],L};try{localStorage.setItem(o.id,JSON.stringify(S))}catch(e){}prepCh(ch);if(st.on&&CHANNELS[st.ch]===ch)tune()}}catch(e){}busy=false}
+ setTimeout(load,o.delay);setInterval(load,1800e3);ch.__load=()=>{S.d=0;return load()};ch.__th=th;ch.__S=()=>S;return ch}
+
+const OVT=[['Tog set fra førerhuset',['cab ride train 4k','train drivers view scenic']],['Fyrtårne & hav',['lighthouse documentary','lighthouse storm waves']],['Gamle håndværk',['traditional craftsmanship documentary','old craftsman at work']],['Dybhavet',['deep sea creatures documentary','ocean exploration footage']],['Rumfart',['space documentary nasa footage','apollo mission footage restored']],['Vulkaner',['volcano eruption documentary','lava flow 4k']],['Modeltog & miniaturer',['model railway layout tour','miniature world tour']],['Gadekøkkener',['street food tour','night market food']],['Jazz live',['jazz live concert full','jazz club live session']],['Nordlys',['northern lights real time 4k','aurora borealis timelapse']],['Gamle computere',['vintage computer restoration','retro computing documentary']],['Sådan bliver det lavet',['how it is made factory process','factory production process']],['Skibe & havne',['ship bridge view sailing','container ship time lapse']],['Urmagerens værksted',['watchmaker restoration','clock repair workshop']],['Dyreliv i Afrika',['african wildlife documentary 4k','safari wildlife footage']],['København før i tiden',['København gamle optagelser','Copenhagen old footage']],['Bjerge',['mountain climbing documentary','alps hiking 4k']],['Stumfilmens komikere',['silent comedy short film 1920s','silent film comedy restored']],['Kanalbåde & slow TV',['narrowboat canal journey','slow tv boat journey']],['Byggeri i time-lapse',['construction time lapse','bridge building time lapse']],['Restaurering',['restoration old tool','furniture restoration workshop']],['Bier & biavl',['beekeeping documentary','bees close up nature']],['Storme & vejr',['storm chasing footage','thunderstorm time lapse 4k']],['Klassiske koncerter',['symphony orchestra live concert','piano recital live']],['Dukketeater & marionetter',['marionette theatre performance','puppet theater traditional']],['Veteranbiler',['classic car restoration','vintage car rally']],['Fra cockpittet',['cockpit view landing 4k','pilot view flight']],['Akvarier & koralrev',['coral reef 4k','aquarium relaxing 4k']],['Skovens lyde',['forest ambience 4k','forest walk nature sounds']],['Arkitektur',['architecture documentary','modern architecture house tour']],['Keramik & glas',['pottery throwing wheel','glassblowing artist']],['Cirkus & artister',['circus performance classic','juggling acrobat performance']],['Sejlads',['sailing ocean crossing','sailing documentary']],['Brød & bagning',['artisan bakery bread making','baking traditional bread']],['Togstationer i verden',['train station walk tour','railway documentary']],['Øer i Nordatlanten',['Faroe Islands 4k','Iceland landscape 4k']],['Japanske haver',['japanese garden 4k','kyoto garden walk']],['Vinter & sne',['snowfall walk 4k','winter cabin ambience']],['Gamle tegnefilm',['public domain cartoon 1930s','classic cartoon 1940s public domain']],['Markeder & basarer',['bazaar market walk','flea market tour']],['Kort & opdagelsesrejser',['history of maps documentary','explorers documentary']],['Dans fra hele verden',['traditional folk dance performance','ballet performance full']]];
+window.__mkDaily=mkDaily;const OVCH=mkDaily({vote:1,id:'ovr65',name:'Dagens overraskelse',short:'OVERRASK',color:'#00838f',seed:5,step:11,themes:OVT,sub:'Et nyt tema hver dag · fundet af AntTube selv',delay:150000});
+
+const VTL=[['Japan','Tokyo'],['Italien','Rom'],['Marokko','Marrakech'],['Island','Reykjavik'],['Peru','Cusco'],['Indien','Jaipur'],['Portugal','Lissabon'],['Vietnam','Hanoi'],['Grækenland','Athen'],['Mexico','Mexico City'],['Norge','Bergen'],['Tyrkiet','Istanbul'],['Skotland','Edinburgh'],['Egypten','Kairo'],['Sydkorea','Seoul'],['Spanien','Sevilla'],['Cuba','Havana'],['Nepal','Kathmandu'],['Frankrig','Paris'],['Thailand','Bangkok'],['Argentina','Buenos Aires'],['Georgien','Tbilisi'],['Østrig','Wien'],['Kenya','Nairobi'],['Irland','Dublin'],['Usbekistan','Samarkand'],['Tjekkiet','Prag'],['Brasilien','Rio de Janeiro'],['Sverige','Stockholm'],['Jordan','Amman'],['Canada','Montreal'],['Indonesien','Bali'],['Ungarn','Budapest'],['Etiopien','Addis Ababa'],['Holland','Amsterdam'],['Colombia','Cartagena'],['Finland','Helsinki'],['Sri Lanka','Colombo'],['Polen','Krakow'],['New Zealand','Queenstown'],['Schweiz','Luzern'],['Tunesien','Tunis'],['Kroatien','Dubrovnik'],['Filippinerne','Manila'],['Belgien','Brugge'],['Chile','Valparaiso'],['Estland','Tallinn'],['Senegal','Dakar'],['Taiwan','Taipei'],['Færøerne','Torshavn'],['Grønland','Nuuk'],['Malta','Valletta'],['Australien','Sydney'],['Sydafrika','Cape Town'],['Rumænien','Brasov'],['Bolivia','La Paz'],['Singapore','Singapore'],['Bhutan','Thimphu'],['Tyskland','Berlin'],['England','London']];
+const VTCH=mkDaily({id:'vtur65',name:'Verdensturen',short:'VERDEN',color:'#2e7d32',seed:3,step:7,themes:VTL.map(([l,c])=>['I dag: '+l+' · '+c,[c+' walking tour 4k',c+' traditional music live',c+' travel documentary']]),sub:'Et nyt land hver dag · gåture, musik og film',delay:190000});
+
+/* --- Endeløst arkiv (archive.org) --- */
+const EAC=[['prelinger','Prelinger-arkivet'],['classic_cartoons','Klassiske tegnefilm'],['newsandpublicaffairs','Nyhedsfilm'],['silent_films','Stumfilm'],['classic_tv_commercials','Gamle TV-reklamer'],['educationalfilms','Undervisningsfilm'],['home_movies','Smalfilm'],['avgeeks','AV Geeks-arkivet'],['sports','Sportsfilm'],['mst3k','Kultfilm'],['film_noir','Film noir'],['SciFi_Horror','Sci-fi & gys']];
+let EAS={};try{EAS=JSON.parse(localStorage.getItem('eark65')||'{}')||{}}catch(e){}
+const EACH={name:'Endeløst arkiv',short:'ARKIV ∞',color:'#5d4037',g57:1,seed:65,build(r){const L=EAS.L||[];if(!L.length)return[{k:'c',d:30,big:'Endeløst arkiv',sub:'Henter dagens fund fra Internet Archive …'}];const o=[];shuffle(L,r).forEach((p,i)=>{if(i%4==0)o.push({k:'c',d:6,big:'Endeløst arkiv',sub:(EAS.t||'')+' · Internet Archive'});o.push(V(p))});return o}};
+prepCh(EACH);CHANNELS.push(EACH);
+const eaLen=x=>{if(x==null)return 0;const s=String(x);if(/^\d+(\.\d+)?$/.test(s))return Math.round(+s);const p=s.split(':').map(Number);if(p.some(isNaN))return 0;return p.reduce((a,b)=>a*60+b,0)};
+let eaBusy=false;
+async function eaLoad(){if(eaBusy||EAS.d==dayNo())return;eaBusy=true;try{const C=EAC[(st.eaPick!=null&&EAC[st.eaPick])?st.eaPick:(dayNo()*5+2)%EAC.length];const pg=1+(dayNo()*13)%25;
+ const j=await (await fetch('https://archive.org/advancedsearch.php?q='+encodeURIComponent('collection:'+C[0]+' AND mediatype:movies')+'&fl[]=identifier&fl[]=title&fl[]=year&rows=40&page='+pg+'&output=json')).json();
+ const D=shuffle(((j.response||{}).docs||[]).slice(),rng(dayNo())).slice(0,16);const L=[];
+ for(const d of D){if(L.length>=10)break;try{const m=await (await fetch('https://archive.org/metadata/'+encodeURIComponent(d.identifier))).json();const F=(m.files||[]).filter(f=>/\.mp4$/i.test(f.name||'')&&eaLen(f.length)>=60&&eaLen(f.length)<=5400);if(!F.length)continue;F.sort((a,b)=>(+a.size||0)-(+b.size||0));const f=F[0];
+  L.push([d.identifier,f.name,eaLen(f.length),String(Array.isArray(d.title)?d.title[0]:d.title||d.identifier).slice(0,70),+String(d.year||'').slice(0,4)||null])}catch(e){}}
+ if(L.length>=3){EAS={d:dayNo(),t:C[1],L};try{localStorage.setItem('eark65',JSON.stringify(EAS))}catch(e){}prepCh(EACH);if(st.on&&CHANNELS[st.ch]===EACH)tune()}}catch(e){}eaBusy=false}
+setTimeout(eaLoad,IS_WEB?12000:110000);setInterval(eaLoad,1800e3);
+
+/* --- Radiovæg (radio-browser.info) --- */
+const RVL=[['DK','🇩🇰 Danmark'],['SE','🇸🇪 Sverige'],['NO','🇳🇴 Norge'],['FI','🇫🇮 Finland'],['IS','🇮🇸 Island'],['FO','🇫🇴 Færøerne'],['GL','🇬🇱 Grønland'],['DE','🇩🇪 Tyskland'],['GB','🇬🇧 Storbritannien'],['IE','🇮🇪 Irland'],['FR','🇫🇷 Frankrig'],['ES','🇪🇸 Spanien'],['IT','🇮🇹 Italien'],['PT','🇵🇹 Portugal'],['NL','🇳🇱 Holland'],['PL','🇵🇱 Polen'],['GR','🇬🇷 Grækenland'],['TR','🇹🇷 Tyrkiet'],['US','🇺🇸 USA'],['CA','🇨🇦 Canada'],['BR','🇧🇷 Brasilien'],['AR','🇦🇷 Argentina'],['MX','🇲🇽 Mexico'],['CU','🇨🇺 Cuba'],['JP','🇯🇵 Japan'],['KR','🇰🇷 Sydkorea'],['IN','🇮🇳 Indien'],['AU','🇦🇺 Australien'],['ZA','🇿🇦 Sydafrika'],['MA','🇲🇦 Marokko']];
+const RV={c:null,L:[],cache:{}};
+async function rvOpen(cc,nm){showOsdMsg('📻 HENTER STATIONER …');try{let L=RV.cache[cc];if(!L){const j=await (await fetch('https://de1.api.radio-browser.info/json/stations/search?countrycode='+cc+'&limit=60&order=clickcount&reverse=true&hidebroken=true')).json();
+  const seen=new Set();L=[];for(const s of j){const u=String(s.url_resolved||s.url||'');if(!/^https?:\/\//i.test(u)||(IS_WEB&&!/^https:/i.test(u)))continue;const n=String(s.name||'').trim().slice(0,40);if(!n||seen.has(n.toLowerCase()))continue;seen.add(n.toLowerCase());L.push([n,u,String(s.tags||'').split(',')[0].slice(0,18)])}RV.cache[cc]=L}
+  if(!L.length){showOsdMsg('📻 INGEN STATIONER FUNDET');return}RV.c=nm;RV.L=L;mMode='krads';mSel=0;if(!menuOpen())openMenu();mMode='krads';mSel=0;renderMenu()}catch(e){showOsdMsg('📻 RADIOLISTEN SVARER IKKE')}}
+function rvRows(){const fv=st.rfav||[];if(mMode=='krad')return[{l:'★ Mine stationer ('+fv.length+')',r:'▸',a:()=>{if(!fv.length){showOsdMsg('📻 INGEN FAVORITTER · TRYK ▶ PÅ EN STATION');return}RV.c='Mine stationer';RV.L=fv.slice();mMode='krads';mSel=0;renderMenu()}},...RVL.map(([cc,n])=>({l:n,r:'▸',a:()=>rvOpen(cc,n)}))];if(mMode=='krads')return RV.L.map(([n,u,t])=>({l:(fv.some(f=>f[1]==u)?'★ ':'📻 ')+n,r:t||'',rv:[n,u,t],a:()=>{closeMenu();window.__rvNow={n,t:Date.now()};tmpPlay(u,n)}}));return null}
+window.__rvTitle=()=>mMode=='krad'?'Radiovæg':mMode=='krads'?'Radio · '+(RV.c||''):'';
+{const _ml65=menuList;menuList=function(){const r=rvRows();if(r)return r;const L=_ml65.apply(this,arguments);try{if(mMode=='tools'&&!document.documentElement.classList.contains('simple')){const i=L.findIndex(x=>x&&x.l=='📼 VHS-hylden');L.splice(i>=0?i+1:L.length,0,{l:'📻 Radiovæg · hele verden',r:'▸',a:()=>{mMode='krad';mSel=0;renderMenu()}},...(IS_WEB?[]:[{l:'🎁 Dagens overraskelse',r:'P'+OVCH.no,a:()=>{closeMenu();setCh(CHANNELS.indexOf(OVCH))}},{l:'🌍 Verdensturen',r:'P'+VTCH.no,a:()=>{closeMenu();setCh(CHANNELS.indexOf(VTCH))}}]),{l:'🗄 Endeløst arkiv',r:'P'+EACH.no,a:()=>{closeMenu();setCh(CHANNELS.indexOf(EACH))}})}}catch(e){}return L}}
+{const _tb=tmBack;tmBack=function(){if(mMode=='krads'){mMode='krad';mSel=0;renderMenu();return}if(mMode=='krad'){mMode='tools';mSel=0;renderMenu();return}return _tb.apply(this,arguments)}}
+{const _kb=window.KE_back;window.KE_back=function(){try{if(!modal&&menuOpen()&&!tmOn()&&(mMode=='krad'||mMode=='krads')){mMode=mMode=='krads'?'krad':'tools';mSel=0;renderMenu();return 'ok'}}catch(e){}return _kb.apply(this,arguments)}}
+{const _sd65=sayDo;sayDo=function(q){const x=String(q||'').toLowerCase();if(/radiov(æ|ae)g/.test(x)){if(!menuOpen())openMenu();mMode='krad';mSel=0;renderMenu();return}if(!IS_WEB&&/overrask/.test(x)){setCh(CHANNELS.indexOf(OVCH));return}if(!IS_WEB&&/verdenstur/.test(x)){setCh(CHANNELS.indexOf(VTCH));return}if(/endel(ø|o)st arkiv/.test(x)){setCh(CHANNELS.indexOf(EACH));return}return _sd65.apply(this,arguments)}}
+try{I18.unshift(['Dagens overraskelse','Surprise of the day','Sorpresa del día'],['Verdensturen','World tour','Vuelta al mundo'],['Endeløst arkiv','Endless archive','Archivo infinito'],['📻 Radiovæg · hele verden','📻 Radio wall · the whole world','📻 Muro de radio · todo el mundo'],['🎁 Dagens overraskelse','🎁 Surprise of the day','🎁 Sorpresa del día'],['🌍 Verdensturen','🌍 World tour','🌍 Vuelta al mundo'],['🗄 Endeløst arkiv','🗄 Endless archive','🗄 Archivo infinito'],['Radiovæg','Radio wall','Muro de radio'],['Systemvalg','System options','Opciones del sistema']);I18S.length=0;I18S.push(...I18.slice().sort((a,b)=>b[0].length-a[0].length))}catch(e){}
+window.__v65={OVCH,VTCH,EACH,EAC,eaForce:()=>{EAS.d=0;return eaLoad()},eaT:()=>EAS.t};renumber();
+}catch(e){try{logErr('v6.5: '+e.message)}catch(_){}}
+
+/* ===== v6.6: piletaster i menuen – ▶ åbner, ◀ går tilbage ===== */
+try{
+const KA={rows:[],bk:null};
+const DANGER=/Sluk|Fjern|Slet|Nulstil|Ryd |Genstart|Power off|Remove|Delete|Reset|Apagar|Quitar|Borrar/i;
+function kaOpen(rows,title){KA.rows=rows;KA.t=title;KA.bk={m:mMode,s:mSel,g:(typeof mGrp!='undefined'?mGrp:null)};mMode='kact';mSel=0;renderMenu()}
+function kaBack(){const b=KA.bk;if(!b){mMode='main';mSel=0}else{mMode=b.m;try{if(b.g!=null)mGrp=b.g}catch(e){}mSel=b.s}renderMenu()}
+window.__kaTitle=()=>mMode=='kact'?(KA.t||''):'';
+{const _ml66=menuList;menuList=function(){if(mMode=='kact')return KA.rows;return _ml66.apply(this,arguments)}}
+{const _tb66=tmBack;tmBack=function(){if(mMode=='kact'){kaBack();return}const pm=mMode;const r=_tb66.apply(this,arguments);try{if(window.__konOn&&__konOn()&&menuOpen()&&mMode=='main'&&pm!='main'&&window.__kpar){const i=__kpar(pm);if(i>=0){mSel=i;renderMenu()}}}catch(e){}return r}}
+{const _kb66=window.KE_back;window.KE_back=function(){try{if(!modal&&menuOpen()&&mMode=='kact'){kaBack();return 'ok'}}catch(e){}return _kb66.apply(this,arguments)}}
+const _r66=ACT.right,_l66=ACT.left;
+ACT.right=function(){if(!menuOpen()||modal)return _r66.apply(this,arguments);const x=mItems[mSel];if(!x)return;
+ if(x.chi!=null&&CHANNELS[x.chi]){const c=CHANNELS[x.chi];const fav=()=>(st.fav||[]).includes(c.name),hid=()=>(st.hid||[]).includes(c.name);const ok=x.a;
+  const mk=()=>[{l:'▶ Se '+c.name,r:'P'+c.no,a:()=>{ok()}},{l:'★ Favorit',r:fav()?'TIL':'FRA',a:()=>{togList('fav',c.name);KA.rows=mk();renderMenu()}},{l:'🚫 Skjul kanal',r:hid()?'SKJULT':'VIST',a:()=>{togList('hid',c.name);KA.rows=mk();renderMenu()}}];kaOpen(mk(),c.name);return}
+ if(x.li!=null){const i=x.li,ok=x.a;kaOpen([{l:'▶ Afspil',a:()=>{ok()}},{l:'🗑 Fjern fra Min liste',a:()=>{st.mylist.splice(i,1);save();KA.bk&&(KA.bk.s=Math.max(0,KA.bk.s-1));kaBack()}}],String(x.l||'').slice(0,40));return}
+ if(x.rv){const r=x.rv,ok=x.a;const isF=()=>(st.rfav||[]).some(f=>f[1]==r[1]);const mk=()=>[{l:'▶ Afspil',a:()=>{ok()}},{l:'★ Favorit',r:isF()?'TIL':'FRA',a:()=>{st.rfav=st.rfav||[];if(isF())st.rfav=st.rfav.filter(f=>f[1]!=r[1]);else st.rfav.push(r);save();KA.rows=mk();renderMenu()}}];kaOpen(mk(),r[0]);return}
+ if(DANGER.test(String(x.l||''))){showOsdMsg('TRYK OK FOR AT BEKRÆFTE');return}
+ if(x.a)x.a()};
+ACT.left=function(){if(!menuOpen()||modal)return _l66.apply(this,arguments);window.KE_back()};
+try{const p=document.querySelector('#menu .mbox>p');if(p)p.textContent='▲▼ vælg · ▶ / OK åbn · ◀ tilbage'}catch(e){}
+try{I18.unshift(['▲▼ vælg · ▶ / OK åbn · ◀ tilbage','▲▼ choose · ▶ / OK open · ◀ back','▲▼ elegir · ▶ / OK abrir · ◀ atrás'],['★ Favorit','★ Favourite','★ Favorito'],['🚫 Skjul kanal','🚫 Hide channel','🚫 Ocultar canal'],['▶ Afspil','▶ Play','▶ Reproducir'],['🗑 Fjern fra Min liste','🗑 Remove from My list','🗑 Quitar de Mi lista'],['TRYK OK FOR AT BEKRÆFTE','PRESS OK TO CONFIRM','PULSA OK PARA CONFIRMAR']);I18S.length=0;I18S.push(...I18.slice().sort((a,b)=>b[0].length-a[0].length))}catch(e){}
+}catch(e){try{logErr('v6.6: '+e.message)}catch(_){}}
+
+/* ===== v6.7: valgfrit app-ikon ===== */
+try{
+const ICN=[['Orig','ORIGINAL'],['A','KONSOL GRØN'],['B','KONSOL RAV'],['C','KONSOL ATOM'],['D','RETRO-TV']];
+const icOk=()=>!!(window.AntTV&&AntTV.setIcon);
+function icCycle(){const i=ICN.findIndex(x=>x[0]==(st.icon||'Orig'));const n=ICN[(i+1)%ICN.length];st.icon=n[0];save();try{AntTV.setIcon(n[0])}catch(e){}showOsdMsg('🖼 APP-IKON: '+n[1]+' · SES PÅ STARTSKÆRMEN OM LIDT');if(menuOpen())renderMenu()}
+{const _ml67=menuList;menuList=function(){const L=_ml67.apply(this,arguments);try{if(icOk()&&(mMode=='tools'||mMode=='kpow')){const n=(ICN.find(x=>x[0]==(st.icon||'Orig'))||ICN[0])[1];const it={l:'🖼 App-ikon',r:n,a:icCycle};if(mMode=='tools'){const i=L.findIndex(x=>x&&x.l=='📻 Radiovæg · hele verden');L.splice(i>=0?i:L.length,0,it)}else L.splice(Math.max(0,L.length-1),0,it)}}catch(e){}return L}}
+try{I18.unshift(['🖼 App-ikon','🖼 App icon','🖼 Icono de la app']);I18S.length=0;I18S.push(...I18.slice().sort((a,b)=>b[0].length-a[0].length))}catch(e){}
+}catch(e){try{logErr('v6.7: '+e.message)}catch(_){}}
+
+/* ===== v6.8: konsol-opstart, signalkort, logbog, hemmelige koder, kanal-skifter, hurtigmenu ===== */
+try{
+/* --- opstart --- */
+{const s=document.createElement('style');s.textContent='#konBoot{position:absolute;inset:0;z-index:40;display:none;background:#020806;color:#7dff7a;font:400 clamp(14px,3.2vh,34px)/1.25 VT323,monospace;padding:6% 7%;white-space:pre-wrap;text-shadow:0 0 .4em currentColor;letter-spacing:.05em;overflow:hidden}#konBoot.on{display:block}html.kon-k1 #konBoot{color:#c9f7c6;background:#050d08}html.kon-k2 #konBoot{color:#ffdba6;background:#070d09}html.kon-k4 #konBoot{color:#a8ecf7;background:#050b18}html.kon-k5 #konBoot{color:#b9ffb2;background:#010a04}'+
+ '#qb{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);z-index:30;display:none;gap:.5em;padding:.45em .6em;background:rgba(6,8,12,.92);border:2px solid var(--yel,#ffd23f);font:400 clamp(14px,2.6vh,28px)/1 VT323,monospace;color:#fff;white-space:nowrap}#qb.on{display:flex}#qb span{padding:.3em .7em;border:2px solid transparent}#qb span.sel{background:var(--yel,#ffd23f);color:#000}';document.head.appendChild(s)}
+function konBoot(){try{if(!window.__konOn||!__konOn()||st.kboot===false)return;const scr=$('menu').parentElement;let b=$('konBoot');if(!b){b=document.createElement('div');b.id='konBoot';scr.appendChild(b)}
+ const c=CHANNELS[st.ch];const L=['KARINCATUBE VERİ TERMİNALİ · BIOS v6.8','','HUKOMMELSE ........ 640K OK','ANTENNE ........... FUNDET','KANALBÅND ......... '+CHANNELS.length+' KANALER','SIGNALLÅS ......... OK','DATALINK .......... AKTIV','','> INDLÆSER P'+(c?c.no:'--')+' '+(c?String(c.name).toUpperCase():''),'> KLAR_'];
+ b.textContent='';b.classList.add('on');let i=0;clearInterval(konBoot.t);konBoot.t=setInterval(()=>{if(i>=L.length){clearInterval(konBoot.t);setTimeout(()=>b.classList.remove('on'),450);return}b.textContent+=L[i++]+'\n'},210)}catch(e){}}
+{const _p0=power0;power0=function(){const was=st.on;const r=_p0.apply(this,arguments);try{if(!was&&st.on)konBoot()}catch(e){}return r}}
+/* --- logbog --- */
+const dkey=()=>{const d=new Date();return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())};
+setInterval(()=>{try{if(!st.on||document.hidden)return;const c=CHANNELS[st.ch];if(!c)return;st.klog=st.klog||{};const k=dkey();const D=st.klog[k]=st.klog[k]||{};D[c.name]=(D[c.name]||0)+30;const ks=Object.keys(st.klog).sort();while(ks.length>7)delete st.klog[ks.shift()];if(Math.random()<.2)save()}catch(e){}},30000);
+const nop=()=>{};
+function logRows(){const L=st.klog||{};const ks=Object.keys(L).sort().reverse();const R=[];for(const k of ks.slice(0,3)){const E=Object.entries(L[k]).sort((a,b)=>b[1]-a[1]);const tot=E.reduce((a,b)=>a+b[1],0);R.push({l:(k==dkey()?'I DAG':k.slice(8)+'.'+k.slice(5,7))+' · I ALT',r:Math.round(tot/60)+' MIN',a:nop});for(const [n,s] of E.slice(0,k==dkey()?6:3))R.push({l:'   '+n,r:Math.max(1,Math.round(s/60))+' min',a:()=>{const i=CHANNELS.findIndex(c=>c.name==n);if(i>=0){closeMenu();setCh(i)}}})}
+ return R.length?R:[{l:'Logbogen er tom endnu',a:nop}]}
+/* --- signalkort --- */
+const SIGC=['København','Aarhus','Odense','Aalborg','Esbjerg','Rønne','Sønderborg','Holstebro','Næstved','Thisted'];
+function mapRows(){const c=CHANNELS[st.ch];const act=c?(+c.no||0)%SIGC.length:0;const t=Math.floor(Date.now()/4000);return SIGC.map((n,i)=>{const lv=i==act?5:1+((i*7+t*(i+3))%4);return{l:(i==act?'◉ ':'· ')+'SENDER '+n.toUpperCase(),r:'▮'.repeat(lv)+'▯'.repeat(5-lv)+(i==act?' AKTIV':''),a:nop}})}
+/* --- kanal-skifter --- */
+const KM={on:0,a:null,b:null,t:0};
+function kmToggle(){if(KM.on){KM.on=0;showOsdMsg('🔁 KANAL-SKIFTER STOP');return}const a=CHANNELS[st.ch];const h=(st.hist||[]).map(n=>CHANNELS.find(c=>c.name==n)).filter(c=>c&&c!==a&&vis(c))[0];if(!a||!h){showOsdMsg('🔁 SE FØRST TO KANALER · SÅ SKIFTER TV\'ET MELLEM DEM');return}KM.on=1;KM.a=a;KM.b=h;KM.t=Date.now();showOsdMsg('🔁 SKIFTER HVERT 10. MIN: P'+a.no+' ⇄ P'+h.no)}
+setInterval(()=>{try{if(!KM.on||!st.on)return;const c=CHANNELS[st.ch];if(c!==KM.a&&c!==KM.b){KM.on=0;return}if(Date.now()-KM.t>=600e3){KM.t=Date.now();const n=c===KM.a?KM.b:KM.a;const i=CHANNELS.indexOf(n);if(i>=0)setCh(i)}}catch(e){}},15000);
+window.__k68=m=>m=='kmap'?mapRows():m=='klog'?logRows():null;
+{const _ml68=menuList;menuList=function(){if(mMode=='kmap')return mapRows();if(mMode=='klog')return logRows();const L=_ml68.apply(this,arguments);try{if(mMode=='tools'&&!document.documentElement.classList.contains('simple')){const i=L.findIndex(x=>x&&x.l=='📻 Radiovæg · hele verden');L.splice(i>=0?i:L.length,0,{l:'🔁 Kanal-skifter (2 kanaler)',r:KM.on?'AKTIV':'START',a:()=>{closeMenu();kmToggle()}},{l:'📓 Logbog',r:'▸',a:()=>{mMode='klog';mSel=0;renderMenu()}},{l:'📡 Signalkort',r:'▸',a:()=>{mMode='kmap';mSel=0;renderMenu()}})}
+ if(mMode=='kpow'&&window.__konOn&&__konOn())L.splice(Math.max(0,L.length-1),0,{l:'⌨ Konsol-opstart',r:st.kboot===false?'FRA':'TIL',a:()=>{st.kboot=st.kboot===false;save();renderMenu()}},{l:'🖼 Kanalbillede i menuen',r:st.kprev===false?'FRA':'TIL',a:()=>{st.kprev=st.kprev===false;save();renderMenu()}})}catch(e){}return L}}
+{const _tb68=tmBack;tmBack=function(){if(mMode=='kmap'||mMode=='klog'){mMode=(window.__konOn&&__konOn())?'ksys':'tools';mSel=0;renderMenu();return}return _tb68.apply(this,arguments)}}
+{const _kb68=window.KE_back;window.KE_back=function(){try{if(QB.on){qbClose();return 'ok'}if(!modal&&menuOpen()&&!tmOn()&&(mMode=='kmap'||mMode=='klog')){mMode='tools';mSel=0;renderMenu();return 'ok'}}catch(e){}return _kb68.apply(this,arguments)}}
+setInterval(()=>{try{if(menuOpen()&&mMode=='kmap')renderMenu()}catch(e){}},4000);
+/* --- hemmelige koder (sidenummer i menuen) --- */
+const SEC={'007':['AGENT-TILSTAND · TILFÆLDIG KANAL',()=>{const V=CHANNELS.map((c,i)=>i).filter(i=>vis(CHANNELS[i])&&!CHANNELS[i].list&&!CHANNELS[i].tmp&&!CHANNELS[i].ero);setCh(V[Math.random()*V.length|0])}],'123':['TV-PONG',()=>{if(typeof pongOpen=='function')pongOpen()}],'321':['ANTENNESØGNING',()=>{if(typeof antOpen=='function')antOpen()}],'042':['DAGENS OVERRASKELSE',()=>{const i=CHANNELS.findIndex(c=>c.name=='Dagens overraskelse');if(i>=0)setCh(i)}],'999':['TESTBILLEDE · SIGNALKORT',()=>{openMenu();mMode='kmap';mSel=0;renderMenu()}]};
+{const _tg=tmGo;tmGo=function(pg){const k=String(pg).padStart(3,'0');if(SEC[k]){closeMenu();showOsdMsg('🔓 HEMMELIG KODE '+k+' · '+SEC[k][0]);setTimeout(()=>{try{SEC[k][1]()}catch(e){}},400);return true}return _tg.apply(this,arguments)}}
+/* --- hurtigmenu (hold OK nede) --- */
+const QB={on:0,sel:0,t:0,pre:0,n:0};
+const QBP=[['fav','Favorit'],['fx','Filter'],['gn','Godnat'],['info','Info'],['km','2 kanaler'],['radio','Radiovæg'],['aften','I aften'],['log','Logbog'],['menu','Menu']];window.__QBP=QBP;
+function qbItems(){const c=CHANNELS[st.ch];const fav=c&&(st.fav||[]).includes(c.name);const off=st.qbOff||['radio','aften','log'];const go=m=>()=>{openMenu();mMode=m;mSel=0;renderMenu()};const A={fav:[(fav?'★':'☆')+' Favorit',()=>{if(c){togList('fav',c.name);showOsdMsg(fav?'☆ FJERNET FRA FAVORITTER':'★ FAVORIT')}},1],fx:['🎞 Filter',()=>{fxCycle()},1],gn:['🌙 Godnat',()=>{GN.on?gnStop(true):gnStart()}],info:['ℹ Info',()=>{ACT.info()}],km:['🔁 2 kanaler',()=>{kmToggle()}],radio:['📻 Radio',go('krad')],aften:['📰 I aften',go('kaft')],log:['📓 Logbog',go('klog')],menu:['☰ Menu',()=>{openMenu()}]};const R=QBP.map(p=>p[0]).filter(k=>!off.includes(k)).map(k=>A[k]);return R.length?R:[A.menu]}
+function qbDraw(){let e=$('qb');if(!e){e=document.createElement('div');e.id='qb';$('menu').parentElement.appendChild(e)}const I=qbItems();QB.sel=(QB.sel+I.length)%I.length;e.innerHTML=I.map((x,i)=>'<span class="'+(i==QB.sel?'sel':'')+'">'+esc(x[0])+'</span>').join('');e.classList.toggle('on',!!QB.on);clearTimeout(QB.t);if(QB.on)QB.t=setTimeout(qbClose,7000)}
+function qbOpen(){if(!st.on||modal)return;QB.on=1;QB.sel=0;qbDraw()}
+function qbClose(){QB.on=0;clearTimeout(QB.t);const e=$('qb');if(e)e.classList.remove('on')}
+window.__qbOpen=qbOpen;
+for(const [k,f] of [['left',()=>{QB.sel--;qbDraw()}],['right',()=>{QB.sel++;qbDraw()}],['ok',()=>{const x=qbItems()[QB.sel];const keep=!!x[2];if(!keep)qbClose();try{x[1]()}catch(e){}if(keep)qbDraw()}],['up',()=>{qbClose()}],['down',()=>{qbClose()}]]){const o=ACT[k];ACT[k]=function(){if(QB.on)return f();return o.apply(this,arguments)}}
+addEventListener('keydown',e=>{try{if(KEYS[e.key]!='ok')return;if(!e.repeat){QB.pre=st.on&&!menuOpen()&&!modal&&!QB.on&&!$('guide').classList.contains('on');QB.n=0;return}e.stopImmediatePropagation();e.preventDefault();if(QB.pre&&++QB.n==2&&!modal){if(menuOpen())closeMenu();qbOpen()}}catch(_){}},true);
+{const _sd68=sayDo;sayDo=function(q){const x=String(q||'').toLowerCase();if(/hurtigmenu|quick/.test(x)){qbOpen();return}if(/logbog/.test(x)){if(!menuOpen())openMenu();mMode='klog';mSel=0;renderMenu();return}return _sd68.apply(this,arguments)}}
+try{I18.unshift(['🔁 Kanal-skifter (2 kanaler)','🔁 Channel flipper (2 channels)','🔁 Alternar 2 canales'],['📓 Logbog','📓 Logbook','📓 Diario'],['📡 Signalkort','📡 Signal map','📡 Mapa de señal'],['⌨ Konsol-opstart','⌨ Console boot','⌨ Arranque de consola'],['🖼 Kanalbillede i menuen','🖼 Channel picture in menu','🖼 Imagen del canal en el menú'],['Logbogen er tom endnu','The logbook is still empty','El diario aún está vacío'],['★ Mine stationer','★ My stations','★ Mis emisoras']);I18S.length=0;I18S.push(...I18.slice().sort((a,b)=>b[0].length-a[0].length))}catch(e){}
+}catch(e){try{logErr('v6.8: '+e.message)}catch(_){}}
+
+/* ===== v6.9: tema-ur, konsol-lyd, konsol-pauseskærm, emblemer, verdenspas, seertal, I aften, I går-kanal, radio-billede, arkiv-valg, ugens kode ===== */
+try{
+const K=()=>!!(window.__konOn&&__konOn());
+const STY=['kon','kon2','kon3','kon4','kon5','kon6','kon7'],SN={kon:'GRØN',kon2:'RAV',kon3:'ATOM',kon4:'NEON',kon5:'KODE',kon6:'PANEL',kon7:'RØD'};
+const nop=()=>{};const go=m=>()=>{mMode=m;mSel=0;renderMenu()};
+const dkey=()=>{const d=new Date();return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())};
+const dayNo=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+/* --- tema-ur --- */
+function kauto(){try{if(!st.kauto)return;const h=new Date().getHours();const want=(h>=7&&h<19)?(st.kday||'kon2'):(st.knight||'kon4');if(st.menuStyle!==want){st.menuStyle=want;save();if(window.__konHtml)__konHtml();if(menuOpen())renderMenu()}}catch(e){}}
+setInterval(kauto,60000);setTimeout(kauto,4000);
+/* --- konsol-lyd --- */
+const SND={kon:[660,'square'],kon2:[520,'triangle'],kon3:[880,'square'],kon4:[1240,'sine'],kon5:[1560,'sawtooth']};
+function kbip(m,dl){try{if(!K()||st.ksnd===false||st.mute||typeof ac=='undefined'||!ac)return;const S=SND[st.menuStyle]||SND.kon;const o=ac.createOscillator(),g=ac.createGain();o.type=S[1];o.frequency.value=S[0]*(m==2?1.5:m==3?.66:m==4?2:1);const v=.03*(st.vol==null?1:st.vol),t=ac.currentTime+(dl||0),len=m==2?.12:.05;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.02)}catch(e){}}
+for(const [k,m] of [['up',1],['down',1],['ok',2],['right',2],['left',3]]){const o=ACT[k];ACT[k]=function(){if(menuOpen())kbip(m);return o.apply(this,arguments)}}
+{const _p69=power0;power0=function(){const was=st.on;const r=_p69.apply(this,arguments);try{if(!was&&st.on&&K()&&st.kboot!==false){kbip(1,.3);kbip(1,.75);kbip(1,1.2);kbip(4,1.9)}}catch(e){}return r}}
+/* --- konsol-pauseskærm --- */
+{const _ss=ssStart;ssStart=function(){if(!K()||st.kss===false)return _ss.apply(this,arguments);if(SS.on)return;SS.on=1;let c=$('konSS');if(!c){c=document.createElement('canvas');c.id='konSS';c.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:45;background:#000;image-rendering:pixelated';screen.appendChild(c)}
+ c.style.display='block';const W=c.width=320,H=c.height=180;const x=c.getContext('2d');const s=st.menuStyle;const col=({kon:'#c9f7c6',kon2:'#ffdba6',kon3:'#7dff7a',kon4:'#a8ecf7',kon5:'#2fdc4a'})[s]||'#7dff7a';let f=0;const fs=9,cols=Math.floor(W/fs),y=Array.from({length:cols},()=>Math.random()*20|0);const dr=Array.from({length:70},()=>[Math.random()*W,Math.random()*H,2+Math.random()*4]);const bl=[];const CHS='0123456789ABCDEFXYZ+-*=<>|:.#@$%&';
+ x.fillStyle='#000';x.fillRect(0,0,W,H);clearInterval(SS.kt);SS.kt=setInterval(()=>{if(!SS.on){clearInterval(SS.kt);return}f++;
+  if(s=='kon5'){x.fillStyle='rgba(1,10,4,.14)';x.fillRect(0,0,W,H);x.font=fs+'px monospace';for(let i=0;i<cols;i++){x.fillStyle=Math.random()<.08?'#d8ffd0':col;x.fillText(CHS[Math.random()*CHS.length|0],i*fs,y[i]*fs);if(y[i]*fs>H&&Math.random()>.95)y[i]=0;y[i]++}}
+  else if(s=='kon4'){x.fillStyle='rgba(5,11,24,.4)';x.fillRect(0,0,W,H);for(const [bx,by,br,bc] of [[200,45,26,'255,45,110'],[236,120,40,'0,140,255'],[60,100,34,'0,90,200'],[120,30,14,'255,120,60']]){const p=.16+.08*Math.sin(f*.05+bx);const g=x.createRadialGradient(bx,by,1,bx,by,br);g.addColorStop(0,'rgba('+bc+','+p+')');g.addColorStop(1,'rgba('+bc+',0)');x.fillStyle=g;x.fillRect(bx-br,by-br,br*2,br*2)}
+   x.strokeStyle='rgba(168,236,247,.55)';x.lineWidth=1;x.beginPath();for(const d of dr){x.moveTo(d[0],d[1]);x.lineTo(d[0]-1.2,d[1]+d[2]*2);d[1]+=d[2]*3;d[0]-=.6;if(d[1]>H){d[1]=-8;d[0]=Math.random()*W}}x.stroke()}
+  else{x.fillStyle='rgba(0,0,0,.12)';x.fillRect(0,0,W,H);const cx=W/2,cy=H/2,R=78;x.strokeStyle=col;x.globalAlpha=.35;x.lineWidth=1;for(const r of [26,52,78]){x.beginPath();x.arc(cx,cy,r,0,7);x.stroke()}x.beginPath();x.moveTo(cx-R,cy);x.lineTo(cx+R,cy);x.moveTo(cx,cy-R);x.lineTo(cx,cy+R);x.stroke();x.globalAlpha=1;const a=f*.07;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);x.stroke();
+   if(f%14==0)bl.push([cx+Math.cos(a)*R*Math.random(),cy+Math.sin(a)*R*Math.random(),30]);x.fillStyle=col;for(const b of bl){if(b[2]>0){x.globalAlpha=b[2]/30;x.fillRect(b[0]-1,b[1]-1,3,3);b[2]--}}x.globalAlpha=1;if(bl.length>40)bl.splice(0,20);x.font='9px monospace';x.fillText('KARINCATUBE · TARANIYOR',6,H-6)}},70)};
+ const _st=ssStop;ssStop=function(){try{const c=$('konSS');if(c)c.style.display='none';clearInterval(SS.kt)}catch(e){}return _st.apply(this,arguments)}}
+/* --- tællere til emblemer + pas --- */
+setInterval(()=>{try{if(!st.on||document.hidden)return;const c=CHANNELS[st.ch];if(!c)return;const B=st.kb=st.kb||{};const add=(k,n)=>{B[k]=(B[k]||0)+(n||30)};add('all');if(new Date().getHours()<5)add('night');if(c.name=='Endeløst arkiv')add('ark');if(c.tmp&&window.__rvNow)add('radio');if(c.name=='Dagens overraskelse')add('ovr');
+ if(c.name=='Verdensturen'&&window.__v65){B.vtd=B.vtd==dkey()?B.vtd:dkey();B.vts=(B.vtk==dkey()?(B.vts||0):0)+30;B.vtk=dkey();if(B.vts>=120){const t=String((__v65.VTCH.__S().t)||'').replace(/^I dag: /,'');if(t){st.pass=st.pass||{};if(!st.pass[t]){st.pass[t]=dkey();save();showOsdMsg('🛂 NYT STEMPEL I PASSET: '+t.toUpperCase())}}}}}catch(e){}},30000);
+function badRows(){const B=st.kb||{},P=Object.keys(st.pass||{}).length,H=(B.hunt||[]).length,F=(st.rfav||[]).length;const m=k=>Math.floor((B[k]||0)/60);
+ const L=[['🦉 Natteravn','2 timer mellem 00 og 05',m('night'),120],['🗄 Arkivar','3 timer i Endeløst arkiv',m('ark'),180],['📻 Radioamatør','2 timers radio',m('radio'),120],['🎁 Nysgerrig','2 timer Dagens overraskelse',m('ovr'),120],['🌍 Globetrotter','10 stempler i passet',P,10],['🧭 Jorden rundt','30 stempler i passet',P,30],['🔑 Kodejæger','3 ugekoder fundet',H,3],['★ Stationsvært','5 radio-favoritter',F,5],['📺 Sofakonge','50 timers AntTube',m('all'),3000]];
+ return L.map(([n,d,v,g])=>({l:(v>=g?'🏅 ':'▫ ')+n+' · '+d,r:v>=g?'OPNÅET':Math.min(v,g)+'/'+g,a:nop}))}
+function passRows(){const P=st.pass||{};const E=Object.entries(P).sort((a,b)=>a[1]<b[1]?1:-1);const R=[{l:'🛂 Stempler i passet',r:E.length+'/60',a:()=>{const i=CHANNELS.findIndex(c=>c.name=='Verdensturen');if(i>=0){closeMenu();setCh(i)}}}];for(const [t,d] of E)R.push({l:'   ◉ '+t,r:d.slice(8)+'.'+d.slice(5,7)+'.'+d.slice(2,4),a:nop});if(!E.length)R.push({l:'   Se Verdensturen i 2 minutter for dagens stempel',a:nop});return R}
+function seerRows(){const L=st.klog||{},T={};for(const k in L)for(const n in L[k])T[n]=(T[n]||0)+L[k][n];const E=Object.entries(T).sort((a,b)=>b[1]-a[1]);const tot=E.reduce((a,b)=>a+b[1],0)||1;const R=[{l:'📊 Ugens seertal',r:'1 HUSSTAND · 100 % AF STUEN',a:nop}];E.slice(0,7).forEach(([n,s],i)=>R.push({l:(i+1)+'. '+n,r:Math.round(s/60)+' MIN · '+Math.round(s*100/tot)+' %',a:()=>{const j=CHANNELS.findIndex(c=>c.name==n);if(j>=0){closeMenu();setCh(j)}}}));if(E.length<1)R.push({l:'   Ingen målinger endnu',a:nop});return R}
+function aftRows(){const R=[];const V=CHANNELS.filter(c=>vis(c)&&!c.list&&!c.tmp&&!c.ero&&c.items&&c.items.length).slice(0,24);for(const c of V){try{const p=locate(c,now());const it=c.items[p[0]],nx=c.items[(p[0]+1)%c.items.length];const t=x=>String((x&&(x.t||x.big))||'').slice(0,34);R.push({l:'P'+two(c.no)+' '+c.name,r:t(it)+(t(nx)&&t(nx)!=t(it)?' ▸ '+t(nx).slice(0,18):''),chi:CHANNELS.indexOf(c),a:()=>{closeMenu();setCh(CHANNELS.indexOf(c))}})}catch(e){}}return R}
+function arkRows(){const V=window.__v65;if(!V)return[{l:'Ikke klar',a:nop}];const set=i=>()=>{st.eaPick=i;save();showOsdMsg('🗄 HENTER NY SAMLING …');V.eaForce();renderMenu()};return[{l:'🔄 Automatisk · ny samling hver dag',r:st.eaPick==null?'VALGT':'',a:set(null)},...V.EAC.map((c,i)=>({l:'🗄 '+c[1],r:st.eaPick===i?'VALGT':'',a:set(i)}))]}
+function qbRows(){const off=st.qbOff||['radio','aften','log'];return (window.__QBP||[]).map(([k,n])=>({l:n,r:off.includes(k)?'FRA':'TIL',a:()=>{const o=(st.qbOff||['radio','aften','log']).slice();const i=o.indexOf(k);if(i>=0)o.splice(i,1);else o.push(k);st.qbOff=o;save();renderMenu()}}))}
+function temaRows(){const cyc=k=>()=>{const i=STY.indexOf(st[k]||(k=='kday'?'kon2':'kon4'));st[k]=STY[(i+1)%STY.length];save();kauto();renderMenu()};return[{l:'🕰 Tema-ur',r:st.kauto?'TIL':'FRA',a:()=>{st.kauto=!st.kauto;save();kauto();renderMenu()}},{l:'☀ Dag-tema (07–19)',r:'KONSOL '+SN[st.kday||'kon2'],a:cyc('kday')},{l:'🌙 Nat-tema (19–07)',r:'KONSOL '+SN[st.knight||'kon4'],a:cyc('knight')}]}
+function moreRows(){const V=window.__v65;const c=CHANNELS[st.ch];const R=[{l:'📰 I aften · hvad kører nu',r:'▸',a:go('kaft')},{l:'📊 Seertal',r:'▸',a:go('kseer')},{l:'🏅 Emblemer',r:'▸',a:go('kbad')},{l:'🛂 Verdenspas',r:Object.keys(st.pass||{}).length+'/60',a:go('kpass')},{l:'🗄 Arkiv-samling',r:(V&&st.eaPick!=null&&V.EAC[st.eaPick])?V.EAC[st.eaPick][1]:'AUTO',a:go('kark')},{l:'⚡ Hurtigmenu-indhold',r:'▸',a:go('kqb')},{l:'🕰 Tema-ur',r:st.kauto?'TIL':'FRA',a:go('ktema')},{l:'🔊 Konsol-lyd',r:st.ksnd===false?'FRA':'TIL',a:()=>{st.ksnd=st.ksnd===false;save();renderMenu()}},{l:'📀 Konsol-pauseskærm',r:st.kss===false?'FRA':'TIL',a:()=>{st.kss=st.kss===false;save();renderMenu()}},{l:'⏮ I går på AntTube',r:'P'+IGCH.no,a:()=>{closeMenu();setCh(CHANNELS.indexOf(IGCH))}}];
+ if(V&&c===V.OVCH){const t=V.OVCH.__S().t;if(t){const vote=n=>()=>{st.ovr=st.ovr||{};st.ovr[t]=n;save();if(n<0){showOsdMsg('👎 KOMMER IKKE IGEN · FINDER ET NYT TEMA');closeMenu();V.OVCH.__load()}else{showOsdMsg('👍 MERE AF: '+String(t).toUpperCase());renderMenu()}};R.unshift({l:'👍 Mere af dagens tema',r:(st.ovr||{})[t]>0?'VALGT':'',a:vote(1)},{l:'👎 Aldrig dette tema igen',r:'',a:vote(-1)})}}return R}
+const KM69={kmore:moreRows,kbad:badRows,kpass:passRows,kseer:seerRows,kaft:aftRows,kark:arkRows,kqb:qbRows,ktema:temaRows};
+window.__k69=m=>KM69[m]?KM69[m]():null;
+/* --- ugens kode --- */
+const wk=()=>Math.floor(dayNo()/7);const wcode=()=>String(500+((wk()*37)%200));
+{const _ml69=menuList;menuList=function(){if(KM69[mMode])return KM69[mMode]();const L=_ml69.apply(this,arguments);try{if(mMode=='tools'&&!document.documentElement.classList.contains('simple')){const i=L.findIndex(x=>x&&x.l=='📻 Radiovæg · hele verden');L.splice(i>=0?i:L.length,0,{l:'🧰 Ekstra · emblemer, pas, seertal …',r:'▸',a:go('kmore')})}
+ if(mMode=='kmap'&&Math.floor(Date.now()/4000)%5==0){const r=L[wk()%L.length];if(r)r.r='NØGLE '+wcode().split('').join('·')}}catch(e){}return L}}
+{const _tb69=tmBack;tmBack=function(){if(KM69[mMode]){mMode=mMode=='kmore'?(K()?'ksys':'tools'):'kmore';mSel=0;renderMenu();return}return _tb69.apply(this,arguments)}}
+{const _kb69=window.KE_back;window.KE_back=function(){try{if(!modal&&menuOpen()&&!tmOn()&&KM69[mMode]){mMode=mMode=='kmore'?'tools':'kmore';mSel=0;renderMenu();return 'ok'}}catch(e){}return _kb69.apply(this,arguments)}}
+{const _tg69=tmGo;tmGo=function(pg){if(String(pg).padStart(3,'0')===wcode()){const B=st.kb=st.kb||{};B.hunt=B.hunt||[];const nw=!B.hunt.includes(wk());if(nw){B.hunt.push(wk());save()}closeMenu();showOsdMsg(nw?'🔑 UGENS KODE FUNDET · '+B.hunt.length+' I ALT · NY KODE NÆSTE UGE':'🔑 DEN KODE HAR DU ALLEREDE FUNDET');setTimeout(()=>{try{if(typeof antOpen=='function')antOpen()}catch(e){}},900);return true}return _tg69.apply(this,arguments)}}
+/* --- I går-kanalen --- */
+{const _g69=grpOf;grpOf=function(c){if(c&&c.g69)return 'Arkiv & Foto';return _g69.apply(this,arguments)}}
+const IGCH={name:'I går på AntTube',short:'I GÅR',color:'#455a64',g69:1,seed:69,build(r){const L=st.klog||{};const today=dkey();const yk=Object.keys(L).sort().filter(k=>k<today).pop();const top=yk?Object.entries(L[yk]).sort((a,b)=>b[1]-a[1]).map(e=>CHANNELS.find(c=>c.name==e[0])).filter(c=>c&&c!==IGCH&&!c.tmp&&!c.list&&c.items&&c.items.some(i=>i.k!='c'&&!i.live)).slice(0,3):[];
+ if(!top.length)return[{k:'c',d:30,big:'I går på AntTube',sub:'Se lidt TV i dag – så er kanalen klar i morgen'}];const out=[{k:'c',d:6,big:'I går på AntTube',sub:top.map(c=>c.name).join(' · ')}];for(let i=0;i<6;i++)for(const c of top){const P=c.items.filter(x=>x.k!='c'&&!x.live);const it=P[Math.floor((typeof r=='function'?r():Math.random())*P.length)%P.length];if(it){const o=Object.assign({},it);delete o.s;out.push(o)}}return out}};
+prepCh(IGCH);CHANNELS.push(IGCH);IGCH.__d=dkey();setInterval(()=>{try{if(IGCH.__d!=dkey()){IGCH.__d=dkey();prepCh(IGCH)}}catch(e){}},600e3);
+/* --- radio-billede --- */
+{const s=document.createElement('style');s.textContent='#rvVis{position:absolute;inset:0;z-index:6;display:none;background:#06090d center/cover no-repeat;color:#fff;font:400 clamp(16px,4vh,44px)/1.1 VT323,monospace;text-align:center}#rvVis.on{display:flex;flex-direction:column;align-items:center;justify-content:center}#rvVis::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.62)}#rvVis>*{position:relative}#rvVis b{font-weight:400;font-size:2.1em;text-shadow:0 0 .4em currentColor}#rvVis small{font-size:.8em;opacity:.8;letter-spacing:.2em}#rvVis div{display:flex;gap:.25em;align-items:flex-end;height:2.4em;margin-top:.6em}#rvVis div i{width:.34em;background:currentColor;animation:rvB 1s ease-in-out infinite alternate}@keyframes rvB{from{height:12%}to{height:100%}}html.kon-k1 #rvVis{color:#c9f7c6}html.kon-k2 #rvVis{color:#ffdba6}html.kon-k3 #rvVis{color:#7dff7a}html.kon-k4 #rvVis{color:#a8ecf7}html.kon-k5 #rvVis{color:#b9ffb2}';document.head.appendChild(s)}
+let rvI=0;setInterval(()=>{try{const c=CHANNELS[st.ch];const on=!!(st.on&&c&&c.tmp&&window.__rvNow);let e=$('rvVis');if(!on){if(e)e.classList.remove('on');if(c&&!c.tmp)window.__rvNow=null;return}
+ if(!e){e=document.createElement('div');e.id='rvVis';e.innerHTML='<small>📻 RADIOVÆG · DIREKTE</small><b></b><div>'+Array.from({length:14},(_,i)=>'<i style="animation-duration:'+(.5+((i*37)%9)/10)+'s;animation-delay:-'+((i*53)%10)/10+'s"></i>').join('')+'</div>';screen.appendChild(e)}
+ e.querySelector('b').textContent=__rvNow.n;e.classList.add('on');if(rvI++%10==0){let u='';try{const P=JSON.parse(localStorage.getItem('plk')||'{}').L||[];if(P.length){const p=P[Math.floor(Math.random()*P.length)];u=typeof p=='string'?p:(Array.isArray(p)?p.find(x=>/^https?:/.test(String(x))):(p&&(p.u||p.url||p.img)))||''}}catch(_){}e.style.backgroundImage=u?'url("'+String(u).replace(/["\\]/g,'')+'")':''}}catch(e){}},2000);
+try{I18.unshift(['🧰 Ekstra · emblemer, pas, seertal …','🧰 Extras · badges, passport, ratings …','🧰 Extras · insignias, pasaporte, audiencia …'],['🧰 Ekstra','🧰 Extras','🧰 Extras'],['📰 I aften · hvad kører nu','📰 Tonight · what is on now','📰 Esta noche · qué hay ahora'],['📊 Seertal','📊 Ratings','📊 Audiencia'],['🏅 Emblemer','🏅 Badges','🏅 Insignias'],['🛂 Verdenspas','🛂 World passport','🛂 Pasaporte mundial'],['🗄 Arkiv-samling','🗄 Archive collection','🗄 Colección de archivo'],['⚡ Hurtigmenu-indhold','⚡ Quick menu items','⚡ Contenido del menú rápido'],['🕰 Tema-ur','🕰 Theme clock','🕰 Reloj de tema'],['🔊 Konsol-lyd','🔊 Console sound','🔊 Sonido de consola'],['📀 Konsol-pauseskærm','📀 Console screensaver','📀 Salvapantallas de consola'],['⏮ I går på AntTube','⏮ Yesterday on AntTube','⏮ Ayer en AntTube'],['I går på AntTube','Yesterday on AntTube','Ayer en AntTube'],['☀ Dag-tema (07–19)','☀ Day theme (07–19)','☀ Tema de día (07–19)'],['🌙 Nat-tema (19–07)','🌙 Night theme (19–07)','🌙 Tema de noche (19–07)'],['👍 Mere af dagens tema','👍 More of today\'s theme','👍 Más del tema de hoy'],['👎 Aldrig dette tema igen','👎 Never this theme again','👎 Nunca más este tema']);I18S.length=0;I18S.push(...I18.slice().sort((a,b)=>b[0].length-a[0].length))}catch(e){}
+try{for(const k of ['volUp','volDown'])if(!RC_KEYS.includes(k))RC_KEYS.push(k)}catch(e){}
+{const _tp=tmpPlay;tmpPlay=function(u,n){try{if(/^📻 /.test(String(n||''))){n=String(n).slice(3);window.__rvNow={n,t:Date.now()}}}catch(e){}return _tp.call(this,u,n)}}
+renumber();
+}catch(e){try{logErr('v6.9: '+e.message)}catch(_){}}
+
+/* ===== v7.0: Konsol Panel + Konsol Rød, TV-ramme med ambilight, AntTube-aften, kanalfabrik, om lidt-bånd, statuslinje, kanaltur ===== */
+try{
+{const s=document.createElement('style');s.textContent=`
+#kon .kblk,#kon .ky .y7{display:none}
+/* --- k6 PANEL --- */
+.menu.kon #kon.k6{--a:#fff;--b:#7dff6a;--y:#ff9f1c;--bg1:#050505;--bg0:#000;background:#000;font-family:"Arial Narrow",Rubik,Arial,sans-serif;font-weight:700;letter-spacing:0}
+#kon.k6 .ky,#kon.k6 .kst,#kon.k6 .kga,#kon.k6 .keye,#kon.k6 .ks3{display:none}
+#kon.k6 .kh{display:flex;align-items:center;justify-content:space-between;border:calc(var(--u)*.35) solid #bbb;padding:calc(var(--u)*1.2) 2%;margin-bottom:calc(var(--u)*1.6)}
+#kon.k6 .kb3{font-size:1.5em;white-space:nowrap;color:#fff;-webkit-text-stroke:0}
+#kon.k6 .ko3{position:static;display:block}
+#kon.k6 .lamp{display:block;width:calc(var(--u)*7);height:calc(var(--u)*7);border-radius:50%;background:radial-gradient(circle at 40% 35%,#d8ffd0,#38d94a 40%,#0b3a10 75%);box-shadow:0 0 0 calc(var(--u)*.6) #999,0 0 1.2em #38d94a}
+#kon.k6 .km{gap:1.6%}
+#kon.k6 .kL{flex:0 0 34%;border:calc(var(--u)*.35) solid var(--y);padding:0;background:#000}
+#kon.k6 .kR{flex:0 0 36%;border:calc(var(--u)*.35) solid #2f7bff;padding:0;background:#000}
+#kon.k6 .kL h3,#kon.k6 .kR h3{margin:0 0 .35em;padding:.2em .5em;color:#000;text-shadow:none;font-size:1.2em;-webkit-text-stroke:0}
+#kon.k6 .kL h3{display:block;background:var(--y);color:#5a2a00}#kon.k6 .kR h3{background:#2f7bff;color:#06163a}
+#kon.k6 .kL li{color:#fff;font-size:1.05em;padding-left:1.6em;text-shadow:none}#kon.k6 .kL li em{display:none}
+#kon.k6 .kL li.sel{background:none;color:var(--y)}#kon.k6 .kL li.sel::before,#kon.k6 .kL li.par::before{left:.4em;color:var(--y)}
+#kon.k6 .kR li{color:var(--b);text-shadow:none;font-size:.95em;padding-left:.6em}#kon.k6 .kR li:nth-child(n+5){color:var(--y)}
+#kon.k6 .kR li.sel,#kon.k6 .kR li.on{background:#2f7bff;color:#fff}#kon.k6 .kR li i{color:#fff}
+#kon.k6 .kblk{display:grid;flex:1;grid-template-columns:repeat(4,1fr);grid-auto-rows:calc(var(--u)*5.5);gap:calc(var(--u)*.8);align-content:start}
+#kon.k6 .kblk i:nth-child(4n+1){background:#2f7bff}#kon.k6 .kblk i:nth-child(4n+2){background:#c8203a}#kon.k6 .kblk i:nth-child(4n+3){background:#ffb23f}#kon.k6 .kblk i:nth-child(4n){background:#fff}
+#kon.k6 .kblk svg{grid-column:1/-1;width:100%;border:calc(var(--u)*.25) solid #888;box-sizing:border-box}#kon.k6 .kblk svg:first-of-type{height:calc(var(--u)*9)}#kon.k6 .kblk svg:last-of-type{height:calc(var(--u)*10)}
+#kon.k6 .kf{height:calc(var(--u)*13);align-items:stretch;background:linear-gradient(90deg,#2f7bff 0 9%,#000 9% 10%,#c8203a 10% 19%,#000 19% 20%,#ff6a2a 20% 29%,#000 29% 30%,#ffb23f 30% 39%,#000 39% 40%) 0 0/100% 32% no-repeat;padding-top:calc(var(--u)*5)}
+#kon.k6 .klog{color:#fff;text-shadow:none;font-family:VT323,monospace}#kon.k6 .klog u{color:#7dff6a}
+#kon.k6 .ksc{color:#fff;border-color:#888}#kon.k6 .ksl{display:none}
+#kon.k6 .kx{color:#fff;text-shadow:none;justify-content:flex-start;margin-top:0;padding-top:calc(var(--u)*.6)}
+/* --- k7 RØD --- */
+.menu.kon #kon.k7{--a:#ff4a3a;--b:#ff4a3a;--y:#ff4a3a;--bg1:#2a0606;--bg0:#0e0202;background:radial-gradient(ellipse at 50% 40%,#2a0606,#0e0202 85%)}
+#kon.k7 .ky .y4{display:none}#kon.k7 .ky .y7{display:block}
+#kon.k7 .ko3 span{border-color:#ff4a3a;color:#ff4a3a}
+#kon.k7 .kL li.sel{background:var(--a);color:#1a0303}
+#kon.k7 .kR li.sel,#kon.k7 .kR li.on{background:rgba(255,74,58,.16);outline-color:var(--a)}
+#kon.k7 .kR li i,#kon.k7 .kR li.on i,#kon.k7 .kR li.sel i{color:#ff8a7a;text-shadow:0 0 .4em #ff4a3a}
+#kon.k7 .keye{display:none!important}#kon.k7 .ksc{display:block!important;flex:1}
+html.kon-k6 #konBoot{color:#fff;background:#000}html.kon-k7 #konBoot{color:#ff4a3a;background:#0e0202}
+html.kon-k6 #rvVis{color:#ffb23f}html.kon-k7 #rvVis{color:#ff4a3a}
+/* --- TV-ramme + ambilight --- */
+#amb{position:fixed;inset:0;z-index:1;display:none;pointer-events:none;overflow:hidden;background:#030303}
+#amb i{position:absolute;inset:4%;border-radius:6vh;filter:blur(7vh);opacity:.85;background:conic-gradient(from var(--r,0deg),var(--c1,#2f7bff),var(--c2,#c8203a),var(--c3,#ffb23f),var(--c1,#2f7bff));animation:ambR 24s linear infinite}
+@keyframes ambR{to{transform:rotate(360deg) scale(1.15)}}
+html.tvf #amb{display:block}
+html.tvf .screen{left:6.5%!important;top:7.5%!important;width:87%!important;height:85%!important;border-radius:3.2vh!important;box-shadow:0 0 0 1.1vh #0b0b0b,0 0 0 1.6vh #3a3a38,0 0 0 1.9vh #6b6a64,0 1.6vh 3vh 1.9vh rgba(0,0,0,.65),inset 0 0 6vh rgba(0,0,0,.7)!important;z-index:2}
+html.tvf.tvf-r .screen{box-shadow:0 0 0 1.1vh #120b08,0 0 0 1.7vh #4b3a2c,0 0 0 2vh #7a5c44,0 1.6vh 3vh 2vh rgba(0,0,0,.7),inset 0 0 6vh rgba(0,0,0,.7)!important}
+html.tvf.tvf-w .screen{box-shadow:0 0 0 1.1vh #111,0 0 0 1.7vh #d7d7da,0 0 0 2vh #f2f2f4,0 1.6vh 3vh 2vh rgba(0,0,0,.55),inset 0 0 6vh rgba(0,0,0,.7)!important}
+/* --- om lidt + statuslinje --- */
+#omL{position:absolute;left:4%;bottom:12%;z-index:28;display:none;padding:.35em .9em;font:400 clamp(14px,3vh,32px)/1.1 VT323,monospace;background:rgba(0,0,0,.82);color:#fff;border-left:.35em solid #ffd23f;letter-spacing:.05em}
+#omL.on{display:block;animation:omIn .5s ease-out}@keyframes omIn{from{transform:translateX(-30%);opacity:0}}
+#stL{position:absolute;left:0;right:0;top:0;z-index:27;display:none;justify-content:space-between;gap:2em;padding:.25em 1.2em;font:400 clamp(12px,2.4vh,26px)/1.1 VT323,monospace;background:rgba(0,0,0,.72);color:#c9f7c6;white-space:nowrap;overflow:hidden;letter-spacing:.06em}
+#stL.on{display:flex}
+html.kon-k1 #omL,html.kon-k1 #stL{color:#c9f7c6;border-color:#ffcf96}html.kon-k2 #omL,html.kon-k2 #stL{color:#ffdba6;border-color:#ffdba6}html.kon-k3 #omL,html.kon-k3 #stL{color:#7dff7a;border-color:#ffd23f}html.kon-k4 #omL,html.kon-k4 #stL{color:#a8ecf7;border-color:#ff4d5a}html.kon-k5 #omL,html.kon-k5 #stL{color:#b9ffb2;border-color:#b9ffb2}html.kon-k6 #omL,html.kon-k6 #stL{color:#fff;border-color:#ff9f1c}html.kon-k7 #omL,html.kon-k7 #stL{color:#ff4a3a;border-color:#ff4a3a}
+`;document.head.appendChild(s)}
+const nop=()=>{};const go=m=>()=>{mMode=m;mSel=0;renderMenu()};
+const scr=()=>$('menu').parentElement;
+/* --- ramme + ambilight --- */
+const FR=[['off','FRA'],['m','METAL'],['r','TRÆ'],['w','HVID']];
+const AMC={kon:['#3dff7a','#ffcf96','#0f5a2a'],kon2:['#ffb347','#ffdba6','#7a4a10'],kon3:['#7dff7a','#ffd23f','#0d3317'],kon4:['#ff2d6e','#00a8ff','#3a6dff'],kon5:['#2fdc4a','#b9ffb2','#0a5a1a'],kon6:['#2f7bff','#c8203a','#ffb23f'],kon7:['#ff2a1a','#8a0d06','#ff6a3a']};
+function frApply(){const H=document.documentElement;const f=IS_WEB?'off':(st.tvf||'off');H.classList.toggle('tvf',f!='off');H.classList.toggle('tvf-r',f=='r');H.classList.toggle('tvf-w',f=='w');let a=$('amb');if(!a){a=document.createElement('div');a.id='amb';a.innerHTML='<i></i>';document.body.insertBefore(a,document.body.firstChild)}
+ const c=CHANNELS[st.ch];const P=AMC[st.menuStyle]||[(c&&c.color)||'#2f7bff','#ff6a3a','#ffd23f'];const i=a.firstChild;i.style.setProperty('--c1',(c&&c.color)||P[0]);i.style.setProperty('--c2',P[1]);i.style.setProperty('--c3',P[2]);i.style.opacity=st.on&&st.amb!==false?'.85':'0'}
+setInterval(()=>{try{frApply()}catch(e){}},3000);setTimeout(()=>{try{frApply()}catch(e){}},500);
+/* --- om lidt --- */
+const OL={k:''};
+setInterval(()=>{try{const c=CHANNELS[st.ch];let e=$('omL');if(!st.on||menuOpen()||modal||!c||!c.items||!c.items.length||st.omlidt===false){if(e)e.classList.remove('on');return}const p=locate(c,now());const it=c.items[p[0]],nx=c.items[(p[0]+1)%c.items.length];const rest=(it&&it.d||0)-(p[1]||0);const k=c.name+'|'+p[0];
+ if(it&&it.d>150&&rest<40&&rest>8&&OL.k!=k&&nx&&(nx.t||nx.big)){OL.k=k;if(!e){e=document.createElement('div');e.id='omL';scr().appendChild(e)}e.textContent='OM LIDT ▸ '+String(nx.t||nx.big).slice(0,60);e.classList.add('on');setTimeout(()=>e.classList.remove('on'),9000)}}catch(e){}},4000);
+/* --- statuslinje --- */
+function stLine(){let e=$('stL');if(!st.stl||!st.on){if(e)e.classList.remove('on');return}if(!e){e=document.createElement('div');e.id='stL';scr().appendChild(e)}const c=CHANNELS[st.ch];let nx='';try{const p=locate(c,now());const n=c.items[(p[0]+1)%c.items.length];nx=String((n&&(n.t||n.big))||'').slice(0,40)}catch(_){}
+ let sig='▮▮▮▮▮';try{const n=navigator.connection;if(navigator.onLine===false)sig='▯▯▯▯▯';else if(n&&n.downlink)sig='▮'.repeat(Math.max(1,Math.min(5,Math.round(n.downlink/4))))+'▯'.repeat(5-Math.max(1,Math.min(5,Math.round(n.downlink/4))))}catch(_){}
+ const d=new Date();e.innerHTML='<span>'+two(d.getHours())+':'+two(d.getMinutes())+'</span><span>P'+(c?c.no:'--')+' '+esc(c?c.name:'')+'</span><span>SIGNAL '+sig+'</span><span>NÆSTE: '+esc(nx||'–')+'</span>';e.classList.add('on')}
+setInterval(()=>{try{stLine()}catch(e){}},5000);
+/* --- kanaltur --- */
+const TR={on:0,t:0};
+function trStop(msg){if(!TR.on)return;TR.on=0;clearInterval(TR.t);if(msg)showOsdMsg(msg)}
+function trStart(){closeMenu();TR.on=1;showOsdMsg('📺 KANALTUR · 20 SEK PR. KANAL · TRYK EN TAST FOR AT BLIVE');clearInterval(TR.t);TR.t=setInterval(()=>{try{if(!TR.on||!st.on){trStop();return}const V=CHANNELS.map((c,i)=>i).filter(i=>{const c=CHANNELS[i];return vis(c)&&!c.list&&!c.tmp&&!c.ero});const j=V.indexOf(st.ch);setCh(V[(j+1)%V.length])}catch(e){}},20000)}
+addEventListener('keydown',()=>{if(TR.on)trStop('📺 DU BLIVER PÅ KANALEN')},true);
+/* --- AntTube-aften --- */
+const AFS=[['Det skete i dag',2,'NYHEDER FRA I DAG'],['Verdensturen',2,'REJSEN'],['Auteur',1,'AFTENENS FILM'],['Filmmusik',3,'MUSIK'],['Hygge',2,'HYGGE'],['Nat-TV & Slow TV',2,'GODNAT']];
+const AFCH={name:'AntTube-aften',short:'AFTEN',color:'#8e24aa',g69:1,seed:70,build(r){const R=typeof r=='function'?r:Math.random;const out=[{k:'c',d:8,big:'İYİ AKŞAMLAR',sub:'KarıncaTube bu akşamın programını hazırladı'}];
+ const AFK=CHANNELS.filter(c=>c!==AFCH&&!c.tmp&&!c.list&&!c.ero&&!c.live&&c.items&&c.items.some(x=>x.k!='c'&&!x.live&&x.d>60));const L6=[];for(let i=0;i<6&&AFK.length;i++)L6.push([AFK.splice(Math.floor(R()*AFK.length),1)[0].name,i==2?1:2,['AÇILIŞ','GEZİ','AKŞAMIN FİLMİ','MÜZİK','KEYİF','İYİ GECELER'][i]]);for(const [n,k,lab] of L6){const c=CHANNELS.find(x=>x.name==n);if(!c||!c.items)continue;const P=c.items.filter(x=>x.k!='c'&&!x.live&&x.d>60);if(!P.length)continue;out.push({k:'c',d:6,big:lab,sub:'Birazdan: '+n});for(let i=0;i<k;i++){const o=Object.assign({},P[Math.floor(R()*P.length)%P.length]);delete o.s;out.push(o)}}
+ out.push({k:'c',d:12,big:'KARINCATUBE İYİ GECELER DİLER',sub:'İzlediğiniz için teşekkürler · yayınımız sona erdi'});return out}};
+prepCh(AFCH);CHANNELS.push(AFCH);
+function afGo(){try{prepCh(AFCH);closeMenu();setCh(CHANNELS.indexOf(AFCH))}catch(e){}}
+/* --- kanalfabrik --- */
+const FAB=[];
+function fabMake(f,i){const mk=window.__mkDaily;if(!mk)return null;const n0=CHANNELS.length;const ch=mk({id:'fab70_'+f.n,name:f.n,short:String(f.n).slice(0,8).toUpperCase(),color:['#00897b','#6d4c41','#3949ab','#c0ca33'][i%4],seed:71+i,step:1,themes:[[f.n,f.q]],sub:'Din egen kanal · '+f.q.join(' · '),delay:IS_WEB?99e9:8000+i*15000});if(!ch)return null;ch.g57=0;ch.g69=1;FAB.push(ch);return ch}
+try{(st.fab||[]).slice(0,4).forEach(fabMake)}catch(e){}
+function fabAdd(txt){const q=String(txt).split(/[,;]/).map(s=>s.trim()).filter(Boolean).slice(0,5);if(!q.length){showOsdMsg('🏭 SKRIV FX: FABRIK JAZZ, DAMPTOG');return}st.fab=st.fab||[];if(st.fab.length>=4){showOsdMsg('🏭 MAKS 4 EGNE KANALER · SLET EN FØRST');return}const n=q[0].charAt(0).toUpperCase()+q[0].slice(1)+'-kanalen';if(st.fab.some(f=>f.n==n)){showOsdMsg('🏭 FINDES ALLEREDE');return}const f={n,q};st.fab.push(f);save();const ch=fabMake(f,st.fab.length-1);renumber();if(ch){showOsdMsg('🏭 NY KANAL P'+ch.no+' · '+n.toUpperCase()+' · FYLDES OM LIDT');if(ch.__load)setTimeout(()=>ch.__load(),500)}}
+function fabRows(){const R=[{l:'🏭 Ny kanal: skriv "fabrik jazz, damptog" på telefonen',a:nop}];for(const ch of FAB){if(!CHANNELS.includes(ch))continue;R.push({l:'▶ P'+ch.no+' '+ch.name,r:(ch.__S&&ch.__S().L?ch.__S().L.length+' VIDEOER':'HENTER'),a:()=>{closeMenu();setCh(CHANNELS.indexOf(ch))}});R.push({l:'   🗑 Slet '+ch.name,a:()=>{st.fab=(st.fab||[]).filter(f=>f.n!=ch.name);save();const i=CHANNELS.indexOf(ch);if(i>=0){if(st.ch==i)setCh(0);CHANNELS.splice(i,1)}FAB.splice(FAB.indexOf(ch),1);renumber();renderMenu()}})}return R}
+{const _sd70=sayDo;sayDo=function(q){const x=String(q||'').trim();const m=x.match(/^(?:fabrik|kanalfabrik|fab)\s*[:\-]?\s*(.+)$/i);if(m){fabAdd(m[1]);return}if(/^(antTube-)?aften$/i.test(x)){afGo();return}if(/kanaltur/i.test(x)){trStart();return}return _sd70.apply(this,arguments)}}
+/* --- menu --- */
+const KM70={kfab:fabRows};
+{const _k69=window.__k69;window.__k69=m=>{if(KM70[m])return KM70[m]();const r=_k69?_k69(m):null;if(m=='kmore'&&r){const fr=(FR.find(f=>f[0]==(st.tvf||'off'))||FR[0])[1];r.unshift({l:'🎬 AntTube-aften · hele aftenen',r:'P'+AFCH.no,a:afGo},{l:'🏭 Kanalfabrik',r:FAB.length+'/4',a:go('kfab')},{l:'📺 Kanaltur (20 sek pr. kanal)',r:'START',a:trStart});r.push({l:'🖥 TV-ramme',r:fr,a:()=>{const i=FR.findIndex(f=>f[0]==(st.tvf||'off'));st.tvf=FR[(i+1)%FR.length][0];save();frApply();renderMenu()}},{l:'🌈 Ambilight',r:st.amb===false?'FRA':'TIL',a:()=>{st.amb=st.amb===false;save();frApply();renderMenu()}},{l:'⏭ Om lidt-bånd',r:st.omlidt===false?'FRA':'TIL',a:()=>{st.omlidt=st.omlidt===false;save();renderMenu()}},{l:'📟 Statuslinje',r:st.stl?'TIL':'FRA',a:()=>{st.stl=!st.stl;save();stLine();renderMenu()}})}return r}}
+{const _ml70=menuList;menuList=function(){if(KM70[mMode])return KM70[mMode]();if(mMode=='kmore'&&window.__k69)return __k69('kmore');return _ml70.apply(this,arguments)}}
+{const _tb70=tmBack;tmBack=function(){if(KM70[mMode]){mMode='kmore';mSel=0;renderMenu();return}return _tb70.apply(this,arguments)}}
+{const _kb70=window.KE_back;window.KE_back=function(){try{if(!modal&&menuOpen()&&KM70[mMode]){mMode='kmore';mSel=0;renderMenu();return 'ok'}}catch(e){}return _kb70.apply(this,arguments)}}
+try{I18.unshift(['🎬 AntTube-aften · hele aftenen','🎬 AntTube evening · the whole evening','🎬 Noche AntTube · toda la noche'],['🏭 Kanalfabrik','🏭 Channel factory','🏭 Fábrica de canales'],['📺 Kanaltur (20 sek pr. kanal)','📺 Channel tour (20 sec each)','📺 Tour de canales (20 s cada uno)'],['🖥 TV-ramme','🖥 TV frame','🖥 Marco de TV'],['🌈 Ambilight','🌈 Ambilight','🌈 Ambilight'],['⏭ Om lidt-bånd','⏭ Up next banner','⏭ Banda a continuación'],['📟 Statuslinje','📟 Status line','📟 Línea de estado'],['AntTube-aften','AntTube evening','Noche AntTube']);I18S.length=0;I18S.push(...I18.slice().sort((a,b)=>b[0].length-a[0].length))}catch(e){}
+renumber();
+}catch(e){try{logErr('v7.0: '+e.message)}catch(_){}}
+try{
+try{const TRN={"Program/Kanaler": "Yayınlar/Kanallar", "Se nu": "Şimdi izle", "Systemdata": "Sistem verisi", "Arkiv / Bånd": "Arşiv / Bant", "Kommunikation": "İletişim", "Reservestrøm": "Yedek güç", "Indstillinger": "Ayarlar", "Kanalliste (Channels)": "Kanal listesi (Channels)", "Kanalliste / Feed list": "Kanal listesi / Feed list", "Systemvalg": "Sistem seçenekleri", "TERMINAL": "TERMİNAL", "Kanaler på båndet": "Yayındaki kanallar", "Kanalgrupper": "Kanal grupları", "Aktiv kanal": "Aktif kanal", "Bånd i arkivet": "Arşivdeki bantlar", "Favoritter": "Favoriler", "Skærm": "Ekran", "Oppetid": "Çalışma süresi", "Fejl i loggen": "Kayıttaki hatalar", "AFBRUDT": "KESİK", "AKTIV": "AKTİF", "📌 Min liste": "📌 Listem", "↺ Senest sete": "↺ Son izlenenler", "★ Mine favoritter": "★ Favorilerim", "📼 VHS-hylden": "📼 VHS rafı", "⏳ Tidsmaskine · vælg et år": "⏳ Zaman Makinesi · bir yıl seç", "📱 Telefon-fjernbetjening": "📱 Telefon kumandası", "Nyheder & vejr": "Haberler & hava", "Tekst-TV forside": "Teletekst ana sayfa", "TV-guide": "TV rehberi", "Hvad kører nu": "Şimdi ne var", "🌙 Godnat": "🌙 İyi geceler", "📀 Pauseskærm": "📀 Ekran koruyucu", "Menu-stil": "Menü stili", "Sluk TV": "TV’yi kapat", "SKIFT": "DEĞİŞTİR", "START": "BAŞLAT", "KLASSISK": "KLASİK", "TEKST-TV": "TELETEKST", "KONSOL GRØN": "KONSOL YEŞİL", "KONSOL RAV": "KONSOL KEHRİBAR", "KONSOL ATOM": "KONSOL ATOM", "KONSOL NEON": "KONSOL NEON", "KONSOL KODE": "KONSOL KOD", "KONSOL PANEL": "KONSOL PANEL", "KONSOL RØD": "KONSOL KIRMIZI", "LINK GENOPRETTET...": "BAĞLANTI KURULDU...", "SIGNAL: SVAGT - INTERFERENS": "SİNYAL: ZAYIF - PARAZİT", "SIGNAL: STÆRKT": "SİNYAL: GÜÇLÜ", "DATAPAKKER: SIKRE": "VERİ PAKETLERİ: GÜVENLİ", "kanal = ": "kanal = ", "nu: ": "şimdi: ", "▲▼ VÆLG · ▶ ÅBN · ◀ TILBAGE": "▲▼ SEÇ · ▶ AÇ · ◀ GERİ", "▲▼ vælg · ▶ / OK åbn · ◀ tilbage": "▲▼ seç · ▶ / OK aç · ◀ geri", "SCANNER... / SCANNING...": "TARANIYOR...", "flere": "daha", "SIDE ": "SAYFA ", "MULTIBÅNDS-MODTAGER": "ÇOK BANTLI ALICI", "DATATERMINAL": "VERİ TERMİNALİ", "FORBINDELSE AKTIV / ONLINE": "BAĞLANTI ETKİN / ONLINE", "LINK AKTIV": "BAĞLANTI AKTİF", "SØGER EFTER SPOR...": "İZ ARANIYOR...", "SIGNAL: STÆRK": "SİNYAL: GÜÇLÜ", "SENSORLINK:": "SENSÖR BAĞI:", "AKTIV / SIGNAL LÅST": "AKTİF / SİNYAL KİLİTLİ", "MÅLSØGNING...": "HEDEF ARANIYOR...", "(SØGER SIGNAL...)": "(SİNYAL ARANIYOR...)", "SIKKER": "GÜVENLİ", "Dagens overraskelse": "Günün sürprizi", "Verdensturen": "Dünya turu", "Endeløst arkiv": "Sonsuz arşiv", "📻 Radiovæg · hele verden": "📻 Radyo duvarı · tüm dünya", "🎁 Dagens overraskelse": "🎁 Günün sürprizi", "🌍 Verdensturen": "🌍 Dünya turu", "🗄 Endeløst arkiv": "🗄 Sonsuz arşiv", "Radiovæg": "Radyo duvarı", "★ Mine stationer": "★ İstasyonlarım", "Et nyt tema hver dag · fundet af AntTube selv": "Her gün yeni bir tema · KarıncaTube kendisi buluyor", "Et nyt land hver dag · gåture, musik og film": "Her gün yeni bir ülke · yürüyüş, müzik ve film", "I dag:": "Bugün:", "Henter dagens program …": "Günün programı yükleniyor …", "Henter dagens fund fra Internet Archive …": "Internet Archive’den günün bulguları yükleniyor …", "Denne kanal findes kun i TV-appen": "Bu kanal sadece TV uygulamasında var", "📻 HENTER STATIONER …": "📻 İSTASYONLAR YÜKLENİYOR …", "📻 INGEN STATIONER FUNDET": "📻 İSTASYON BULUNAMADI", "📻 RADIOLISTEN SVARER IKKE": "📻 RADYO LİSTESİ YANIT VERMİYOR", "📻 RADIOVÆG · DIREKTE": "📻 RADYO DUVARI · CANLI", "★ Favorit": "★ Favori", "🚫 Skjul kanal": "🚫 Kanalı gizle", "▶ Afspil": "▶ Oynat", "🗑 Fjern fra Min liste": "🗑 Listemden çıkar", "TRYK OK FOR AT BEKRÆFTE": "ONAYLAMAK İÇİN OK’A BAS", "▶ Se ": "▶ İzle: ", "SKJULT": "GİZLİ", "VIST": "GÖRÜNÜR", "TIL": "AÇIK", "FRA": "KAPALI", "🖼 App-ikon": "🖼 Uygulama simgesi", "🔁 Kanal-skifter (2 kanaler)": "🔁 Kanal değiştirici (2 kanal)", "📓 Logbog": "📓 Seyir defteri", "📡 Signalkort": "📡 Sinyal haritası", "⌨ Konsol-opstart": "⌨ Konsol açılışı", "🖼 Kanalbillede i menuen": "🖼 Menüde kanal resmi", "Logbogen er tom endnu": "Seyir defteri henüz boş", "I DAG": "BUGÜN", "I ALT": "TOPLAM", "SENDER ": "VERİCİ ", "🔁 KANAL-SKIFTER STOP": "🔁 KANAL DEĞİŞTİRİCİ DURDU", "🔁 SKIFTER HVERT 10. MIN:": "🔁 HER 10 DAKİKADA DEĞİŞİR:", "HEMMELIG KODE": "GİZLİ KOD", "AGENT-TILSTAND · TILFÆLDIG KANAL": "AJAN MODU · RASTGELE KANAL", "ANTENNESØGNING": "ANTEN ARAMA", "DAGENS OVERRASKELSE": "GÜNÜN SÜRPRİZİ", "TESTBILLEDE · SIGNALKORT": "TEST RESMİ · SİNYAL HARİTASI", "☆ Favorit": "☆ Favori", "🎞 Filter": "🎞 Filtre", "ℹ Info": "ℹ Bilgi", "🔁 2 kanaler": "🔁 2 kanal", "📻 Radio": "📻 Radyo", "📰 I aften": "📰 Bu akşam", "☰ Menu": "☰ Menü", "★ FAVORIT": "★ FAVORİ", "☆ FJERNET FRA FAVORITTER": "☆ FAVORİLERDEN ÇIKARILDI", "🧰 Ekstra · emblemer, pas, seertal …": "🧰 Ekstra · rozetler, pasaport, reyting …", "🧰 Ekstra": "🧰 Ekstra", "📰 I aften · hvad kører nu": "📰 Bu akşam · şimdi ne var", "📊 Seertal": "📊 Reyting", "🏅 Emblemer": "🏅 Rozetler", "🛂 Verdenspas": "🛂 Dünya pasaportu", "🗄 Arkiv-samling": "🗄 Arşiv koleksiyonu", "⚡ Hurtigmenu-indhold": "⚡ Hızlı menü içeriği", "🕰 Tema-ur": "🕰 Tema saati", "🔊 Konsol-lyd": "🔊 Konsol sesi", "📀 Konsol-pauseskærm": "📀 Konsol ekran koruyucusu", "⏮ I går på AntTube": "⏮ Dün KarıncaTube’da", "I går på AntTube": "Dün KarıncaTube’da", "☀ Dag-tema (07–19)": "☀ Gündüz teması (07–19)", "🌙 Nat-tema (19–07)": "🌙 Gece teması (19–07)", "👍 Mere af dagens tema": "👍 Bugünkü temadan daha fazla", "👎 Aldrig dette tema igen": "👎 Bu tema bir daha gelmesin", "📊 Ugens seertal": "📊 Haftanın reytingi", "1 HUSSTAND · 100 % AF STUEN": "1 HANE · SALONUN %100’Ü", "Ingen målinger endnu": "Henüz ölçüm yok", "🛂 Stempler i passet": "🛂 Pasaporttaki damgalar", "Se Verdensturen i 2 minutter for dagens stempel": "Günün damgası için Dünya turunu 2 dakika izle", "🔄 Automatisk · ny samling hver dag": "🔄 Otomatik · her gün yeni koleksiyon", "VALGT": "SEÇİLDİ", "AUTO": "OTO", "OPNÅET": "KAZANILDI", "🦉 Natteravn": "🦉 Gece kuşu", "🗄 Arkivar": "🗄 Arşivci", "📻 Radioamatør": "📻 Radyo amatörü", "🎁 Nysgerrig": "🎁 Meraklı", "🌍 Globetrotter": "🌍 Gezgin", "🧭 Jorden rundt": "🧭 Dünya turu", "🔑 Kodejæger": "🔑 Kod avcısı", "★ Stationsvært": "★ İstasyon sunucusu", "📺 Sofakonge": "📺 Koltuk kralı", "2 timer mellem 00 og 05": "00–05 arası 2 saat", "3 timer i Endeløst arkiv": "Sonsuz arşivde 3 saat", "2 timers radio": "2 saat radyo", "2 timer Dagens overraskelse": "2 saat Günün sürprizi", "10 stempler i passet": "Pasaportta 10 damga", "30 stempler i passet": "Pasaportta 30 damga", "3 ugekoder fundet": "3 haftalık kod bulundu", "5 radio-favoritter": "5 radyo favorisi", "50 timers AntTube": "50 saat KarıncaTube", "🛂 NYT STEMPEL I PASSET:": "🛂 PASAPORTA YENİ DAMGA:", "🔑 UGENS KODE FUNDET": "🔑 HAFTANIN KODU BULUNDU", "I ALT · NY KODE NÆSTE UGE": "TOPLAM · YENİ KOD GELECEK HAFTA", "🔑 DEN KODE HAR DU ALLEREDE FUNDET": "🔑 BU KODU ZATEN BULDUN", "NØGLE ": "ANAHTAR ", "Se lidt TV i dag – så er kanalen klar i morgen": "Bugün biraz TV izle – kanal yarın hazır olur", "👍 MERE AF:": "👍 DAHA FAZLA:", "👎 KOMMER IKKE IGEN · FINDER ET NYT TEMA": "👎 BİR DAHA GELMEYECEK · YENİ TEMA ARANIYOR", "🗄 HENTER NY SAMLING …": "🗄 YENİ KOLEKSİYON YÜKLENİYOR …", "🎬 AntTube-aften · hele aftenen": "🎬 KarıncaTube akşamı · bütün akşam", "AntTube-aften": "KarıncaTube akşamı", "🏭 Kanalfabrik": "🏭 Kanal fabrikası", "📺 Kanaltur (20 sek pr. kanal)": "📺 Kanal turu (kanal başına 20 sn)", "🖥 TV-ramme": "🖥 TV çerçevesi", "🌈 Ambilight": "🌈 Ambilight", "⏭ Om lidt-bånd": "⏭ Birazdan bandı", "📟 Statuslinje": "📟 Durum çubuğu", "METAL": "METAL", "TRÆ": "AHŞAP", "HVID": "BEYAZ", "OM LIDT ▸ ": "BİRAZDAN ▸ ", "NÆSTE:": "SIRADAKİ:", "📺 KANALTUR · 20 SEK PR. KANAL · TRYK EN TAST FOR AT BLIVE": "📺 KANAL TURU · KANAL BAŞINA 20 SN · KALMAK İÇİN BİR TUŞA BAS", "📺 DU BLIVER PÅ KANALEN": "📺 BU KANALDA KALIYORSUN", "🏭 Ny kanal: skriv \"fabrik jazz, damptog\" på telefonen": "🏭 Yeni kanal: telefona \"fabrik caz, buharlı tren\" yaz", "🗑 Slet ": "🗑 Sil: ", "VIDEOER": "VİDEO", "HENTER": "YÜKLENİYOR", "🏭 SKRIV FX: FABRIK JAZZ, DAMPTOG": "🏭 ÖRNEK: FABRIK CAZ, BUHARLI TREN", "🏭 MAKS 4 EGNE KANALER · SLET EN FØRST": "🏭 EN FAZLA 4 KANAL · ÖNCE BİRİNİ SİL", "🏭 FINDES ALLEREDE": "🏭 ZATEN VAR", "🏭 NY KANAL": "🏭 YENİ KANAL", "FYLDES OM LIDT": "BİRAZDAN DOLACAK", "-kanalen": " kanalı", "Din egen kanal": "Kendi kanalın", "APP-IKON:": "UYGULAMA SİMGESİ:", "SES PÅ STARTSKÆRMEN OM LIDT": "BİRAZDAN ANA EKRANDA GÖRÜNÜR", "INGEN FAVORITTER · TRYK ▶ PÅ EN STATION": "FAVORİ YOK · BİR İSTASYONDA ▶ BAS", "Mine stationer": "İstasyonlarım", "Ekstra": "Ekstra", "Signalkort": "Sinyal haritası", "Logbog": "Seyir defteri", "Emblemer": "Rozetler", "Verdenspas": "Dünya pasaportu", "Seertal": "Reyting", "I aften": "Bu akşam", "Arkiv-samling": "Arşiv koleksiyonu", "Hurtigmenu-indhold": "Hızlı menü içeriği", "Tema-ur": "Tema saati"};for(const k in TRN){const r=I18.find(x=>x[0]==k);if(r)r[3]=TRN[k];else I18.unshift([k,null,null,TRN[k]])}I18S.length=0;I18S.push(...I18.slice().sort((a,b)=>b[0].length-a[0].length))}catch(e){}
+try{const _gk=grpOf;grpOf=function(c){if(c&&(c.g57||c.g69))return 'Arkiv & Foto';return _gk.apply(this,arguments)};renumber()}catch(e){}
+}catch(e){}
 
 }
 </script>
