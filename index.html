@@ -2740,6 +2740,7 @@ if(isTV){document.documentElement.classList.add('tv');setTimeout(sizeScreen,0);s
 (()=>{if(!window.__WEB)return;const $$=id=>document.getElementById(id);try{setTimeout(sizeScreen,0);setTimeout(sizeScreen,800);addEventListener('resize',()=>setTimeout(sizeScreen,100));addEventListener('orientationchange',()=>setTimeout(sizeScreen,300))}catch(e){}
  try{GRPS.splice(GRPS.indexOf('Erotik'),GRPS.indexOf('Erotik')>=0?1:0)}catch(e){}
  try{const _s=settingsList;settingsList=()=>_s().filter(x=>!/Erotik|PIN|Phone remote|Update YouTube|Check live|Skip offline/.test(x.l))}catch(e){}
+ try{const _pl=pxLink;pxLink=function(){const r=_pl.apply(this,arguments);try{const b=$$('plexbox');let n=$$('pxWeb');if(!n){n=document.createElement('p');n.id='pxWeb';n.style.cssText='color:#ffb74d;font-size:.8em;margin-top:8px;line-height:1.3';b.appendChild(n)}n.textContent='⚠ Plex en iyi Android TV uygulamasında çalışır. Tarayıcıda ve telefon uygulamasında güvenlik kuralları evdeki Plex sunucusuna bağlantıyı çoğu zaman engeller.'}catch(e){}return r}}catch(e){}
  try{const _l=tmList;tmList=()=>{const r=_l();if(r&&mMode=='set')return r.filter(x=>!/Lås|Telefon/.test(x.l));if(r&&mMode=='tools')return r.filter(x=>!/Telefon/.test(x.l));return r}}catch(e){}
  try{fetch('bake-web.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j)ytMerge(j)}).catch(()=>{})}catch(e){}
  const K=a=>{if(a=='theme'){try{window.__thCycle()}catch(e){}return}try{window.KE_act(a)}catch(e){}};let hideT=0;
