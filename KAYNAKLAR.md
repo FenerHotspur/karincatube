@@ -52,7 +52,7 @@ Hepsi **ücretsiz** ve resmi kaynaklardır; KarıncaTube hiçbir videoyu barınd
 | Gelecek Bilimde | youtube.com/@gelecekbilimde | YouTube RSS | YT-kanal | ✅ |
 | TÜBİTAK Bilim Genç | bilimgenc.tubitak.gov.tr | – | Kanal adresi doğrulanamadı | 📋 |
 | Webtekno | youtube.com/@webtekno | webtekno.com/rss.xml | YT-kanal | ✅ |
-| ShiftDelete.Net | youtube.com/@shiftdelete | YouTube RSS | YT-kanal | ✅ |
+| ShiftDelete.Net | youtube.com/@shiftdelete | YouTube RSS | Uzun video az (çoğu kısa) | 📋 |
 | Ayhan Tarakcı | youtube.com/@ayhantarakci | YouTube RSS | YT-kanal | ✅ |
 | Teknoseyir | youtube.com/@teknoseyir | YouTube RSS | YT-kanal | ✅ |
 
@@ -65,7 +65,7 @@ Hepsi **ücretsiz** ve resmi kaynaklardır; KarıncaTube hiçbir videoyu barınd
 | Sabancı Üniversitesi | sabanciuniv.edu | – | Kanal adresi doğrulanamadı | 📋 |
 
 ## Kültür, sanat ve sinema
-| İKSV | youtube.com/@iksv | YouTube RSS | YT-kanal | ✅ |
+| İKSV | youtube.com/@iksv | YouTube RSS | Uzun video az (çoğu fragman) | 📋 |
 |---|---|---|---|---|
 | SALT | youtube.com/@saltonline | YouTube RSS | YT-kanal | ✅ |
 | Pera Müzesi | youtube.com/@peramuzesi | YouTube RSS | YT-kanal | ✅ |
@@ -112,4 +112,5 @@ Hepsi **ücretsiz** ve resmi kaynaklardır; KarıncaTube hiçbir videoyu barınd
 
 ---
 Yeni kanal grupları: **Haber & Gündem · Ekonomi & Dünya · Felsefe & Düşünce · Teknoloji · Kültür, Sanat & Sinema · Röportaj & Söyleşi · Gezi & Gastronomi · Spor** (Türk YouTube grubunda).
+**Doğrulama (13 Ara 2026):** tüm ✅ kanallar GitHub robotuyla test edildi ve video döndürdü.
 Gece robotu, video döndürmeyen bir kanalı `update-log.json` → `fejl_kanal` / `tom_kanal` listesine yazar; böyle kanallar listeden çıkarılır.
