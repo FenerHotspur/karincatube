@@ -175,7 +175,7 @@ def main():
         for h in handles:
             d = parse(get('https://www.youtube.com/' + h + '/videos'))
             if not d:
-                fail += 1; continue
+                fail += 1; LOG.setdefault('fejl_kanal', []).append(h); continue
             mn = YTMIN.get(k) or (90 if h in MUS else 60)
             add = [x for x in items(d) if mn <= x[1] <= 10800][: 12 if k == 'fm' else 8]
             name = YTN.get(h) or urllib.parse.unquote(h[1:])
@@ -183,7 +183,7 @@ def main():
             if add:
                 cache[h] = {'t': now, 'i': add}; ok += 1
             else:
-                fail += 1
+                fail += 1; LOG.setdefault('tom_kanal', []).append(h)
             time.sleep(0.8)
     for k, p in src.get('YTPL', {}).items():
         d = parse(get('https://www.youtube.com/playlist?hl=da&list=' + p['id']))
