@@ -7,7 +7,8 @@ KarıncaTube, [Danish AntTube](https://github.com/FenerHotspur/anttube)'un Türk
 
 ## İzle
 - **Web / iPad / bilgisayar:** https://fenerhotspur.github.io/karincatube/
-- **Android TV:** [download/KarincaTube-Android.zip](download/KarincaTube-Android.zip) içindeki APK'yı kur.
+- **Android TV (yeni, v2.0.0):** [download/KarincaTube-v2.0.0.apk](download/KarincaTube-v2.0.0.apk) – kendiliğinden kapanıp açılma düzeltildi, çift GERİ ile çıkış, hızlı açılış, eksik Türkçe çeviriler.
+- **Android TV (eski):** [download/KarincaTube-Android.zip](download/KarincaTube-Android.zip) içindeki APK'yı kur.
 
 ## Kanallar
 | Grup | İçerik |
