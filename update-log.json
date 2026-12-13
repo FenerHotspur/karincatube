@@ -1,5 +1,5 @@
 {
- "lockup": "{\"contentImage\": {\"thumbnailViewModel\": {\"image\": {\"sources\": [{\"url\": \"https://i.ytimg.com/vi/XqiktZuP31U/hq720.jpg?sqp=-oaymwEcCOgCEMoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBfnxloJ5NP8S-5CYvJpIUXxULiqw\", \"width\": 360, \"height\": 202}, {\"url\": \"https://i.ytimg.com/vi/XqiktZuP31U/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAU4-DeauuRq2pTws93UFdvOQNBHw\", \"width\": 720, \"height\": 404}]}, \"overlays\": [{\"thumbnailBottomOverlayViewModel\": {\"badges\": [{\"thumbnailBadgeViewModel\": {\"text\": \"1:01\", \"badgeStyle\": \"THUMBNAIL_OVERLAY_BADGE_STYLE_DEFAULT\", \"animationActivationTargetId\": \"XqiktZuP31U\", \"animationActivationEntityKey\": \"Eh8veW91dHViZS9hcHAvd2F0Y2gvcGxheWVyX3N0YXRlIMMCKAE%3D\", \"lottieData\": {\"url\": \"https://www.gstatic.com/youtube/img/lottie/audio_indicator/audio_indicator_v2.json\", \"settings\": {\"loop\": true, \"autoplay\": true}}, \"animatedText\": \"Şimdi oynatılıyor\", \"animationActivationEntitySelectorType\": \"THUMBNAIL_BADGE_ANIMATION_ENTITY_SELECTOR_TYPE_PLAYER_STATE\", \"rendererContext\": {\"accessibilityContext\": {\"label\": \"1 dakika 1 saniye\"}}}}]}}, {\"animatedThumbnailOverlayViewModel\": {\"thumbnail\": {\"sources\": [{\"url\": \"https://i.ytimg.com/an_webp/XqiktZuP31U/mqdefault_6s.webp?du=3000&sqp=CLbF-9gG&rs=AOn4CLA9tNSV60Tm9iJTC3OAf1wVFXFTeg\", \"width\": 320, \"height\": 180}]}}}, {\"thumbnailHoverOverlayToggleActionsViewModel\": {\"buttons\": [{\"toggleButtonViewModel\": {\"defaultButtonViewModel\": {\"buttonViewModel\": {\"iconName\": \"WATCH_LATER\", \"onTap\": {\"innertubeCommand\": {\"clickTrackingParams\": \"CO8CEPBbIhMIz7urpIrRmAMV835MCB1JTR1eygEEXpsgrg==\", \"commandMetadata\": {\"webCommandMetadata\": {\"sendPost\": true, \"apiUrl\": \"/youtubei/v1/browse/edit_playlist\"}}, \"playlistEditEndpoint\": {\"playlistId\": \"WL\", \"actions\": [{\"addedVideoId\": \"XqiktZuP31U\", \"action\": \"ACTION_ADD_VIDEO\"}]}}}, \"accessibilityText\": \"Daha sonra izle\", \"style\": \"BUTTON_VIEW_MODEL_STYLE_OVERLAY_DARK\", \"trackingParams\": \"CO8CEPBbIhMIz7urpIrRmAMV835MCB1JTR1e\", \"type\": \"BUTTON_VIEW_MODEL_TYPE_TONAL\", \"buttonSize\": \"BUTTON_VIEW_MODEL_SIZE_COMPACT\", \"state\": \"BUTTON_VIEW_MODEL_STATE_ACTIVE\"}}, \"toggledButtonViewModel\": {\"buttonViewModel\": {\"iconName\": \"CHECK\", \"onTap\": {\"innertubeCommand\": {\"clickTrackingParams\": \"CO4CEPBbIhMIz7urpIrRmAMV835MCB1JTR1eygEEXpsgrg==\", \"commandMetadata\": {\"webCommandMetadata\": {\"sendPost\": true, \"apiUrl\": \"/youtubei/v1/browse/edit_playlist\"}}, \"playlistEditEndpoint\": {\"playlistId\": \"WL\", \"actions\": [{\"action\": \"ACTION_REMOVE_VIDEO_BY_VIDEO_ID\", \"removedVi",
+ "lockup": "{\"contentImage\": {\"thumbnailViewModel\": {\"image\": {\"sources\": [{\"url\": \"https://i.ytimg.com/vi/XqiktZuP31U/hq720.jpg?sqp=-oaymwEcCOgCEMoBSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgjD44zYBhjg6gQg4KgB&rs=AOn4CLBm0UzJOBhkIiZwStcD7oyw1IaLEg\", \"width\": 360, \"height\": 202}, {\"url\": \"https://i.ytimg.com/vi/XqiktZuP31U/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgjD44zYBhjg6gQg4KgB&rs=AOn4CLB8wc59SeK_ia0iQvpVGMTUM8GcVQ\", \"width\": 720, \"height\": 404}]}, \"overlays\": [{\"thumbnailBottomOverlayViewModel\": {\"badges\": [{\"thumbnailBadgeViewModel\": {\"text\": \"1:01\", \"badgeStyle\": \"THUMBNAIL_OVERLAY_BADGE_STYLE_DEFAULT\", \"animationActivationTargetId\": \"XqiktZuP31U\", \"animationActivationEntityKey\": \"Eh8veW91dHViZS9hcHAvd2F0Y2gvcGxheWVyX3N0YXRlIMMCKAE%3D\", \"lottieData\": {\"url\": \"https://www.gstatic.com/youtube/img/lottie/audio_indicator/audio_indicator_v2.json\", \"settings\": {\"loop\": true, \"autoplay\": true}}, \"animatedText\": \"Şimdi oynatılıyor\", \"animationActivationEntitySelectorType\": \"THUMBNAIL_BADGE_ANIMATION_ENTITY_SELECTOR_TYPE_PLAYER_STATE\", \"rendererContext\": {\"accessibilityContext\": {\"label\": \"1 dakika 1 saniye\"}}}}]}}, {\"animatedThumbnailOverlayViewModel\": {\"thumbnail\": {\"sources\": [{\"url\": \"https://i.ytimg.com/an_webp/XqiktZuP31U/mqdefault_6s.webp?du=3000&sqp=CLbF-9gG&rs=AOn4CLA9tNSV60Tm9iJTC3OAf1wVFXFTeg\", \"width\": 320, \"height\": 180}]}}}, {\"thumbnailHoverOverlayToggleActionsViewModel\": {\"buttons\": [{\"toggleButtonViewModel\": {\"defaultButtonViewModel\": {\"buttonViewModel\": {\"iconName\": \"WATCH_LATER\", \"onTap\": {\"innertubeCommand\": {\"clickTrackingParams\": \"CO8CEPBbIhMIz9zsk4zRmAMVFh3WAB0bnQxFygEEZsn4dg==\", \"commandMetadata\": {\"webCommandMetadata\": {\"sendPost\": true, \"apiUrl\": \"/youtubei/v1/browse/edit_playlist\"}}, \"playlistEditEndpoint\": {\"playlistId\": \"WL\", \"actions\": [{\"addedVideoId\": \"XqiktZuP31U\", \"action\": \"ACTION_ADD_VIDEO\"}]}}}, \"accessibilityText\": \"Daha sonra izle\", \"style\": \"BUTTON_VIEW_MODEL_STYLE_OVERLAY_DARK\", \"trackingParams\": \"CO8CEPBbIhMIz9zsk4zRmAMVFh3WAB0bnQxF\", \"type\": \"BUTTON_VIEW_MODEL_TYPE_TONAL\", \"buttonSize\": \"BUTTON_VIEW_MODEL_SIZE_COMPACT\", \"state\": \"BUTTON_VIEW_MODEL_STATE_ACTIVE\"}}, \"toggledButtonViewModel\": {\"buttonViewModel\": {\"iconName\": \"CHECK\", \"onTap\": {\"innertubeCommand\": {\"clickTrackingParams\": \"CO4CEPBbIhMIz9zsk4zRmAMVFh3WAB0bnQxFygEEZsn4dg==\", \"commandMetadata\": {\"webCommandMetadata\": {\"sendPost\": true, \"apiUrl\": \"/youtubei/v1/browse/edit_playlist\"}}, \"playlistEditEndpoint\": {\"playlistId\": \"WL\", \"actions\": [{\"action",
  "tom_kanal": [
   "@FilmRise",
   "@ScreamFactoryTV",
@@ -7,33 +7,16 @@
   "@MartinMysteryChannel",
   "@thekinolibrary",
   "@GulsahFilmOfficial",
-  "@artidoksan",
-  "@webtekno",
   "@shiftdelete",
-  "@iksv",
-  "@TEDxIstanbul"
- ],
- "fejl_kanal": [
-  "@CultCinemaClassics",
-  "@trt2",
-  "@EmrahSafaGurkan",
-  "@HypatiaBilim",
-  "@tubitakbilimgenc",
-  "@%C3%87okG%C3%BCzelHareketler",
-  "@medyascope",
-  "@IndependentTurkce",
-  "@halktvkanali",
-  "@SabanciUniversitesi",
-  "@vedatmilor",
-  "@birhayalinpesinde"
+  "@iksv"
  ],
  "kanaler": {
-  "ok": 110,
-  "fejl": 23
+  "ok": 116,
+  "fejl": 8
  },
  "search": {
   "q": "eski reklamlar 1970",
-  "bytes": 1563169,
+  "bytes": 1587401,
   "title": "",
   "has_data": true,
   "parsed": true,
@@ -57,9 +40,9 @@
   ]
  },
  "tidsmaskine_aar": 41,
- "tid": "2026-12-13T19:14:51.616990+00:00",
+ "tid": "2026-12-13T19:22:27.701481+00:00",
  "lokal": {
-  "live": 5,
+  "live": 6,
   "trafik": 0,
   "dg": 0
  }
