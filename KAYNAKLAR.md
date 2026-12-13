@@ -19,18 +19,18 @@ Hepsi **ücretsiz** ve resmi kaynaklardır; KarıncaTube hiçbir videoyu barınd
 | DW Türkçe | youtube.com/@dwturkce | rss.dw.com/rdf/rss-tur-all | YT-kanal | ✅ |
 | Euronews Türkçe | youtube.com/@euronewstr | tr.euronews.com/rss | YT-kanal | ✅ |
 | VOA Türkçe | youtube.com/@VOATurkce | YouTube RSS | YT-kanal | ✅ |
-| Medyascope | youtube.com/@medyascope | medyascope.tv/feed | YT-kanal | ✅ |
-| Independent Türkçe | youtube.com/@IndependentTurkce | YouTube RSS | YT-kanal | ✅ |
+| Medyascope | youtube.com/channel/UCfeZdjH_RKcQgJCebxUpBSw | medyascope.tv/feed | YT-kanal | ✅ |
+| Independent Türkçe | indyturk.com | site RSS | Kanal adresi doğrulanamadı | 📋 |
 | NTV | youtube.com/@ntv | YouTube RSS | YT-kanal | ✅ |
 | Habertürk | youtube.com/@haberturktv | YouTube RSS | YT-kanal | ✅ |
 | Sözcü TV | youtube.com/@SozcuTelevizyonu | YouTube RSS | YT-kanal | ✅ |
-| Halk TV | youtube.com/@halktvkanali | YouTube RSS | YT-kanal | ✅ |
+| Halk TV | youtube.com/channel/UCf_ResXZzE-o18zACUEmyvQ (Türkiye'de erişim engeli olabilir) | YouTube RSS | YT-kanal | ✅ |
 | TRT Haber | youtube.com/@trthaber + canlı HLS | YouTube RSS | YT-kanal + HLS | ✅ |
 
 ## Ekonomi ve dünya
 | Bloomberg HT | youtube.com/@bloomberght | YouTube RSS | YT-kanal | ✅ |
 |---|---|---|---|---|
-| +90 (BBC/DW/VOA/France 24 ortak) | youtube.com/@artidoksan | YouTube RSS | YT-kanal | ✅ |
+| +90 (BBC/DW/VOA/France 24 ortak) | – | – | Kanal aktif değil / doğrulanamadı | 📋 |
 | Ekotürk | youtube.com/@ekoturktv | YouTube RSS | YT-kanal | ✅ |
 | Ekonomim | youtube.com/@ekonomim | YouTube RSS | YT-kanal | ✅ |
 | TRT World (İngilizce) | canlı HLS | – | HLS | ✅ (zaten vardı) |
@@ -41,16 +41,16 @@ Hepsi **ücretsiz** ve resmi kaynaklardır; KarıncaTube hiçbir videoyu barınd
 | TRT 2 | youtube.com/@trt2 + canlı HLS | YouTube RSS | YT-kanal + HLS | ✅ (zaten vardı) |
 | Ruhi Çenet | youtube.com/@ruhicenetdocs | YouTube RSS | YT-kanal | ✅ (zaten vardı) |
 | Harp Tarihi | youtube.com/@harptarihi | YouTube RSS | YT-kanal | ✅ (zaten vardı) |
-| Emrah Safa Gürkan (tarihçi) | youtube.com/@EmrahSafaGurkan | YouTube RSS | YT-kanal | ✅ |
+| Emrah Safa Gürkan (tarihçi) | – | – | Resmi kanal adresi doğrulanamadı | 📋 |
 | TRT Arşiv (web) | trtarsiv.com | – | Resmi site (gömme yok) | 📋 |
 
 ## Bilim ve teknoloji
 | Evrim Ağacı | youtube.com/@evrimagaci | evrimagaci.org | YT-kanal | ✅ (zaten vardı) |
 |---|---|---|---|---|
 | Barış Özcan | youtube.com/@BarisOzcan | YouTube RSS | YT-kanal | ✅ (zaten vardı) |
-| Hypatia Bilim | youtube.com/@HypatiaBilim | YouTube RSS | YT-kanal | ✅ |
+| Hypatia Bilim | – | – | Kanal adresi doğrulanamadı | 📋 |
 | Gelecek Bilimde | youtube.com/@gelecekbilimde | YouTube RSS | YT-kanal | ✅ |
-| TÜBİTAK Bilim Genç | youtube.com/@tubitakbilimgenc | YouTube RSS | YT-kanal | ✅ |
+| TÜBİTAK Bilim Genç | bilimgenc.tubitak.gov.tr | – | Kanal adresi doğrulanamadı | 📋 |
 | Webtekno | youtube.com/@webtekno | webtekno.com/rss.xml | YT-kanal | ✅ |
 | ShiftDelete.Net | youtube.com/@shiftdelete | YouTube RSS | YT-kanal | ✅ |
 | Ayhan Tarakcı | youtube.com/@ayhantarakci | YouTube RSS | YT-kanal | ✅ |
@@ -62,7 +62,7 @@ Hepsi **ücretsiz** ve resmi kaynaklardır; KarıncaTube hiçbir videoyu barınd
 | Avangart TV (Yalın Alpay) | youtube.com/@avangarttv | YouTube RSS | YT-kanal | ✅ |
 | Pelin Dilara Çolak | youtube.com/@PelinDilaraColak | YouTube RSS | YT-kanal | ✅ |
 | Boğaziçi Üniversitesi | youtube.com/@BogaziciUniversitesi | YouTube RSS | YT-kanal | ✅ |
-| Sabancı Üniversitesi | youtube.com/@SabanciUniversitesi | YouTube RSS | YT-kanal | ✅ |
+| Sabancı Üniversitesi | sabanciuniv.edu | – | Kanal adresi doğrulanamadı | 📋 |
 
 ## Kültür, sanat ve sinema
 | İKSV | youtube.com/@iksv | YouTube RSS | YT-kanal | ✅ |
@@ -78,16 +78,16 @@ Hepsi **ücretsiz** ve resmi kaynaklardır; KarıncaTube hiçbir videoyu barınd
 | Babala TV | youtube.com/@BabalaTV | YouTube RSS | YT-kanal | ✅ |
 |---|---|---|---|---|
 | Cüneyt Özdemir | youtube.com/@cuneytozdemir | YouTube RSS | YT-kanal | ✅ |
-| TEDxIstanbul | youtube.com/@TEDxIstanbul | YouTube RSS | YT-kanal | ✅ |
+| TEDxIstanbul | – | – | Uzun video bulunamadı | 📋 |
 | Khan Academy Türkçe | youtube.com/@KhanAcademyTurkce | YouTube RSS | YT-kanal | ✅ (zaten vardı) |
 
 ## Gezi, gastronomi ve müzik
 | Refika'nın Mutfağı | youtube.com/@refikaninmutfagi | YouTube RSS | YT-kanal | ✅ |
 |---|---|---|---|---|
-| Vedat Milor | youtube.com/@vedatmilor | YouTube RSS | YT-kanal | ✅ |
+| Vedat Milor | – | – | Kanal adresi doğrulanamadı | 📋 |
 | Rotasız Seyyah | youtube.com/@RotasizSeyyah | YouTube RSS | YT-kanal | ✅ |
 | Yırtık Pantolon | youtube.com/@yirtikpantolon | YouTube RSS | YT-kanal | ✅ |
-| Bir Hayalin Peşinde | youtube.com/@birhayalinpesinde | YouTube RSS | YT-kanal | ✅ |
+| Bir Hayalin Peşinde | – | – | Kanal adresi doğrulanamadı | 📋 |
 | Akustikhane | youtube.com/@akustikhane | YouTube RSS | YT-kanal | ✅ |
 | Kalan Müzik / TRT Müzik / Barış Manço | mevcut kanallar | YouTube RSS | YT-kanal | ✅ (zaten vardı) |
 | TRT Radyo 3 · Nağme · Türkü | radio-*.live.trt.com.tr | – | HLS | ✅ (zaten vardı) |
