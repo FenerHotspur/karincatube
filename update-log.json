@@ -1,13 +1,15 @@
 {
- "lockup": "{\"contentImage\": {\"thumbnailViewModel\": {\"image\": {\"sources\": [{\"url\": \"https://i.ytimg.com/vi/XqiktZuP31U/hq720.jpg?sqp=-oaymwEcCOgCEMoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBfnxloJ5NP8S-5CYvJpIUXxULiqw\", \"width\": 360, \"height\": 202}, {\"url\": \"https://i.ytimg.com/vi/XqiktZuP31U/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAU4-DeauuRq2pTws93UFdvOQNBHw\", \"width\": 720, \"height\": 404}]}, \"overlays\": [{\"thumbnailBottomOverlayViewModel\": {\"badges\": [{\"thumbnailBadgeViewModel\": {\"text\": \"1:01\", \"badgeStyle\": \"THUMBNAIL_OVERLAY_BADGE_STYLE_DEFAULT\", \"animationActivationTargetId\": \"XqiktZuP31U\", \"animationActivationEntityKey\": \"Eh8veW91dHViZS9hcHAvd2F0Y2gvcGxheWVyX3N0YXRlIMMCKAE%3D\", \"lottieData\": {\"url\": \"https://www.gstatic.com/youtube/img/lottie/audio_indicator/audio_indicator_v2.json\", \"settings\": {\"loop\": true, \"autoplay\": true}}, \"animatedText\": \"Şimdi oynatılıyor\", \"animationActivationEntitySelectorType\": \"THUMBNAIL_BADGE_ANIMATION_ENTITY_SELECTOR_TYPE_PLAYER_STATE\", \"rendererContext\": {\"accessibilityContext\": {\"label\": \"1 dakika 1 saniye\"}}}}]}}, {\"animatedThumbnailOverlayViewModel\": {\"thumbnail\": {\"sources\": [{\"url\": \"https://i.ytimg.com/an_webp/XqiktZuP31U/mqdefault_6s.webp?du=3000&sqp=CJeLntkG&rs=AOn4CLAuGGikb-M-k4JeJmZKvG92TgAcaQ\", \"width\": 320, \"height\": 180}]}}}, {\"thumbnailHoverOverlayToggleActionsViewModel\": {\"buttons\": [{\"toggleButtonViewModel\": {\"defaultButtonViewModel\": {\"buttonViewModel\": {\"iconName\": \"WATCH_LATER\", \"onTap\": {\"innertubeCommand\": {\"clickTrackingParams\": \"CO8CEPBbIhMIqIy55MXhmAMV2ZXlBx00qyUrygEEvbit5w==\", \"commandMetadata\": {\"webCommandMetadata\": {\"sendPost\": true, \"apiUrl\": \"/youtubei/v1/browse/edit_playlist\"}}, \"playlistEditEndpoint\": {\"playlistId\": \"WL\", \"actions\": [{\"addedVideoId\": \"XqiktZuP31U\", \"action\": \"ACTION_ADD_VIDEO\"}]}}}, \"accessibilityText\": \"Daha sonra izle\", \"style\": \"BUTTON_VIEW_MODEL_STYLE_OVERLAY_DARK\", \"trackingParams\": \"CO8CEPBbIhMIqIy55MXhmAMV2ZXlBx00qyUr\", \"type\": \"BUTTON_VIEW_MODEL_TYPE_TONAL\", \"buttonSize\": \"BUTTON_VIEW_MODEL_SIZE_COMPACT\", \"state\": \"BUTTON_VIEW_MODEL_STATE_ACTIVE\"}}, \"toggledButtonViewModel\": {\"buttonViewModel\": {\"iconName\": \"CHECK\", \"onTap\": {\"innertubeCommand\": {\"clickTrackingParams\": \"CO4CEPBbIhMIqIy55MXhmAMV2ZXlBx00qyUrygEEvbit5w==\", \"commandMetadata\": {\"webCommandMetadata\": {\"sendPost\": true, \"apiUrl\": \"/youtubei/v1/browse/edit_playlist\"}}, \"playlistEditEndpoint\": {\"playlistId\": \"WL\", \"actions\": [{\"action\": \"ACTION_REMOVE_VIDEO_BY_VIDEO_ID\", \"removedVi",
+ "lockup": "{\"contentImage\": {\"thumbnailViewModel\": {\"image\": {\"sources\": [{\"url\": \"https://i.ytimg.com/vi/XqiktZuP31U/hq720.jpg?sqp=-oaymwEcCOgCEMoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBfnxloJ5NP8S-5CYvJpIUXxULiqw\", \"width\": 360, \"height\": 202}, {\"url\": \"https://i.ytimg.com/vi/XqiktZuP31U/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAU4-DeauuRq2pTws93UFdvOQNBHw\", \"width\": 720, \"height\": 404}]}, \"overlays\": [{\"thumbnailBottomOverlayViewModel\": {\"badges\": [{\"thumbnailBadgeViewModel\": {\"text\": \"1:01\", \"badgeStyle\": \"THUMBNAIL_OVERLAY_BADGE_STYLE_DEFAULT\", \"animationActivationTargetId\": \"XqiktZuP31U\", \"animationActivationEntityKey\": \"Eh8veW91dHViZS9hcHAvd2F0Y2gvcGxheWVyX3N0YXRlIMMCKAE%3D\", \"lottieData\": {\"url\": \"https://www.gstatic.com/youtube/img/lottie/audio_indicator/audio_indicator_v2.json\", \"settings\": {\"loop\": true, \"autoplay\": true}}, \"animatedText\": \"Şimdi oynatılıyor\", \"animationActivationEntitySelectorType\": \"THUMBNAIL_BADGE_ANIMATION_ENTITY_SELECTOR_TYPE_PLAYER_STATE\", \"rendererContext\": {\"accessibilityContext\": {\"label\": \"1 dakika 1 saniye\"}}}}]}}, {\"animatedThumbnailOverlayViewModel\": {\"thumbnail\": {\"sources\": [{\"url\": \"https://i.ytimg.com/an_webp/XqiktZuP31U/mqdefault_6s.webp?du=3000&sqp=CKTLo9kG&rs=AOn4CLDa90ui2wq9nU2oA8jF6HKOt92GNw\", \"width\": 320, \"height\": 180}]}}}, {\"thumbnailHoverOverlayToggleActionsViewModel\": {\"buttons\": [{\"toggleButtonViewModel\": {\"defaultButtonViewModel\": {\"buttonViewModel\": {\"iconName\": \"WATCH_LATER\", \"onTap\": {\"innertubeCommand\": {\"clickTrackingParams\": \"CO8CEPBbIhMIkZqQ1ZHkmAMVQaz_BB1wPh34ygEE5VKJ9g==\", \"commandMetadata\": {\"webCommandMetadata\": {\"sendPost\": true, \"apiUrl\": \"/youtubei/v1/browse/edit_playlist\"}}, \"playlistEditEndpoint\": {\"playlistId\": \"WL\", \"actions\": [{\"addedVideoId\": \"XqiktZuP31U\", \"action\": \"ACTION_ADD_VIDEO\"}]}}}, \"accessibilityText\": \"Daha sonra izle\", \"style\": \"BUTTON_VIEW_MODEL_STYLE_OVERLAY_DARK\", \"trackingParams\": \"CO8CEPBbIhMIkZqQ1ZHkmAMVQaz_BB1wPh34\", \"type\": \"BUTTON_VIEW_MODEL_TYPE_TONAL\", \"buttonSize\": \"BUTTON_VIEW_MODEL_SIZE_COMPACT\", \"state\": \"BUTTON_VIEW_MODEL_STATE_ACTIVE\"}}, \"toggledButtonViewModel\": {\"buttonViewModel\": {\"iconName\": \"CHECK\", \"onTap\": {\"innertubeCommand\": {\"clickTrackingParams\": \"CO4CEPBbIhMIkZqQ1ZHkmAMVQaz_BB1wPh34ygEE5VKJ9g==\", \"commandMetadata\": {\"webCommandMetadata\": {\"sendPost\": true, \"apiUrl\": \"/youtubei/v1/browse/edit_playlist\"}}, \"playlistEditEndpoint\": {\"playlistId\": \"WL\", \"actions\": [{\"action\": \"ACTION_REMOVE_VIDEO_BY_VIDEO_ID\", \"removedVi",
  "tom_kanal": [
   "@FilmRise",
   "@ScreamFactoryTV",
   "@KoreanClassicFilm",
-  "@familyfeud",
   "@MartinMysteryChannel",
   "@thekinolibrary",
   "@GulsahFilmOfficial"
+ ],
+ "fejl_kanal": [
+  "@webtekno"
  ],
  "kanaler": {
   "ok": 115,
@@ -15,7 +17,7 @@
  },
  "search": {
   "q": "eski reklamlar 1970",
-  "bytes": 1528860,
+  "bytes": 1449093,
   "title": "",
   "has_data": true,
   "parsed": true,
@@ -32,14 +34,14 @@
     "70 / 80 / 90'LAR NOSTALJİ REKLAMLARIMIZ"
    ],
    [
-    "-oTWet0-WJ0",
-    238,
-    "Nostaljik Reklamlar Kuşağı Bölüm 1: 70'li 80'li Yılların Unutulmaz Reklamları..."
+    "RWQa8VdkNoI",
+    563,
+    "Eski reklamlar 70 80 mp4"
    ]
   ]
  },
  "tidsmaskine_aar": 41,
- "tid": "2026-12-20T08:22:48.526145+00:00",
+ "tid": "2026-12-21T09:04:18.478407+00:00",
  "lokal": {
   "live": 4,
   "trafik": 0,
