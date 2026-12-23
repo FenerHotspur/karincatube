@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script>/* ktSplit: bu site ile Holte Station aynı adreste; ayarlar "kt:" önekiyle ayrı tutulur. İlk açılışta mevcut ayarlar kopyalanır, hiçbir şey silinmez. */
+try{(function(){var L=window.localStorage,P='kt:';if(!L.getItem(P+'__ok')){['karliEkran','plexres','plk','wstat','webTheme','webCab','menuMem','iptvCache'].forEach(function(k){try{var v=L.getItem(k);if(v!=null&&v.length<2e6&&L.getItem(P+k)==null){if(k=='karliEkran'){var j=JSON.parse(v);if(j.lang!='en'&&j.lang!='es')j.lang='tr';v=JSON.stringify(j)}L.setItem(P+k,v)}}catch(e){}});L.setItem(P+'__ok','1')}
+var keys=function(){var a=[];for(var i=0;i<L.length;i++){var k=L.key(i);if(k&&k.indexOf(P)==0&&k!=P+'__ok')a.push(k.slice(P.length))}return a};
+var A={getItem:function(k){return L.getItem(P+k)},setItem:function(k,v){L.setItem(P+k,v)},removeItem:function(k){L.removeItem(P+k)},key:function(i){var k=keys()[i];return k===undefined?null:k},clear:function(){keys().forEach(function(k){L.removeItem(P+k)})}};
+var X=new Proxy({},{get:function(t,k){if(typeof k!='string')return undefined;if(k=='length')return keys().length;if(A[k])return A[k];var v=L.getItem(P+k);return v==null?undefined:v},set:function(t,k,v){L.setItem(P+k,v);return true},deleteProperty:function(t,k){L.removeItem(P+k);return true},has:function(t,k){return L.getItem(P+k)!=null},ownKeys:function(){return keys()},getOwnPropertyDescriptor:function(t,k){var v=L.getItem(P+k);return v==null?undefined:{value:v,writable:true,enumerable:true,configurable:true}}});
+Object.defineProperty(window,'localStorage',{value:X,configurable:true})})()}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
