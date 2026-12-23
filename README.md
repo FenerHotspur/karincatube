@@ -7,7 +7,8 @@ KarıncaTube, [Danish AntTube](https://github.com/FenerHotspur/anttube)'un Türk
 
 ## İzle
 - **Web / iPad / bilgisayar:** https://fenerhotspur.github.io/karincatube/
-- **Android TV (yeni, v2.0.0):** [download/KarincaTube-v2.0.0.apk](download/KarincaTube-v2.0.0.apk) – kendiliğinden kapanıp açılma düzeltildi, çift GERİ ile çıkış, hızlı açılış, eksik Türkçe çeviriler.
+- **Android TV (yeni, v2.1.0):** [download/KarincaTube-v2.1.0.apk](download/KarincaTube-v2.1.0.apk) – TV'de Türkçe arama, bağlantı testi, daha hızlı menü. [Tüm sürümler](https://github.com/FenerHotspur/karincatube/releases)
+- **Android TV (önceki, v2.0.0):** [download/KarincaTube-v2.0.0.apk](download/KarincaTube-v2.0.0.apk)
 - **Android TV (eski):** [download/KarincaTube-Android.zip](download/KarincaTube-Android.zip) içindeki APK'yı kur.
 
 ## Kanallar
@@ -24,7 +25,7 @@ KarıncaTube, [Danish AntTube](https://github.com/FenerHotspur/anttube)'un Türk
 İçerik seküler, eğitici ve retro ağırlıklıdır. Videolar resmi kanallardan ve archive.org'daki telifsiz arşivlerden gelir; KarıncaTube hiçbir videoyu barındırmaz.
 
 ## Özellikler
-Teletekst (oyunlar dahil), TV rehberi, Zaman Makinesi, VHS rafı, TV kabinleri, menü temaları, ekran koruyucu, rozetler, hatırlatıcılar, 4 ekran, telefon kumandası, IPTV listeleri, Plex.
+**Arama** (kanal ve program, Türkçe harf uyumlu), bağlantı testi, teletekst (oyunlar dahil), TV rehberi, Zaman Makinesi, VHS rafı, TV kabinleri, menü temaları, ekran koruyucu, rozetler, hatırlatıcılar, 4 ekran, telefon kumandası, IPTV listeleri, Plex.
 
 ## Otomatik güncelleme
 `tools/update.py` her gece GitHub Actions ile YouTube kanallarının en yeni videolarını çeker (`yt-sources.json` → `bake-web.json`). Uygulamanın kendisi APK içindedir; uzaktan kod yüklenmez.
