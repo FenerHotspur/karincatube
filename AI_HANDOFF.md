@@ -11,8 +11,8 @@ Retro TV that plays endless channels (YouTube sources, live streams, archives) i
 - `tools/update.py` + `.github/workflows/opdater.yml` — scheduled data refresh
 - `download/` — Android TV APKs; `hls.min.js` — HLS player (MIT)
 
-## Latest change (v2.1.0, 2026-12-23)
-- All v2.1.0 code is one block at the end of `index.html`, starting at the comment `v2.1.0`: on-TV search and connection test (`sg9`, `nt9` modals), offline notice (`net9`), translation cache.
+## Latest change (v2.1.1, 2026-12-23)
+- All v2.1.1 code is one block at the end of `index.html`, starting at the comment `v2.1.1`: on-TV search and connection test (`sg9`, `nt9` modals), offline notice (`net9`), translation cache.
 - Performance rule: never measure layout inside `renderMenu` on every key press. Cache the result and re-measure only when style, size or row count changes.
 - The Android app is a WebView shell around the same `index.html`. The APK was decoded from v2.0.0, patched and rebuilt with apktool; the signing key is not in this repo.
 - Status: browser-tested; not yet tested on a real TV.
