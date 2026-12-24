@@ -1,0 +1,32 @@
+# Remote-control smoke test on an Android TV emulator (tests/tv/tv_smoke.py). Proves behaviour, not the speed of a real TV.
+name: TV emulator test
+on:
+  push:
+    branches: ['ai/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: android-tv
+          arch: x86
+          profile: tv_1080p
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: false
+          script: python3 tests/tv/tv_smoke.py download/KarincaTube-v2.1.0.apk dk.sefblood.karincatube dk.sefblood.danishanttube.MainActivity tv-results
+      - if: always()
+        uses: actions/upload-artifact@v6
+        with: { name: tv-results, path: "tv-results*", retention-days: 14 }
