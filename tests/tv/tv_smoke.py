@@ -67,5 +67,6 @@ check("offline start and keys: no crash", pid() != "" and n2 == n, f"crashes={n2
 sh("cmd connectivity airplane-mode disable; svc wifi enable; svc data enable"); time.sleep(12); check("alive after the network is back", pid() != "" and focus().startswith(PK), focus()); shot("6_online_again")
 info("memory MB at the end", pss(), "web renderer:", wv())
 _, log = crashes(); open(f"{OUT}/logcat.txt", "w").write(log)
+for l in [x for x in adb('logcat','-d','-b','all','-v','time').split('\n') if PK in x and re.search(r'Killing|am_kill|am_proc_died|has died|am_crash|am_anr|Force stopping|wm_finish',x)][-25:]: info('LIFE', l[:190])
 for l in [x for x in log.split("\n") if "FATAL" in x or "ANR in" in x or ("AndroidRuntime" in x and "at " in x)][:15]: info(l[:180])
 sheet(); print(f"RESULT {sum(res)} PASS / {len(res) - sum(res)} FAIL"); sys.exit(0 if all(res) else 1)
