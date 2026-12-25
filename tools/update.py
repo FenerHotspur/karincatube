@@ -8,7 +8,7 @@ henter hver YouTube-kanals /videos-side og skriver:
   yt-cache.json    – mellemlager pr. YouTube-kanal (beholder gamle videoer hvis en side fejler)
 Kun standardbiblioteket bruges.
 """
-import json, re, time, sys, datetime, urllib.request, urllib.parse
+import json, os, re, time, sys, datetime, urllib.request, urllib.parse
 LOG = {}
 
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
@@ -237,6 +237,38 @@ def main():
     cache['_tm'] = meta
     print('tidsmaskine år', len(tm))
     LOG['tidsmaskine_aar'] = len(tm); LOG['tid'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+    # ---- Auteur: instruktør-interviews, masterclasses, dokumentarer ----
+    try:
+        import unicodedata
+        here = os.path.dirname(os.path.abspath(__file__))
+        AUL = json.load(open(os.path.join(here, 'auteurs.json'), encoding='utf-8'))
+        try: au = json.load(open('auteur.json', encoding='utf-8'))
+        except Exception: au = {}
+        aum = cache.get('_au') or {}
+        def nz(t): return ''.join(c for c in unicodedata.normalize('NFD', t) if unicodedata.category(c) != 'Mn').replace('ı', 'i').replace('ł', 'l').replace('ø', 'o').lower()
+        BAD = re.compile(r'trailer|full movie|full film|fuld film|reaction|#shorts|ending explained|ranked|tier list|all movies|every movie|box office|scene\b|clip\b|review', re.I)
+        GOOD = re.compile(r'interview|masterclass|master class|conversation|documentary|dokumentar|lecture|talk|q&a|essay|on directing|on cinema|on film|in discussion|samtale|press conference|speech', re.I)
+        names = sorted([a[0] for a in AUL], key=lambda n: aum.get(n, 0))[:25]
+        for n in names:
+            parts = nz(n).split(); key = nz(n) if len(parts[-1]) < 5 else parts[-1]
+            out, seen = [], set()
+            for q in [n + ' director interview', n + ' masterclass documentary on filmmaking', n + ' yönetmen röportaj']:
+                d = parse(get('https://www.youtube.com/results?hl=en&search_query=' + urllib.parse.quote(q)))
+                if not d: continue
+                for x in items(d, 30):
+                    ti = clean(x[2])
+                    if 240 <= x[1] <= 10800 and x[0] not in seen and key in nz(ti) and not BAD.search(ti) and (x[1] <= 4200 or GOOD.search(ti)):
+                        seen.add(x[0]); out.append([x[0], x[1], ti[:80], '', 1 if GOOD.search(ti) else 0])
+                time.sleep(0.8)
+            out.sort(key=lambda x: -x[4])
+            if out:
+                au[n] = [x[:4] for x in out[:9]]; aum[n] = now
+        cache['_au'] = aum
+        if au: json.dump(au, open('auteur.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        LOG['auteur'] = len(au)
+    except Exception as e:
+        LOG['auteur_fejl'] = str(e)[:200]
 
     try: bake['_lokal'] = lokal(cache.get('_lokal'))
     except Exception as e: LOG['lokal_fejl'] = str(e)[:200]; bake['_lokal'] = cache.get('_lokal') or {}
