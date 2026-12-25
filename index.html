@@ -5401,7 +5401,7 @@ try{/* KarıncaTube: Turkish content in place of the Danish-only parts */const K
  const NM={'Movie Club':'Film Kulübü','Cartoons':'Eski Çizgi Filmler','Commercial Break':'Eski Reklamlar','80s TV':"80'ler TV",'90s TV':"90'lar TV",'Horror Night':'Korku Gecesi','Sci-Fi Theater':'Bilimkurgu Sineması','Western':'Kovboy Filmleri','Comedy':'Komedi Klasikleri','Film Noir':'Kara Film','Classic TV':'Klasik TV','Space Age TV':'Uzay Çağı TV','Silent Era':'Sessiz Sinema','School Films':'Eğitim Filmleri','Music Videos':'Eski Klipler','Free Movies':'Ücretsiz Filmler','Free TV Shows':'Ücretsiz Diziler','Cartoons (Official)':'Çizgi Film (Resmi)','World Documentaries':'Dünya Belgeselleri','World Sport':'Dünya Sporu','Short Films':'Kısa Filmler','Action Movies':'Aksiyon Filmleri','Free Movie Mix':'Film Karışık','Best Free Movies':'En İyi Ücretsiz Filmler','AntTube Mix':'KarıncaTube Karışık'};
  for(const c of CHANNELS)if(NM[c.name])c.name=NM[c.name];
  renumber();
- if(!st.krInit){st.krInit=1;st.ch=0;st.lang='tr';st.subs='tr';save()}
+ if(!st.krInit){st.krInit=1;st.ch=0;st.subs='tr';try{setLang('tr')}catch(_){st.lang='tr';save()}}
 }catch(e){try{logErr('KarıncaTube: '+e.message)}catch(_){}}
 
 /* ===== KarıncaTube: Türkçe bilgi yarışması ve günün kelimesi ===== */
