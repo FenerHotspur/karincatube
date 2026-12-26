@@ -1,60 +1,56 @@
 {
- "lockup": "{\"contentImage\": {\"thumbnailViewModel\": {\"image\": {\"sources\": [{\"url\": \"https://i.ytimg.com/vi/XqiktZuP31U/hq720.jpg?sqp=-oaymwEcCOgCEMoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBfnxloJ5NP8S-5CYvJpIUXxULiqw\", \"width\": 360, \"height\": 202}, {\"url\": \"https://i.ytimg.com/vi/XqiktZuP31U/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAU4-DeauuRq2pTws93UFdvOQNBHw\", \"width\": 720, \"height\": 404}]}, \"overlays\": [{\"thumbnailBottomOverlayViewModel\": {\"badges\": [{\"thumbnailBadgeViewModel\": {\"text\": \"1:01\", \"badgeStyle\": \"THUMBNAIL_OVERLAY_BADGE_STYLE_DEFAULT\", \"animationActivationTargetId\": \"XqiktZuP31U\", \"animationActivationEntityKey\": \"Eh8veW91dHViZS9hcHAvd2F0Y2gvcGxheWVyX3N0YXRlIMMCKAE%3D\", \"lottieData\": {\"url\": \"https://www.gstatic.com/youtube/img/lottie/audio_indicator/audio_indicator_v2.json\", \"settings\": {\"loop\": true, \"autoplay\": true}}, \"animatedText\": \"Şimdi oynatılıyor\", \"animationActivationEntitySelectorType\": \"THUMBNAIL_BADGE_ANIMATION_ENTITY_SELECTOR_TYPE_PLAYER_STATE\", \"rendererContext\": {\"accessibilityContext\": {\"label\": \"1 dakika 1 saniye\"}}}}]}}, {\"animatedThumbnailOverlayViewModel\": {\"thumbnail\": {\"sources\": [{\"url\": \"https://i.ytimg.com/an_webp/XqiktZuP31U/mqdefault_6s.webp?du=3000&sqp=CP7VvNkG&rs=AOn4CLC1J2iSUiuSd5iuiL-0x9yGjZz_BQ\", \"width\": 320, \"height\": 180}]}}}, {\"thumbnailHoverOverlayToggleActionsViewModel\": {\"buttons\": [{\"toggleButtonViewModel\": {\"defaultButtonViewModel\": {\"buttonViewModel\": {\"iconName\": \"WATCH_LATER\", \"onTap\": {\"innertubeCommand\": {\"clickTrackingParams\": \"CO8CEPBbIhMIs_XqwovwmAMV-EhMCB1-syObygEERkn25g==\", \"commandMetadata\": {\"webCommandMetadata\": {\"sendPost\": true, \"apiUrl\": \"/youtubei/v1/browse/edit_playlist\"}}, \"playlistEditEndpoint\": {\"playlistId\": \"WL\", \"actions\": [{\"addedVideoId\": \"XqiktZuP31U\", \"action\": \"ACTION_ADD_VIDEO\"}]}}}, \"accessibilityText\": \"Daha sonra izle\", \"style\": \"BUTTON_VIEW_MODEL_STYLE_OVERLAY_DARK\", \"trackingParams\": \"CO8CEPBbIhMIs_XqwovwmAMV-EhMCB1-syOb\", \"type\": \"BUTTON_VIEW_MODEL_TYPE_TONAL\", \"buttonSize\": \"BUTTON_VIEW_MODEL_SIZE_COMPACT\", \"state\": \"BUTTON_VIEW_MODEL_STATE_ACTIVE\"}}, \"toggledButtonViewModel\": {\"buttonViewModel\": {\"iconName\": \"CHECK\", \"onTap\": {\"innertubeCommand\": {\"clickTrackingParams\": \"CO4CEPBbIhMIs_XqwovwmAMV-EhMCB1-syObygEERkn25g==\", \"commandMetadata\": {\"webCommandMetadata\": {\"sendPost\": true, \"apiUrl\": \"/youtubei/v1/browse/edit_playlist\"}}, \"playlistEditEndpoint\": {\"playlistId\": \"WL\", \"actions\": [{\"action\": \"ACTION_REMOVE_VIDEO_BY_VIDEO_ID\", \"removedVi",
+ "lockup": "{\"contentImage\": {\"thumbnailViewModel\": {\"image\": {\"sources\": [{\"url\": \"https://i.ytimg.com/vi/XqiktZuP31U/hq720.jpg?sqp=-oaymwEcCOgCEMoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBfnxloJ5NP8S-5CYvJpIUXxULiqw\", \"width\": 360, \"height\": 202}, {\"url\": \"https://i.ytimg.com/vi/XqiktZuP31U/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAU4-DeauuRq2pTws93UFdvOQNBHw\", \"width\": 720, \"height\": 404}]}, \"overlays\": [{\"thumbnailBottomOverlayViewModel\": {\"badges\": [{\"thumbnailBadgeViewModel\": {\"text\": \"1:01\", \"badgeStyle\": \"THUMBNAIL_OVERLAY_BADGE_STYLE_DEFAULT\", \"animationActivationTargetId\": \"XqiktZuP31U\", \"animationActivationEntityKey\": \"Eh8veW91dHViZS9hcHAvd2F0Y2gvcGxheWVyX3N0YXRlIMMCKAE%3D\", \"lottieData\": {\"url\": \"https://www.gstatic.com/youtube/img/lottie/audio_indicator/audio_indicator_v2.json\", \"settings\": {\"loop\": true, \"autoplay\": true}}, \"animatedText\": \"Şimdi oynatılıyor\", \"animationActivationEntitySelectorType\": \"THUMBNAIL_BADGE_ANIMATION_ENTITY_SELECTOR_TYPE_PLAYER_STATE\", \"rendererContext\": {\"accessibilityContext\": {\"label\": \"1 dakika 1 saniye\"}}}}]}}, {\"animatedThumbnailOverlayViewModel\": {\"thumbnail\": {\"sources\": [{\"url\": \"https://i.ytimg.com/an_webp/XqiktZuP31U/mqdefault_6s.webp?du=3000&sqp=COfivdkG&rs=AOn4CLC04xZ7dSIPyWcJ5nsS21rTHDc2PQ\", \"width\": 320, \"height\": 180}]}}}, {\"thumbnailHoverOverlayToggleActionsViewModel\": {\"buttons\": [{\"toggleButtonViewModel\": {\"defaultButtonViewModel\": {\"buttonViewModel\": {\"iconName\": \"WATCH_LATER\", \"onTap\": {\"innertubeCommand\": {\"clickTrackingParams\": \"CO8CEPBbIhMImr6xk9fwmAMVv0lMCB3SyQOZygEEhd5xDw==\", \"commandMetadata\": {\"webCommandMetadata\": {\"sendPost\": true, \"apiUrl\": \"/youtubei/v1/browse/edit_playlist\"}}, \"playlistEditEndpoint\": {\"playlistId\": \"WL\", \"actions\": [{\"addedVideoId\": \"XqiktZuP31U\", \"action\": \"ACTION_ADD_VIDEO\"}]}}}, \"accessibilityText\": \"Daha sonra izle\", \"style\": \"BUTTON_VIEW_MODEL_STYLE_OVERLAY_DARK\", \"trackingParams\": \"CO8CEPBbIhMImr6xk9fwmAMVv0lMCB3SyQOZ\", \"type\": \"BUTTON_VIEW_MODEL_TYPE_TONAL\", \"buttonSize\": \"BUTTON_VIEW_MODEL_SIZE_COMPACT\", \"state\": \"BUTTON_VIEW_MODEL_STATE_ACTIVE\"}}, \"toggledButtonViewModel\": {\"buttonViewModel\": {\"iconName\": \"CHECK\", \"onTap\": {\"innertubeCommand\": {\"clickTrackingParams\": \"CO4CEPBbIhMImr6xk9fwmAMVv0lMCB3SyQOZygEEhd5xDw==\", \"commandMetadata\": {\"webCommandMetadata\": {\"sendPost\": true, \"apiUrl\": \"/youtubei/v1/browse/edit_playlist\"}}, \"playlistEditEndpoint\": {\"playlistId\": \"WL\", \"actions\": [{\"action\": \"ACTION_REMOVE_VIDEO_BY_VIDEO_ID\", \"removedVi",
  "tom_kanal": [
   "@FilmRise",
   "@ScreamFactoryTV",
   "@KoreanClassicFilm",
-  "@MartinMysteryChannel",
   "@thekinolibrary",
   "@GulsahFilmOfficial"
  ],
  "fejl_kanal": [
-  "@AngryBirds",
-  "@PowerRangersOfficial",
-  "@frontline",
-  "@ruhicenetdocs",
-  "@beINSPORTSTurkiye"
+  "@MartinMysteryChannel",
+  "@PowerRangersOfficial"
  ],
  "kanaler": {
-  "ok": 111,
-  "fejl": 11
+  "ok": 115,
+  "fejl": 7
  },
  "search": {
-  "q": "eski reklamlar 2006",
-  "bytes": 1429994,
+  "q": "eski reklamlar 1971",
+  "bytes": 1331770,
   "title": "",
   "has_data": true,
   "parsed": true,
-  "items": 20,
+  "items": 12,
   "sample": [
    [
-    "T_S8_CCVZug",
-    20,
-    "Arçelik Kampanya Reklamı Eylül 2006"
+    "i9eh-dERM-o",
+    1044,
+    "1970-1980 Reklam Kuşağı"
    ],
    [
-    "w7CjT7tTxOs",
-    28,
-    "Ariston Aqualtis Çamaşır Makinesi Reklam Filmi | 2006"
+    "swCSAV0b6Qc",
+    563,
+    "Eski reklamlar 70-80.mp4"
    ],
    [
-    "RFpWlbIQC48",
-    18,
-    "Arçelik Kampanya Reklamı Mayıs 2006"
+    "QPjc34PsNuU",
+    21,
+    "Unutulmaz Eti Reklamı: \"Bir bilmecem var çocuklar\" (eskireklamlar.com)"
    ]
   ]
  },
  "tidsmaskine_aar": 41,
- "tid": "2026-12-26T03:08:49.243228+00:00",
+ "tid": "2026-12-26T08:47:11.103158+00:00",
  "auteur": 150,
  "lokal": {
-  "live": 3,
+  "live": 5,
   "trafik": 0,
   "dg": 0
  },
  "turkiye": {
-  "ads": 43,
+  "ads": 44,
   "trt": 53,
-  "il": 27
+  "il": 54
  }
 }
