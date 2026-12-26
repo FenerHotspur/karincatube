@@ -164,6 +164,55 @@ def lokal(old):
     LOG['lokal'] = {k: len(N[k]) for k in N}
     return res
 
+# ---- KarıncaTube Türkiye paketi: eski Türk reklamları, TRT açılış/kapanış, il videoları ----
+IL=[(1,'Adana',37.00,35.32),(2,'Adıyaman',37.76,38.28),(3,'Afyonkarahisar',38.76,30.54),(4,'Ağrı',39.72,43.05),(5,'Amasya',40.65,35.83),(6,'Ankara',39.93,32.86),(7,'Antalya',36.89,30.71),(8,'Artvin',41.18,41.82),(9,'Aydın',37.85,27.84),(10,'Balıkesir',39.65,27.89),
+(11,'Bilecik',40.14,29.98),(12,'Bingöl',38.88,40.50),(13,'Bitlis',38.40,42.11),(14,'Bolu',40.74,31.61),(15,'Burdur',37.72,30.29),(16,'Bursa',40.19,29.06),(17,'Çanakkale',40.15,26.41),(18,'Çankırı',40.60,33.62),(19,'Çorum',40.55,34.95),(20,'Denizli',37.78,29.09),
+(21,'Diyarbakır',37.91,40.24),(22,'Edirne',41.68,26.56),(23,'Elazığ',38.68,39.22),(24,'Erzincan',39.75,39.49),(25,'Erzurum',39.90,41.27),(26,'Eskişehir',39.78,30.52),(27,'Gaziantep',37.07,37.38),(28,'Giresun',40.91,38.39),(29,'Gümüşhane',40.46,39.48),(30,'Hakkari',37.58,43.74),
+(31,'Hatay',36.20,36.16),(32,'Isparta',37.76,30.55),(33,'Mersin',36.81,34.64),(34,'İstanbul',41.01,28.98),(35,'İzmir',38.42,27.14),(36,'Kars',40.60,43.10),(37,'Kastamonu',41.38,33.78),(38,'Kayseri',38.73,35.49),(39,'Kırklareli',41.73,27.22),(40,'Kırşehir',39.15,34.16),
+(41,'Kocaeli',40.77,29.92),(42,'Konya',37.87,32.48),(43,'Kütahya',39.42,29.98),(44,'Malatya',38.35,38.31),(45,'Manisa',38.61,27.43),(46,'Kahramanmaraş',37.58,36.94),(47,'Mardin',37.31,40.74),(48,'Muğla',37.22,28.36),(49,'Muş',38.75,41.49),(50,'Nevşehir',38.62,34.71),
+(51,'Niğde',37.97,34.68),(52,'Ordu',40.98,37.88),(53,'Rize',41.03,40.52),(54,'Sakarya',40.78,30.40),(55,'Samsun',41.29,36.33),(56,'Siirt',37.93,41.94),(57,'Sinop',42.03,35.15),(58,'Sivas',39.75,37.02),(59,'Tekirdağ',40.98,27.51),(60,'Tokat',40.31,36.55),
+(61,'Trabzon',41.00,39.72),(62,'Tunceli',39.11,39.55),(63,'Şanlıurfa',37.16,38.79),(64,'Uşak',38.68,29.41),(65,'Van',38.50,43.38),(66,'Yozgat',39.82,34.81),(67,'Zonguldak',41.45,31.79),(68,'Aksaray',38.37,34.03),(69,'Bayburt',40.26,40.23),(70,'Karaman',37.18,33.22),
+(71,'Kırıkkale',39.85,33.51),(72,'Batman',37.88,41.13),(73,'Şırnak',37.52,42.46),(74,'Bartın',41.64,32.34),(75,'Ardahan',41.11,42.70),(76,'Iğdır',39.92,44.04),(77,'Yalova',40.65,29.27),(78,'Karabük',41.20,32.63),(79,'Kilis',36.72,37.12),(80,'Osmaniye',37.07,36.25),(81,'Düzce',40.84,31.16)]
+TRQ = {
+    'ads': ["eski türk reklamları 90'lar", "80'ler türk reklamları", "nostaljik türk reklamları", "trt reklam kuşağı eski", "90'lar reklamları türkiye"],
+    'trt': ["trt yayın açılışı eski", "trt kapanış eski", "trt test kartı", "trt nostalji jenerik", "trt saat başı haber jeneriği eski"],
+}
+def nz(t):
+    import unicodedata
+    return ''.join(c for c in unicodedata.normalize('NFD', t) if unicodedata.category(c) != 'Mn').replace('ı', 'i').lower()
+
+def turkiye(old):
+    def srch(q):
+        return parse(get('https://www.youtube.com/results?hl=tr&gl=TR&search_query=' + urllib.parse.quote(q)))
+    res = dict(old or {}); res.setdefault('il', {}); res.setdefault('ilt', {})
+    for k, lim in (('ads', (20, 1500)), ('trt', (20, 2400))):
+        L, seen = [], set()
+        for q in TRQ[k]:
+            d = srch(q)
+            if d:
+                for x in lok_parse(d):
+                    if x[0] not in seen and lim[0] <= (x[1] or 0) <= lim[1] and re.search(r'reklam|trt|jenerik|kapan|açılış|acilis|test', x[2], re.I):
+                        seen.add(x[0]); L.append([x[0], x[1], x[2]])
+            time.sleep(0.8)
+        if len(L) >= 5: res[k] = L[:60]
+    # her gece en eski 27 il (3 gecede 81 il)
+    now = int(time.time())
+    order = sorted(IL, key=lambda x: res['ilt'].get(str(x[0]), 0))[:27]
+    for no, ad, la, lo in order:
+        L, seen = [], set()
+        for q in (ad + ' tanıtım belgeseli', ad + ' gezi rehberi'):
+            d = srch(q)
+            if d:
+                for x in lok_parse(d):
+                    if x[0] not in seen and 120 <= (x[1] or 0) <= 4200 and nz(ad) in nz(x[2]):
+                        seen.add(x[0]); L.append([x[0], x[1], x[2]])
+            time.sleep(0.8)
+        if L: res['il'][str(no)] = L[:6]
+        res['ilt'][str(no)] = now
+    res['t'] = now
+    LOG['turkiye'] = {'ads': len(res.get('ads', [])), 'trt': len(res.get('trt', [])), 'il': len(res['il'])}
+    return res
+
 def main():
     src = json.load(open('yt-sources.json', encoding='utf-8'))
     try: cache = json.load(open('yt-cache.json', encoding='utf-8'))
@@ -273,6 +322,9 @@ def main():
     try: bake['_lokal'] = lokal(cache.get('_lokal'))
     except Exception as e: LOG['lokal_fejl'] = str(e)[:200]; bake['_lokal'] = cache.get('_lokal') or {}
     if bake['_lokal']: cache['_lokal'] = bake['_lokal']
+    try: bake['_tr'] = turkiye(cache.get('_tr'))
+    except Exception as e: LOG['turkiye_fejl'] = str(e)[:200]; bake['_tr'] = cache.get('_tr') or {}
+    if bake['_tr']: cache['_tr'] = bake['_tr']
     if bake:
         json.dump(bake, open('bake-web.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     if tm:
