@@ -1,56 +1,55 @@
 {
- "lockup": "{\"contentImage\": {\"thumbnailViewModel\": {\"image\": {\"sources\": [{\"url\": \"https://i.ytimg.com/vi/XqiktZuP31U/hq720.jpg?sqp=-oaymwEgCOgCEMoBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLBJ5oBOdgVIamJuolclzjQxI4Mfag\", \"width\": 360, \"height\": 202}, {\"url\": \"https://i.ytimg.com/vi/XqiktZuP31U/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLDsONRDfXQPyuU4Uks1HJoMiAR3mA\", \"width\": 720, \"height\": 404}]}, \"overlays\": [{\"thumbnailBottomOverlayViewModel\": {\"badges\": [{\"thumbnailBadgeViewModel\": {\"text\": \"1:01\", \"badgeStyle\": \"THUMBNAIL_OVERLAY_BADGE_STYLE_DEFAULT\", \"animationActivationTargetId\": \"XqiktZuP31U\", \"animationActivationEntityKey\": \"Eh8veW91dHViZS9hcHAvd2F0Y2gvcGxheWVyX3N0YXRlIMMCKAE%3D\", \"lottieData\": {\"url\": \"https://www.gstatic.com/youtube/img/lottie/audio_indicator/audio_indicator_v2.json\", \"settings\": {\"loop\": true, \"autoplay\": true}}, \"animatedText\": \"Şimdi oynatılıyor\", \"animationActivationEntitySelectorType\": \"THUMBNAIL_BADGE_ANIMATION_ENTITY_SELECTOR_TYPE_PLAYER_STATE\", \"rendererContext\": {\"accessibilityContext\": {\"label\": \"1 dakika 1 saniye\"}}}}]}}, {\"animatedThumbnailOverlayViewModel\": {\"thumbnail\": {\"sources\": [{\"url\": \"https://i.ytimg.com/an_webp/XqiktZuP31U/mqdefault_6s.webp?du=3000&sqp=COTqzdkG&rs=AOn4CLDDDHP_smpmojTZKHHzddSP0NRe1w\", \"width\": 320, \"height\": 180}]}}}, {\"thumbnailHoverOverlayToggleActionsViewModel\": {\"buttons\": [{\"toggleButtonViewModel\": {\"defaultButtonViewModel\": {\"buttonViewModel\": {\"iconName\": \"WATCH_LATER\", \"onTap\": {\"innertubeCommand\": {\"clickTrackingParams\": \"CO8CEPBbIhMIy-rWvqn4mAMV6OQ_BB3ruzDvygEEDZ2XhA==\", \"commandMetadata\": {\"webCommandMetadata\": {\"sendPost\": true, \"apiUrl\": \"/youtubei/v1/browse/edit_playlist\"}}, \"playlistEditEndpoint\": {\"playlistId\": \"WL\", \"actions\": [{\"addedVideoId\": \"XqiktZuP31U\", \"action\": \"ACTION_ADD_VIDEO\"}]}}}, \"accessibilityText\": \"Daha sonra izle\", \"style\": \"BUTTON_VIEW_MODEL_STYLE_OVERLAY_DARK\", \"trackingParams\": \"CO8CEPBbIhMIy-rWvqn4mAMV6OQ_BB3ruzDv\", \"type\": \"BUTTON_VIEW_MODEL_TYPE_TONAL\", \"buttonSize\": \"BUTTON_VIEW_MODEL_SIZE_COMPACT\", \"state\": \"BUTTON_VIEW_MODEL_STATE_ACTIVE\"}}, \"toggledButtonViewModel\": {\"buttonViewModel\": {\"iconName\": \"CHECK\", \"onTap\": {\"innertubeCommand\": {\"clickTrackingParams\": \"CO4CEPBbIhMIy-rWvqn4mAMV6OQ_BB3ruzDvygEEDZ2XhA==\", \"commandMetadata\": {\"webCommandMetadata\": {\"sendPost\": true, \"apiUrl\": \"/youtubei/v1/browse/edit_playlist\"}}, \"playlistEditEndpoint\": {\"playlistId\": \"WL\", \"actions\": [{\"action\": \"ACTION_REMOVE_VIDEO_BY_VIDEO_ID\", \"r",
+ "lockup": "{\"contentImage\": {\"thumbnailViewModel\": {\"image\": {\"sources\": [{\"url\": \"https://i.ytimg.com/vi/XqiktZuP31U/hq720.jpg?sqp=-oaymwEcCOgCEMoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBfnxloJ5NP8S-5CYvJpIUXxULiqw\", \"width\": 360, \"height\": 202}, {\"url\": \"https://i.ytimg.com/vi/XqiktZuP31U/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAU4-DeauuRq2pTws93UFdvOQNBHw\", \"width\": 720, \"height\": 404}]}, \"overlays\": [{\"thumbnailBottomOverlayViewModel\": {\"badges\": [{\"thumbnailBadgeViewModel\": {\"text\": \"1:01\", \"badgeStyle\": \"THUMBNAIL_OVERLAY_BADGE_STYLE_DEFAULT\", \"animationActivationTargetId\": \"XqiktZuP31U\", \"animationActivationEntityKey\": \"Eh8veW91dHViZS9hcHAvd2F0Y2gvcGxheWVyX3N0YXRlIMMCKAE%3D\", \"lottieData\": {\"url\": \"https://www.gstatic.com/youtube/img/lottie/audio_indicator/audio_indicator_v2.json\", \"settings\": {\"loop\": true, \"autoplay\": true}}, \"animatedText\": \"Şimdi oynatılıyor\", \"animationActivationEntitySelectorType\": \"THUMBNAIL_BADGE_ANIMATION_ENTITY_SELECTOR_TYPE_PLAYER_STATE\", \"rendererContext\": {\"accessibilityContext\": {\"label\": \"1 dakika 1 saniye\"}}}}]}}, {\"animatedThumbnailOverlayViewModel\": {\"thumbnail\": {\"sources\": [{\"url\": \"https://i.ytimg.com/an_webp/XqiktZuP31U/mqdefault_6s.webp?du=3000&sqp=CNyO09kG&rs=AOn4CLCnVh_7IyMQV86K1JSaxbSqa0C3cw\", \"width\": 320, \"height\": 180}]}}}, {\"thumbnailHoverOverlayToggleActionsViewModel\": {\"buttons\": [{\"toggleButtonViewModel\": {\"defaultButtonViewModel\": {\"buttonViewModel\": {\"iconName\": \"WATCH_LATER\", \"onTap\": {\"innertubeCommand\": {\"clickTrackingParams\": \"CO8CEPBbIhMIztrZ7-f6mAMV7ElMCB0vPDN-ygEEDZIbQQ==\", \"commandMetadata\": {\"webCommandMetadata\": {\"sendPost\": true, \"apiUrl\": \"/youtubei/v1/browse/edit_playlist\"}}, \"playlistEditEndpoint\": {\"playlistId\": \"WL\", \"actions\": [{\"addedVideoId\": \"XqiktZuP31U\", \"action\": \"ACTION_ADD_VIDEO\"}]}}}, \"accessibilityText\": \"Daha sonra izle\", \"style\": \"BUTTON_VIEW_MODEL_STYLE_OVERLAY_DARK\", \"trackingParams\": \"CO8CEPBbIhMIztrZ7-f6mAMV7ElMCB0vPDN-\", \"type\": \"BUTTON_VIEW_MODEL_TYPE_TONAL\", \"buttonSize\": \"BUTTON_VIEW_MODEL_SIZE_COMPACT\", \"state\": \"BUTTON_VIEW_MODEL_STATE_ACTIVE\"}}, \"toggledButtonViewModel\": {\"buttonViewModel\": {\"iconName\": \"CHECK\", \"onTap\": {\"innertubeCommand\": {\"clickTrackingParams\": \"CO4CEPBbIhMIztrZ7-f6mAMV7ElMCB0vPDN-ygEEDZIbQQ==\", \"commandMetadata\": {\"webCommandMetadata\": {\"sendPost\": true, \"apiUrl\": \"/youtubei/v1/browse/edit_playlist\"}}, \"playlistEditEndpoint\": {\"playlistId\": \"WL\", \"actions\": [{\"action\": \"ACTION_REMOVE_VIDEO_BY_VIDEO_ID\", \"removedVi",
  "tom_kanal": [
   "@FilmRise",
   "@ScreamFactoryTV",
-  "@KoreanClassicFilm",
   "@MartinMysteryChannel",
   "@thekinolibrary",
   "@GulsahFilmOfficial"
  ],
  "fejl_kanal": [
-  "@frontline"
+  "@KoreanClassicFilm"
  ],
  "kanaler": {
-  "ok": 115,
-  "fejl": 7
+  "ok": 116,
+  "fejl": 6
  },
  "search": {
-  "q": "eski reklamlar 1976",
-  "bytes": 1469733,
+  "q": "eski reklamlar 1982",
+  "bytes": 1533905,
   "title": "",
   "has_data": true,
   "parsed": true,
-  "items": 16,
+  "items": 20,
   "sample": [
    [
-    "Zt49M9y0XDo",
-    281,
-    "1979 TRT REKLAM KUŞAĞI - NOSTALJİK REKLAMLAR"
+    "1wlQVAw3-bk",
+    1602,
+    "Eski Reklamlar 80'ler 90'lar | TRT Reklam Kuşağı"
    ],
    [
-    "i9eh-dERM-o",
-    1044,
-    "1970-1980 Reklam Kuşağı"
+    "jzX-WYDkfyw",
+    5558,
+    "TRT 1983 - 1984 Eski Reklamlar"
    ],
    [
-    "EXqBH5G8z5c",
-    847,
-    "TRT Reklam Kuşağı (1985) 1"
+    "iI3E7Nxq41I",
+    191,
+    "TRT Reklam Kuşağı (1982)"
    ]
   ]
  },
  "tidsmaskine_aar": 41,
- "tid": "2026-12-29T09:44:05.155227+00:00",
+ "tid": "2026-12-30T09:28:38.090995+00:00",
  "auteur": 151,
  "lokal": {
-  "live": 4,
+  "live": 5,
   "trafik": 0,
   "dg": 0
  },
  "turkiye": {
   "ads": 44,
-  "trt": 54,
+  "trt": 51,
   "il": 81
  }
 }
